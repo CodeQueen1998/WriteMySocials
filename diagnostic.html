@@ -2,135 +2,174 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>360° Brand Diagnostic™ | WRITE MY SOCIALS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <title>360° Brand Diagnostic™ | Write My Socials</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous"/>
 
     <style>
         :root {
-            --ink: #1a1a1a;
-            --cream: #fdfdfd;
-            --muted: #6a6a6a;
-            --line: rgba(0,0,0,0.06);
+            --ink: #1a1816;
+            --cream: #fdfcfa;
+            --muted: #655f58;
+            --line: rgba(26, 24, 22, 0.08);
+            --font-garamond: 'EB Garamond', 'Cormorant Garamond', Garamond, Georgia, serif;
+            --font-body: 'Poppins', sans-serif;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-        body {
+        html, body {
             background: var(--cream);
             color: var(--ink);
-            font-family: 'Poppins', sans-serif;
-            line-height: 1.6;
+            font-family: var(--font-garamond);
+            line-height: 1.65;
             overflow-x: hidden;
+            max-width: 100vw;
         }
 
-        /* ===== NAVIGATION ===== */
-        .top-bar {
+        /* ===== TOP-LEFT MENU & DROPDOWN BAR (MATCHES OTHER PAGES) ===== */
+        .menu-btn {
+            position: fixed;
+            top: 22px;
+            left: 24px;
+            z-index: 3100;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 0, 0, 0.14);
+            color: #000;
+            padding: 8px 18px;
+            border-radius: 0;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            letter-spacing: 0.12em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .menu-btn:hover {
+            background: rgba(0, 0, 0, 0.9);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .social-icons {
+            position: fixed;
+            top: 22px;
+            right: 28px;
+            z-index: 3100;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .social-icons a {
+            color: #333;
+            font-size: 1.15rem;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+        .social-icons a:hover {
+            color: #000;
+            transform: translateY(-1px);
+        }
+
+        .menu-bar {
             position: fixed;
             top: 0; left: 0; right: 0;
-            padding: 35px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            background: rgba(253, 253, 253, 0.8);
-            backdrop-filter: blur(10px);
-        }
-
-        .logo {
-            font-family: 'Playfair Display', serif;
-            font-weight: 500;
-            font-size: 0.95rem;
-            letter-spacing: 0.2em;
-            text-decoration: none;
-            color: var(--ink);
-            text-transform: uppercase;
-        }
-
-        .menu-btn {
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.65rem;
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-        }
-
-        .menu-icon { width: 20px; height: 1px; background: var(--ink); position: relative; }
-        .menu-icon::before { content: ''; position: absolute; top: -6px; left: 0; width: 100%; height: 1px; background: var(--ink); }
-
-        /* SIDEBAR */
-        .sidebar {
-            position: fixed;
-            top: 0; right: 0;
-            width: 300px; height: 100%;
-            background: #fff;
-            z-index: 2000;
-            padding: 100px 40px;
-            transform: translateX(100%);
-            transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
-            box-shadow: -10px 0 30px rgba(0,0,0,0.03);
-        }
-
-        .menu-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.2);
+            z-index: 3000;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
             opacity: 0;
             visibility: hidden;
-            transition: opacity 0.4s ease, visibility 0.4s ease;
-            z-index: 1500;
+            transform: translateY(-100%);
+            transition: transform 0.35s ease, opacity 0.35s ease, visibility 0s linear 0.35s;
+            padding: 20px 0;
+        }
+        body.menu-open .menu-bar {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            transition: transform 0.35s ease, opacity 0.35s ease, visibility 0s linear 0s;
         }
 
-        .menu-open .sidebar { transform: translateX(0); }
-        .menu-open .menu-overlay { opacity: 1; visibility: visible; }
-
-        .sidebar-links { list-style: none; }
-        .sidebar-links li { margin-bottom: 25px; }
-        .sidebar-links a { 
-            text-decoration: none; color: var(--muted); 
-            font-family: 'Playfair Display', serif; font-size: 1.1rem; 
-            transition: color 0.3s ease;
+        .menu-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 8px 20px;
+            display: flex;
+            justify-content: center;
         }
-        .sidebar-links a:hover { color: var(--ink); }
+
+        .menu-links {
+            width: min(880px, 100%);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        .menu-links a {
+            text-decoration: none;
+            color: #000;
+            border: 1px solid rgba(0,0,0,0.12);
+            padding: 12px 14px;
+            text-align: center;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.5);
+            white-space: nowrap;
+        }
+        .menu-links a:hover {
+            border-color: #000;
+            background: rgba(0, 0, 0, 0.9);
+            color: #fff;
+        }
 
         /* ===== HERO ===== */
         .page-header {
             max-width: 1100px;
             margin: 0 auto;
-            padding: 220px 24px 100px;
+            padding: 170px 24px 90px;
             text-align: center;
         }
 
         .eyebrow {
-            font-size: 0.6rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5em;
+            font-family: var(--font-garamond);
+            font-style: italic;
+            font-size: 1.05rem;
+            letter-spacing: 0.08em;
             color: var(--muted);
-            margin-bottom: 40px;
+            margin-bottom: 24px;
             display: block;
         }
 
-        .header-desc {
-            color: var(--muted);
-            max-width: 580px;
-            margin: 0 auto;
-            font-weight: 300;
-        }
-
         h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-family: var(--font-garamond);
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
             font-weight: 400;
             text-transform: uppercase;
-            letter-spacing: 0.15em;
-            line-height: 1.2;
-            margin-bottom: 40px;
+            letter-spacing: 0.12em;
+            line-height: 1.15;
+            margin-bottom: 28px;
+        }
+
+        .header-desc {
+            font-family: var(--font-garamond);
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            font-weight: 400;
         }
 
         /* ===== CONTENT ===== */
@@ -138,109 +177,141 @@
 
         .grid-2 {
             display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 120px;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 96px;
             align-items: start;
-            margin-bottom: 120px;
+            margin-bottom: 110px;
         }
 
         .grid-heading {
-            font-family: 'Playfair Display', serif;
+            font-family: var(--font-garamond);
             font-weight: 400;
-            text-transform: uppercase;
-            margin-bottom: 30px;
+            font-size: clamp(1.75rem, 3vw, 2.35rem);
+            letter-spacing: 0.04em;
+            margin-bottom: 22px;
+            line-height: 1.25;
         }
 
-        .grid-text { color: var(--muted); margin-bottom: 20px; }
+        .grid-text {
+            font-family: var(--font-garamond);
+            color: var(--muted);
+            font-size: 1.18rem;
+            line-height: 1.75;
+            margin-bottom: 18px;
+        }
 
         .deliverables-card {
             background: #fff;
             border: 1px solid var(--line);
-            padding: 60px;
+            padding: 52px 48px;
         }
 
         .deliverables-list { list-style: none; }
-        .deliverables-list li { margin-bottom: 35px; }
+        .deliverables-list li { margin-bottom: 32px; }
         .deliverables-list li:last-child { margin-bottom: 0; }
         .deliverables-list strong {
             display: block;
-            font-family: 'Playfair Display', serif;
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-bottom: 10px;
+            font-family: var(--font-garamond);
+            font-size: 1.25rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+            color: var(--ink);
         }
-        .deliverables-desc { font-size: 0.85rem; color: var(--muted); }
+        .deliverables-desc {
+            font-family: var(--font-garamond);
+            font-size: 1.08rem;
+            line-height: 1.65;
+            color: var(--muted);
+        }
 
         /* ===== QUESTIONNAIRE ===== */
         .form-section {
             max-width: 850px;
-            margin: 0 auto 120px;
-            padding: 80px 60px;
+            margin: 0 auto 110px;
+            padding: 72px 56px;
             background: #fff;
             border: 1px solid var(--line);
         }
 
         .form-intro {
             text-align: center;
-            margin-bottom: 60px;
+            margin-bottom: 56px;
         }
 
-        .form-intro .eyebrow { margin-bottom: 20px; }
-        .form-intro h2 { font-family: 'Playfair Display', serif; font-weight: 400; text-transform: uppercase; }
-        .form-intro p { color: var(--muted); font-size: 0.85rem; margin-top: 15px; }
+        .form-intro .eyebrow { margin-bottom: 14px; }
+        .form-intro h2 {
+            font-family: var(--font-garamond);
+            font-weight: 400;
+            font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+            letter-spacing: 0.05em;
+            color: var(--ink);
+        }
+        .form-intro p {
+            font-family: var(--font-garamond);
+            color: var(--muted);
+            font-size: 1.12rem;
+            margin-top: 12px;
+        }
 
-        .form-group { margin-bottom: 50px; }
+        .form-group { margin-bottom: 44px; }
+        .form-group:last-child { margin-bottom: 0; }
 
         .form-group label {
             display: block;
-            font-family: 'Playfair Display', serif;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            margin-bottom: 15px;
+            font-family: var(--font-garamond);
+            font-size: 1.15rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            margin-bottom: 10px;
             color: var(--ink);
         }
 
-        .form-group input, 
-        .form-group textarea, 
+        .form-group input,
+        .form-group textarea,
         .form-group select {
             width: 100%;
-            padding: 15px 0;
+            padding: 12px 0;
             border: none;
             border-bottom: 1px solid var(--line);
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.95rem;
+            font-family: var(--font-garamond);
+            font-size: 1.1rem;
             background: transparent;
             outline: none;
-            transition: border-color 0.4s ease;
-            color: var(--muted);
+            transition: border-color 0.35s ease;
+            color: var(--ink);
         }
 
-        .form-group input:focus, 
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #968f87;
+            font-style: italic;
+        }
+
+        .form-group input:focus,
         .form-group textarea:focus,
         .form-group select:focus {
             border-bottom-color: var(--ink);
-            color: var(--ink);
         }
 
         .form-group textarea {
-            height: 80px;
+            height: 76px;
             resize: none;
         }
 
         /* ===== BUTTONS ===== */
         .pricing-box {
             text-align: center;
-            padding: 100px 0;
+            padding: 88px 0 20px;
             border-top: 1px solid var(--line);
         }
 
         .pricing-eyebrow {
-            font-size: 0.65rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            margin-bottom: 40px;
+            font-family: var(--font-garamond);
+            font-style: italic;
+            font-size: 1.15rem;
+            letter-spacing: 0.04em;
+            margin-bottom: 36px;
             color: var(--muted);
         }
 
@@ -248,26 +319,33 @@
             text-decoration: none;
             background: var(--ink);
             color: #fff;
-            padding: 22px 45px;
-            font-size: 0.7rem;
+            padding: 18px 40px;
+            font-family: var(--font-body);
+            font-size: 0.72rem;
             text-transform: uppercase;
-            letter-spacing: 0.3em;
-            transition: all 0.4s ease;
+            letter-spacing: 0.22em;
+            transition: all 0.35s ease;
             display: inline-block;
             border: 1px solid var(--ink);
         }
 
-        .cta-button.secondary { background: transparent; color: var(--ink); margin-left: 20px; }
+        .cta-button.secondary {
+            background: transparent;
+            color: var(--ink);
+            margin-left: 18px;
+        }
 
         .cta-button:hover {
-            opacity: 0.8;
+            opacity: 0.85;
             transform: translateY(-2px);
         }
 
-        @media (max-width: 850px) {
-            .grid-2 { grid-template-columns: 1fr; gap: 60px; }
+        @media (max-width: 900px) {
+            .menu-links { grid-template-columns: 1fr; }
+            .grid-2 { grid-template-columns: 1fr; gap: 56px; }
             .form-section { padding: 40px 24px; }
-            .cta-button.secondary { margin-left: 0; margin-top: 20px; width: 100%; }
+            .deliverables-card { padding: 36px 28px; }
+            .cta-button.secondary { margin-left: 0; margin-top: 16px; width: 100%; }
             .cta-button { width: 100%; text-align: center; }
         }
     </style>
@@ -275,46 +353,49 @@
 
 <body id="body">
 
-<header class="top-bar">
-    <a href="./" class="logo">WRITE MY SOCIALS</a>
-    <button class="menu-btn" onclick="document.getElementById('body').classList.toggle('menu-open')">
-        <span>Menu</span>
-        <div class="menu-icon"></div>
-    </button>
-</header>
+<button class="menu-btn" aria-expanded="false" aria-controls="menuBar">MENU</button>
 
-<div class="menu-overlay" onclick="document.getElementById('body').classList.remove('menu-open')"></div>
+<div class="social-icons">
+    <a href="https://linktr.ee/siyanadeveaux" target="_blank" rel="noopener" aria-label="Book Consultation"><i class="far fa-calendar"></i></a>
+    <a href="https://www.instagram.com/writemysocials" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.linkedin.com/in/siyana-deveaux-29a058279/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+    <a href="https://www.tiktok.com/@writemysocials" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+</div>
 
-<nav class="sidebar">
-    <ul class="sidebar-links">
-        <li><a href="./">Home</a></li>
-        <li><a href="./services.html">Services</a></li>
-        <li><a href="./about.html">About</a></li>
-    </ul>
+<nav class="menu-bar" id="menuBar">
+    <div class="menu-inner">
+        <div class="menu-links">
+            <a href="./">Home</a>
+            <a href="./about.html">About</a>
+            <a href="./services.html">Services</a>
+            <a href="./diagnostic.html">Diagnostic</a>
+        </div>
+    </div>
 </nav>
 
 <header class="page-header">
-    <span class="eyebrow">Strategic Audit • Private Strategy</span>
+    <span class="eyebrow">Private Brand &amp; Retention Review</span>
     <h1>360° Brand Diagnostic™</h1>
-    <p class="header-desc">An immersive, high-fidelity audit of your digital ecosystem, market positioning, and conversion architecture.</p>
+    <p class="header-desc">A thoughtful, high-level review of how your brand looks, reads, and converts—so every next step feels intentional rather than reactive.</p>
 </header>
 
 <main class="container">
     <div class="grid-2">
         <div>
-            <h2 class="grid-heading">Clarity over Guesswork.</h2>
-            <p class="grid-text">This audit identifies exactly where your brand is leaking authority, trust, and sales. It provides the "why" behind your current performance and a defined roadmap for what to fix first.</p>
+            <h2 class="grid-heading">Quiet clarity before your next move.</h2>
+            <p class="grid-text">When a brand grows, small disconnects add up: the visual world feels slightly dated, the message loses its edge, or interest doesn't turn into repeat orders.</p>
+            <p class="grid-text">This diagnostic pinpoints where value is slipping and gives you a calm, practical order of operations—what to refine first, what to hold, and where to focus your energy.</p>
         </div>
 
         <div class="deliverables-card">
             <ul class="deliverables-list">
                 <li>
-                    <strong>The Perception Audit</strong>
-                    <span class="deliverables-desc">A clinical teardown of your current positioning vs. market leaders.</span>
+                    <strong>Brand &amp; Perception Review</strong>
+                    <span class="deliverables-desc">An honest look at how your positioning, visuals, and messaging compare against the standard you want to set.</span>
                 </li>
                 <li>
-                    <strong>The 90-Day Roadmap</strong>
-                    <span class="deliverables-desc">A prioritized action plan for immediate content pillars and growth.</span>
+                    <strong>90-Day Action Plan</strong>
+                    <span class="deliverables-desc">A clear, prioritized sequence for your content, brand touchpoints, and customer journey.</span>
                 </li>
             </ul>
         </div>
@@ -322,61 +403,78 @@
 
     <section class="form-section">
         <div class="form-intro">
-            <span class="eyebrow">The Intake</span>
-            <h2>Defining the Scope</h2>
-            <p>Please review the information required to execute your diagnostic.</p>
+            <span class="eyebrow">Intake Notes</span>
+            <h2>What We’ll Look Into</h2>
+            <p>Share a few details below so we can tailor your review to where your brand is today.</p>
         </div>
 
         <form>
             <div class="form-group">
-                <label for="digital-footprint">Digital Footprint</label>
-                <textarea id="digital-footprint" placeholder="List your Website URL and primary Social Media handles (Instagram, LinkedIn, etc.)"></textarea>
+                <label for="digital-footprint">Website &amp; Social Presence</label>
+                <textarea id="digital-footprint" placeholder="Share your website URL and main handles (Instagram, TikTok, LinkedIn, etc.)."></textarea>
             </div>
 
             <div class="form-group">
-                <label for="objective">Primary Business Objective</label>
+                <label for="objective">Main Priority Right Now</label>
                 <select id="objective">
-                    <option value="" disabled selected>Select your current focus</option>
-                    <option>Establish Authority & Thought Leadership</option>
-                    <option>Lead Generation for High-Ticket Services</option>
-                    <option>Product Sales / E-commerce Scaling</option>
-                    <option>Community Growth & Engagement</option>
+                    <option value="" disabled selected>Choose your primary focus</option>
+                    <option>Elevate Brand Authority &amp; Positioning</option>
+                    <option>Attract Clients for High-Touch Services</option>
+                    <option>Grow Product Sales &amp; Repeat Retention</option>
+                    <option>Build an Engaged, Loyal Community</option>
                 </select>
             </div>
 
             <div class="form-group">
-                <label for="audience">The Target Audience</label>
-                <textarea id="audience" placeholder="Who are you speaking to? Describe your ideal client's biggest pain point."></textarea>
+                <label for="audience">Who You’re Speaking To</label>
+                <textarea id="audience" placeholder="Describe your ideal customer and the problem they want solved most."></textarea>
             </div>
 
             <div class="form-group">
-                <label for="competitors">Market Comparison</label>
-                <textarea id="competitors" placeholder="Identify 2-3 brands or competitors you admire or want to outperform."></textarea>
+                <label for="competitors">Brands You Benchmark Against</label>
+                <textarea id="competitors" placeholder="Name two or three brands whose polish, voice, or positioning you admire."></textarea>
             </div>
 
             <div class="form-group">
-                <label for="revenue">Revenue Gap</label>
-                <input id="revenue" type="text" placeholder="What is your current monthly revenue vs. your 12-month goal?">
+                <label for="revenue">Current vs. Target Momentum</label>
+                <input id="revenue" type="text" placeholder="Where is revenue or traction sitting now, and where would you like it in a year?">
             </div>
 
             <div class="form-group">
-                <label for="objection">The Top Objection</label>
-                <textarea id="objection" placeholder="What is the #1 reason people hesitate to buy from you?"></textarea>
+                <label for="objection">What Makes Buyers Pause</label>
+                <textarea id="objection" placeholder="What question, doubt, or hesitation comes up most before someone buys?"></textarea>
             </div>
 
             <div class="form-group">
-                <label for="frustration">Current Frustration</label>
-                <textarea id="frustration" placeholder="What part of your digital presence feels the most 'off' to you right now?"></textarea>
+                <label for="frustration">What Feels Off Today</label>
+                <textarea id="frustration" placeholder="Which part of your brand presence feels inconsistent, unclear, or ready for a reset?"></textarea>
             </div>
         </form>
     </section>
 
     <section class="pricing-box">
-        <p class="pricing-eyebrow">Ready to begin the diagnostic?</p>
+        <p class="pricing-eyebrow">Select your turnaround option to get started.</p>
         <a href="https://buy.stripe.com/14AeVd3hq4S55T83QD24003" class="cta-button" target="_blank" rel="noopener">Standard Delivery</a>
         <a href="https://buy.stripe.com/cNi3cvcS02JX1CS0Er24002" class="cta-button secondary" target="_blank" rel="noopener">Priority 48hr Rush</a>
     </section>
 </main>
+
+<script>
+    (function(){
+        var btn = document.querySelector('.menu-btn');
+        var root = document.body;
+        btn.addEventListener('click', function(){
+            var open = root.classList.toggle('menu-open');
+            btn.setAttribute('aria-expanded', open);
+        });
+        document.addEventListener('click', function(e){
+            if(root.classList.contains('menu-open') && !e.target.closest('#menuBar') && !e.target.closest('.menu-btn')){
+                root.classList.remove('menu-open');
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        });
+    })();
+</script>
 
 </body>
 </html>
