@@ -7,13 +7,45 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous"/>
 
   <style>
+    /* Brand font faces: update src URLs to your hosted Alta, Filena, and Gravity 1 font files */
+    @font-face {
+      font-family: 'Alta';
+      src: url('./fonts/Alta.woff2') format('woff2'),
+           url('./fonts/Alta.woff') format('woff'),
+           url('./fonts/Alta.ttf') format('truetype');
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Filena';
+      src: url('./fonts/Filena.woff2') format('woff2'),
+           url('./fonts/Filena.woff') format('woff'),
+           url('./fonts/Filena.ttf') format('truetype');
+      font-weight: 300 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Gravity 1';
+      src: url('./fonts/Gravity1.woff2') format('woff2'),
+           url('./fonts/Gravity1.woff') format('woff'),
+           url('./fonts/Gravity1.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
-      --font-heading: 'Playfair Display', serif;
-      --font-body: 'Poppins', sans-serif;
+      --font-heading: 'Alta', 'Playfair Display', 'Cormorant Garamond', serif;
+      --font-body: 'Filena', 'Poppins', sans-serif;
+      --font-accent: 'Gravity 1', 'Alex Brush', cursive;
     }
 
     *, *::before, *::after {
@@ -163,18 +195,27 @@
     }
 
     .service-card {
-      background: rgba(255, 253, 249, 0.72);
+      background: rgba(255, 253, 249, 0.74);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(25, 14, 6, 0.14);
       padding: clamp(24px, 3vw, 40px);
     }
 
+    .card-accent {
+      display: block;
+      font-family: var(--font-accent);
+      font-size: 1.55rem;
+      line-height: 1.1;
+      color: #5b4330;
+      margin-bottom: 6px;
+    }
+
     .service-title {
       font-family: var(--font-heading);
       font-weight: 500;
-      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
-      letter-spacing: 0.04em;
+      font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: #111;
       margin: 0 0 18px;
@@ -183,10 +224,10 @@
     }
 
     .subgroup-label {
-      font-family: var(--font-body);
-      font-weight: 600;
-      font-size: 0.75rem;
-      letter-spacing: 0.2em;
+      font-family: var(--font-heading);
+      font-weight: 500;
+      font-size: 0.92rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: #190e06;
       margin: 18px 0 8px;
@@ -219,7 +260,7 @@
     }
 
     .note-box {
-      background: rgba(255, 253, 249, 0.72);
+      background: rgba(255, 253, 249, 0.74);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(25, 14, 6, 0.14);
@@ -229,8 +270,8 @@
     .note-box h2 {
       font-family: var(--font-heading);
       font-weight: 500;
-      font-size: clamp(1.1rem, 1.6vw, 1.35rem);
-      letter-spacing: 0.06em;
+      font-size: clamp(1.15rem, 1.65vw, 1.4rem);
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #111;
       margin: 0 0 10px;
@@ -287,6 +328,7 @@
     <div class="services-container">
       <div class="services-grid">
         <section class="service-card" aria-labelledby="brand-heading">
+          <span class="card-accent">01</span>
           <h1 id="brand-heading" class="service-title">Brand Strategy &amp; Design</h1>
 
           <div class="subgroup-label">Strategy</div>
@@ -307,6 +349,7 @@
         </section>
 
         <section class="service-card" aria-labelledby="email-heading">
+          <span class="card-accent">02</span>
           <h2 id="email-heading" class="service-title">Email Design &amp; Marketing</h2>
 
           <ul class="service-list">
@@ -321,11 +364,13 @@
 
       <div class="secondary-grid">
         <section class="note-box" aria-labelledby="content-heading">
+          <span class="card-accent">03</span>
           <h2 id="content-heading">Content Creation</h2>
           <p>Social media management and content creation services will be launching in 2027. We will update the service list when the new services are added.</p>
         </section>
 
         <section class="note-box" aria-labelledby="addons-heading">
+          <span class="card-accent">Bespoke</span>
           <h2 id="addons-heading">Add-Ons</h2>
           <p>To request stand-alone copywriting, design, or strategy services, DM us for info.</p>
         </section>
