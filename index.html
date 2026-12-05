@@ -37,7 +37,7 @@
       overflow: hidden;
     }
 
-    /* ---------- Aligned Full-Page Editorial Moodboard Intro (No Text) ---------- */
+    /* ---------- Fast Full-Page Editorial Moodboard Intro (No Text) ---------- */
     .reveal-overlay {
       position: fixed;
       inset: 0;
@@ -48,7 +48,7 @@
       opacity: 1;
       visibility: visible;
       overflow: hidden;
-      transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+      transition: opacity 0.22s ease, visibility 0s linear 0.22s;
       cursor: pointer;
     }
     .reveal-overlay.hide {
@@ -80,8 +80,8 @@
       padding: clamp(8px, 1.4vw, 18px);
       overflow: hidden;
       opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(6px);
+      transition: opacity 0.1s ease, transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform, opacity;
     }
 
@@ -615,7 +615,7 @@
 </head>
 
 <body class="intro-active">
-  <!-- Aligned Full-Page Editorial Moodboard Intro (No Text) -->
+  <!-- Fast Aligned Full-Page Editorial Moodboard Intro (No Text) -->
   <div class="reveal-overlay" id="introOverlay" role="presentation" title="Click anywhere to enter">
     <div class="moodboard-grid" id="moodboardGrid">
       <!-- Row 1: Warm Linen / Deep Crimson / Crisp Paper -->
@@ -798,7 +798,7 @@
   </div>
 
   <script>
-    // Full-page moodboard intro: cells reveal one by one, hold ~0.5s when full, then reveal Write My Socials
+    // Fast full-page moodboard intro: cells land quickly one by one, hold briefly once full, then reveal Write My Socials
     document.addEventListener('DOMContentLoaded', function(){
       var overlay = document.getElementById('introOverlay');
       var grid = document.getElementById('moodboardGrid');
@@ -815,7 +815,8 @@
         overlay.classList.add('hide');
       }
 
-      var stepInterval = 105;
+      // 50ms per cell (~450ms to fill all 9), ~350ms full-board hold, then fade out at ~800ms
+      var stepInterval = 50;
       for (var i = 1; i <= 9; i++) {
         (function(step){
           timers.push(setTimeout(function(){
@@ -824,8 +825,8 @@
         })(i);
       }
 
-      var fullBoardShownAt = 9 * stepInterval + 260;
-      timers.push(setTimeout(launchWriteMySocials, fullBoardShownAt + 500));
+      var fullBoardShownAt = 9 * stepInterval + 100;
+      timers.push(setTimeout(launchWriteMySocials, fullBoardShownAt + 350));
 
       overlay.addEventListener('click', launchWriteMySocials);
     });
