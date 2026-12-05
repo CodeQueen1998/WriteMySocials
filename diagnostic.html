@@ -7,36 +7,45 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous"/>
 
     <style>
-        /* Brand font faces: update src URLs to your hosted Alta, Filena, and Gravity 1 font files */
         @font-face {
-            font-family: 'Alta';
-            src: url('./fonts/Alta.woff2') format('woff2'),
-                 url('./fonts/Alta.woff') format('woff'),
-                 url('./fonts/Alta.ttf') format('truetype');
+            font-family: 'Alta Brand';
+            src: url("https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Alta_regular.otf") format("opentype");
             font-weight: 400 700;
             font-style: normal;
             font-display: swap;
         }
 
         @font-face {
-            font-family: 'Filena';
-            src: url('./fonts/Filena.woff2') format('woff2'),
-                 url('./fonts/Filena.woff') format('woff'),
-                 url('./fonts/Filena.ttf') format('truetype');
-            font-weight: 300 600;
+            font-family: 'Filena Brand';
+            src: url("https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Filena-Thin.otf") format("opentype");
+            font-weight: 100 300;
             font-style: normal;
             font-display: swap;
         }
 
         @font-face {
-            font-family: 'Gravity 1';
-            src: url('./fonts/Gravity1.woff2') format('woff2'),
-                 url('./fonts/Gravity1.woff') format('woff'),
-                 url('./fonts/Gravity1.ttf') format('truetype');
+            font-family: 'Filena Brand';
+            src: url("https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Filena-SemiBold.otf") format("opentype");
+            font-weight: 400 600;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Filena Brand';
+            src: url("https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Filena-Bold.otf") format("opentype");
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Gravity 1 Brand';
+            src: url("https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Gravity%201%20Regular.ttf") format("truetype");
             font-weight: 400;
             font-style: normal;
             font-display: swap;
@@ -47,9 +56,9 @@
             --cream: #fdfcfa;
             --muted: #5e5852;
             --line: rgba(17, 17, 17, 0.08);
-            --font-heading: 'Alta', 'Playfair Display', 'Cormorant Garamond', serif;
-            --font-body: 'Filena', 'Poppins', sans-serif;
-            --font-accent: 'Gravity 1', 'Alex Brush', cursive;
+            --font-heading: 'Alta Brand', 'EB Garamond', Garamond, 'Playfair Display', serif;
+            --font-body: 'Filena Brand', 'Poppins', sans-serif;
+            --font-accent: 'Gravity 1 Brand', 'Cormorant Garamond', Garamond, serif;
         }
 
         *, *::before, *::after {
@@ -68,7 +77,7 @@
             scroll-behavior: smooth;
         }
 
-        /* ===== TOP-LEFT MENU & DROPDOWN BAR (MATCHES INDEX PAGE) ===== */
+        /* ===== TOP-LEFT MENU & DROPDOWN BAR (MATCHES OTHER PAGES) ===== */
         .menu-btn {
             position: fixed;
             top: 22px;
@@ -177,11 +186,11 @@
 
         .eyebrow {
             font-family: var(--font-accent);
-            font-size: clamp(1.55rem, 2.8vw, 2.25rem);
-            line-height: 1.2;
+            font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+            line-height: 1.15;
             letter-spacing: 0.02em;
             color: var(--muted);
-            margin-bottom: 18px;
+            margin-bottom: 16px;
             display: block;
         }
 
@@ -219,8 +228,8 @@
 
         .grid-heading {
             font-family: var(--font-heading);
-            font-weight: 500;
-            font-size: clamp(1.45rem, 2.5vw, 2rem);
+            font-weight: 400;
+            font-size: clamp(1.45rem, 2.5vw, 2.05rem);
             letter-spacing: 0.08em;
             text-transform: uppercase;
             margin-bottom: 22px;
@@ -249,8 +258,8 @@
         .deliverables-list strong {
             display: block;
             font-family: var(--font-heading);
-            font-size: clamp(1.05rem, 1.4vw, 1.25rem);
-            font-weight: 500;
+            font-size: clamp(1.08rem, 1.4vw, 1.28rem);
+            font-weight: 400;
             text-transform: uppercase;
             letter-spacing: 0.1em;
             margin-bottom: 8px;
@@ -281,7 +290,7 @@
         .form-intro .eyebrow { margin-bottom: 10px; }
         .form-intro h2 {
             font-family: var(--font-heading);
-            font-weight: 500;
+            font-weight: 400;
             text-transform: uppercase;
             letter-spacing: 0.12em;
             font-size: clamp(1.4rem, 2.3vw, 1.85rem);
@@ -301,8 +310,8 @@
         .form-group label {
             display: block;
             font-family: var(--font-heading);
-            font-size: 0.95rem;
-            font-weight: 500;
+            font-size: 0.98rem;
+            font-weight: 400;
             text-transform: uppercase;
             letter-spacing: 0.12em;
             margin-bottom: 12px;
@@ -352,8 +361,8 @@
 
         .pricing-eyebrow {
             font-family: var(--font-accent);
-            font-size: clamp(1.45rem, 2.4vw, 1.95rem);
-            line-height: 1.25;
+            font-size: clamp(1.55rem, 2.4vw, 2rem);
+            line-height: 1.2;
             letter-spacing: 0.02em;
             margin-bottom: 34px;
             color: var(--muted);
@@ -366,7 +375,7 @@
             padding: 18px 42px;
             font-family: var(--font-body);
             font-size: 0.75rem;
-            font-weight: 500;
+            font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.2em;
             transition: all 0.35s ease;
