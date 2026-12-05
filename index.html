@@ -37,13 +37,13 @@
       overflow: hidden;
     }
 
-    /* ---------- Full-Page Editorial Moodboard Intro (No Text, Zero Image Clipping) ---------- */
+    /* ---------- Aligned Full-Page Editorial Moodboard Intro (No Text) ---------- */
     .reveal-overlay {
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100dvh;
-      background: #e7e1d6;
+      background: #f2ede4;
       z-index: 4000;
       opacity: 1;
       visibility: visible;
@@ -57,61 +57,43 @@
       pointer-events: none;
     }
 
-    .moodboard-canvas {
+    /* Clean 3x3 aligned moodboard grid filling the page with balanced gutters */
+    .moodboard-grid {
+      width: 100%;
+      height: 100%;
+      padding: clamp(12px, 2.2vw, 28px);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: clamp(10px, 1.6vw, 20px);
+    }
+
+    .board-cell {
       position: relative;
       width: 100%;
       height: 100%;
-      overflow: hidden;
-    }
-
-    /* Warm editorial color blocks matching the inspiration board aesthetic */
-    .mb-swatch {
-      position: absolute;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .mb-swatch--oxblood {
-      right: 19%;
-      top: 14%;
-      width: 24%;
-      height: 36%;
-      background: #3b0510;
-      z-index: 2;
-      transform: translateY(12px) rotate(1.5deg);
-    }
-    .mb-swatch--espresso {
-      left: 22%;
-      bottom: 12%;
-      width: 20%;
-      height: 32%;
-      background: #221816;
-      z-index: 2;
-      transform: translateY(12px) rotate(-1.5deg);
-    }
-    .moodboard-canvas.show-3 .mb-swatch--oxblood,
-    .moodboard-canvas.show-6 .mb-swatch--espresso {
-      opacity: 1;
-      transform: translateY(0) rotate(var(--sw-rot, 0deg));
-    }
-    .mb-swatch--oxblood { --sw-rot: 1.5deg; }
-    .mb-swatch--espresso { --sw-rot: -1.5deg; }
-
-    /* Each of the 9 moodboard pieces fits its full image cleanly without slicing/cropping */
-    .mb-piece {
-      position: absolute;
+      min-width: 0;
+      min-height: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: clamp(4px, 0.7vw, 10px);
-      background: rgba(250, 247, 242, 0.92);
-      box-shadow: 0 12px 28px rgba(24, 14, 12, 0.14);
+      padding: clamp(8px, 1.4vw, 18px);
+      overflow: hidden;
       opacity: 0;
-      transition: opacity 0.2s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform, opacity;
     }
 
-    .mb-piece img {
+    /* Alternating tonal/color surfaces so adjacent cells never clash or repeat the same look */
+    .board-cell--tone-warm    { background: #e6dfd3; }
+    .board-cell--tone-crimson { background: #3a0712; }
+    .board-cell--tone-paper   { background: #faf8f4; }
+    .board-cell--tone-sand    { background: #dfd5c5; }
+    .board-cell--tone-charcoal{ background: #1e1918; }
+    .board-cell--tone-linen   { background: #ebe5da; }
+
+    .board-cell img {
       max-width: 100%;
       max-height: 100%;
       width: auto;
@@ -120,73 +102,17 @@
       display: block;
     }
 
-    /* Layered collage arrangement across the full page */
-    .mb-piece--1 {
-      left: 2%; top: 3%; width: 25%; height: 34%;
-      z-index: 4;
-      transform: translate(-14px, -12px) rotate(-2deg);
-      --p-rot: -2deg;
-    }
-    .mb-piece--2 {
-      left: 25%; top: 2%; width: 26%; height: 32%;
-      z-index: 5;
-      transform: translateY(-14px) rotate(1.5deg);
-      --p-rot: 1.5deg;
-    }
-    .mb-piece--3 {
-      right: 2%; top: 3%; width: 25%; height: 35%;
-      z-index: 4;
-      transform: translate(14px, -12px) rotate(2deg);
-      --p-rot: 2deg;
-    }
-    .mb-piece--4 {
-      left: 3%; top: 35%; width: 24%; height: 33%;
-      z-index: 6;
-      transform: translateX(-14px) rotate(1.5deg);
-      --p-rot: 1.5deg;
-    }
-    .mb-piece--5 {
-      left: 37%; top: 31%; width: 28%; height: 36%;
-      z-index: 8;
-      transform: scale(0.94) rotate(-1deg);
-      --p-rot: -1deg;
-    }
-    .mb-piece--6 {
-      right: 3%; top: 36%; width: 24%; height: 32%;
-      z-index: 6;
-      transform: translateX(14px) rotate(-1.5deg);
-      --p-rot: -1.5deg;
-    }
-    .mb-piece--7 {
-      left: 2%; bottom: 3%; width: 25%; height: 33%;
-      z-index: 7;
-      transform: translate(-12px, 14px) rotate(-1.8deg);
-      --p-rot: -1.8deg;
-    }
-    .mb-piece--8 {
-      left: 38%; bottom: 2%; width: 25%; height: 31%;
-      z-index: 7;
-      transform: translateY(14px) rotate(1.6deg);
-      --p-rot: 1.6deg;
-    }
-    .mb-piece--9 {
-      right: 2%; bottom: 3%; width: 25%; height: 34%;
-      z-index: 7;
-      transform: translate(12px, 14px) rotate(-2deg);
-      --p-rot: -2deg;
-    }
-
-    .moodboard-canvas.show-1 .mb-piece--1,
-    .moodboard-canvas.show-2 .mb-piece--2,
-    .moodboard-canvas.show-3 .mb-piece--3,
-    .moodboard-canvas.show-4 .mb-piece--4,
-    .moodboard-canvas.show-5 .mb-piece--5,
-    .moodboard-canvas.show-6 .mb-piece--6,
-    .moodboard-canvas.show-7 .mb-piece--7,
-    .moodboard-canvas.show-8 .mb-piece--8,
-    .moodboard-canvas.show-9 .mb-piece--9 {
+    .moodboard-grid.revealed-1 .board-cell:nth-child(1),
+    .moodboard-grid.revealed-2 .board-cell:nth-child(2),
+    .moodboard-grid.revealed-3 .board-cell:nth-child(3),
+    .moodboard-grid.revealed-4 .board-cell:nth-child(4),
+    .moodboard-grid.revealed-5 .board-cell:nth-child(5),
+    .moodboard-grid.revealed-6 .board-cell:nth-child(6),
+    .moodboard-grid.revealed-7 .board-cell:nth-child(7),
+    .moodboard-grid.revealed-8 .board-cell:nth-child(8),
+    .moodboard-grid.revealed-9 .board-cell:nth-child(9) {
       opacity: 1;
-      transform: translate(0, 0) scale(1) rotate(var(--p-rot, 0deg));
+      transform: translateY(0);
     }
 
     /* ---------- Navigation & Controls ---------- */
@@ -664,18 +590,15 @@
 
     /* Responsive Tweaks */
     @media(max-width: 900px) {
-      .mb-swatch--oxblood { right: 8%; top: 22%; width: 34%; height: 22%; }
-      .mb-swatch--espresso { left: 8%; bottom: 20%; width: 32%; height: 20%; }
-
-      .mb-piece--1 { left: 2%; top: 2%; width: 46%; height: 20%; }
-      .mb-piece--2 { right: 2%; left: auto; top: 2%; width: 46%; height: 20%; }
-      .mb-piece--3 { left: 2%; top: 21%; width: 46%; height: 20%; }
-      .mb-piece--4 { right: 2%; left: auto; top: 21%; width: 46%; height: 20%; }
-      .mb-piece--5 { left: 14%; top: 40%; width: 72%; height: 21%; }
-      .mb-piece--6 { left: 2%; bottom: 20%; top: auto; width: 46%; height: 19%; }
-      .mb-piece--7 { right: 2%; left: auto; bottom: 20%; top: auto; width: 46%; height: 19%; }
-      .mb-piece--8 { left: 2%; bottom: 2%; top: auto; width: 46%; height: 19%; }
-      .mb-piece--9 { right: 2%; left: auto; bottom: 2%; top: auto; width: 46%; height: 19%; }
+      .moodboard-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(9, minmax(0, 1fr));
+        gap: 8px;
+        padding: 10px;
+      }
+      .board-cell {
+        padding: 6px;
+      }
 
       .hero { margin-top: 100px; }
       .circle-wrap { position: static; margin: 24px auto 0; }
@@ -692,38 +615,40 @@
 </head>
 
 <body class="intro-active">
-  <!-- Full-Page Editorial Moodboard Intro (No Text, Unclipped Images) -->
+  <!-- Aligned Full-Page Editorial Moodboard Intro (No Text) -->
   <div class="reveal-overlay" id="introOverlay" role="presentation" title="Click anywhere to enter">
-    <div class="moodboard-canvas" id="moodboardCanvas">
-      <div class="mb-swatch mb-swatch--oxblood"></div>
-      <div class="mb-swatch mb-swatch--espresso"></div>
-
-      <div class="mb-piece mb-piece--1">
+    <div class="moodboard-grid" id="moodboardGrid">
+      <!-- Row 1: Warm Linen / Deep Crimson / Crisp Paper -->
+      <div class="board-cell board-cell--tone-linen">
         <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/salium11.png" alt="" loading="eager" decoding="sync"/>
       </div>
-      <div class="mb-piece mb-piece--2">
+      <div class="board-cell board-cell--tone-crimson">
         <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/roseandwine.png" alt="" loading="eager" decoding="sync"/>
       </div>
-      <div class="mb-piece mb-piece--3">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/roseandwinedebossnobackground.png" alt="" loading="eager" decoding="sync"/>
-      </div>
-      <div class="mb-piece mb-piece--4">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/1.png" alt="" loading="eager" decoding="sync"/>
-      </div>
-      <div class="mb-piece mb-piece--5">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/roseandwinesmall.png" alt="" loading="eager" decoding="sync"/>
-      </div>
-      <div class="mb-piece mb-piece--6">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/roseandwinesilver.png" alt="" loading="eager" decoding="sync"/>
-      </div>
-      <div class="mb-piece mb-piece--7">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Santrope.png" alt="" loading="eager" decoding="sync"/>
-      </div>
-      <div class="mb-piece mb-piece--8">
+      <div class="board-cell board-cell--tone-paper">
         <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Klogoembossed.png" alt="" loading="eager" decoding="sync"/>
       </div>
-      <div class="mb-piece mb-piece--9">
+
+      <!-- Row 2: Sand / Charcoal / Warm Cream (No adjacent crimson or matching tones) -->
+      <div class="board-cell board-cell--tone-sand">
+        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Santrope.png" alt="" loading="eager" decoding="sync"/>
+      </div>
+      <div class="board-cell board-cell--tone-charcoal">
+        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/roseandwinesilver.png" alt="" loading="eager" decoding="sync"/>
+      </div>
+      <div class="board-cell board-cell--tone-warm">
         <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/figure8rose.png" alt="" loading="eager" decoding="sync"/>
+      </div>
+
+      <!-- Row 3: Crisp Paper / Sand / Deep Crimson -->
+      <div class="board-cell board-cell--tone-paper">
+        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/1.png" alt="" loading="eager" decoding="sync"/>
+      </div>
+      <div class="board-cell board-cell--tone-sand">
+        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/roseandwinesmall.png" alt="" loading="eager" decoding="sync"/>
+      </div>
+      <div class="board-cell board-cell--tone-crimson">
+        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/roseandwinedebossnobackground.png" alt="" loading="eager" decoding="sync"/>
       </div>
     </div>
   </div>
@@ -873,10 +798,10 @@
   </div>
 
   <script>
-    // Full-page moodboard intro: pieces land one by one, full board shows ~0.5s, then reveals Write My Socials
+    // Full-page moodboard intro: cells reveal one by one, hold ~0.5s when full, then reveal Write My Socials
     document.addEventListener('DOMContentLoaded', function(){
       var overlay = document.getElementById('introOverlay');
-      var canvas = document.getElementById('moodboardCanvas');
+      var grid = document.getElementById('moodboardGrid');
       var launched = false;
       var timers = [];
 
@@ -890,17 +815,16 @@
         overlay.classList.add('hide');
       }
 
-      // 9 pieces land sequentially every 110ms, full board shows ~0.5s, then reveals Write My Socials
-      var stepInterval = 110;
+      var stepInterval = 105;
       for (var i = 1; i <= 9; i++) {
         (function(step){
           timers.push(setTimeout(function(){
-            canvas.classList.add('show-' + step);
+            grid.classList.add('revealed-' + step);
           }, step * stepInterval));
         })(i);
       }
 
-      var fullBoardShownAt = 9 * stepInterval + 280;
+      var fullBoardShownAt = 9 * stepInterval + 260;
       timers.push(setTimeout(launchWriteMySocials, fullBoardShownAt + 500));
 
       overlay.addEventListener('click', launchWriteMySocials);
