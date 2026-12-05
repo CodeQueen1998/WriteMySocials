@@ -25,7 +25,7 @@
       padding: 0;
       width: 100%;
       min-height: 100dvh;
-      background-color: #3a2416;
+      background-color: #2f1d11;
       color: #190e06;
       font-family: var(--font-body);
       overflow-x: hidden;
@@ -38,10 +38,10 @@
       top: 22px;
       left: 24px;
       z-index: 3100;
-      background: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.6);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(0, 0, 0, 0.14);
+      border: 1px solid rgba(0, 0, 0, 0.12);
       color: #000;
       padding: 8px 18px;
       border-radius: 0;
@@ -67,7 +67,7 @@
       align-items: center;
     }
     .social-icons a {
-      color: #1c1108;
+      color: #190e06;
       font-size: 1.15rem;
       transition: color 0.3s ease, transform 0.2s ease;
     }
@@ -80,7 +80,7 @@
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 3000;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid rgba(0, 0, 0, 0.08);
@@ -131,122 +131,117 @@
       color: #fff;
     }
 
-    /* ---------- Services Menu Stage on Chosen Background ---------- */
+    /* ---------- High-Res Leather Background & Organized Services Layout ---------- */
     .services-stage {
-      position: relative;
       min-height: 100dvh;
       width: 100%;
-      padding: 92px clamp(28px, 5vw, 72px) 52px;
+      padding: 96px clamp(28px, 5vw, 72px) 56px;
       background-image:
-        linear-gradient(rgba(238, 224, 204, 0.62), rgba(226, 206, 179, 0.68)),
+        linear-gradient(rgba(244, 234, 218, 0.72), rgba(235, 220, 198, 0.78)),
         url("https://github.com/CodeQueen1998/WriteMySocials/blob/main/Images/AdobeStock_2198458356.jpeg?raw=true");
       background-size: cover;
       background-position: center center;
       background-repeat: no-repeat;
+      background-attachment: fixed;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      overflow: hidden;
+      gap: 48px;
     }
 
-    .menu-layout {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(32px, 5vw, 84px);
-      align-items: start;
+    .services-container {
       width: 100%;
-      max-width: 1380px;
+      max-width: 1240px;
       margin: 0 auto;
     }
 
-    .col-heading {
-      font-family: var(--font-body);
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(28px, 4vw, 64px);
+      align-items: start;
+    }
+
+    .service-card {
+      background: rgba(255, 253, 249, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(25, 14, 6, 0.14);
+      padding: clamp(24px, 3vw, 40px);
+    }
+
+    .service-title {
+      font-family: var(--font-heading);
       font-weight: 500;
-      font-size: clamp(1.05rem, 2vw, 1.85rem);
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #111;
+      margin: 0 0 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(25, 14, 6, 0.14);
+    }
+
+    .subgroup-label {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #190e06;
+      margin: 18px 0 8px;
+    }
+
+    .service-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 2;
+      color: #222;
+    }
+
+    .service-list li::before {
+      content: "• ";
+      margin-right: 6px;
+      color: #190e06;
+    }
+
+    .secondary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(24px, 4vw, 64px);
+      margin-top: clamp(24px, 3.5vw, 44px);
+    }
+
+    .note-box {
+      background: rgba(255, 253, 249, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(25, 14, 6, 0.14);
+      padding: clamp(22px, 2.8vw, 34px);
+    }
+
+    .note-box h2 {
+      font-family: var(--font-heading);
+      font-weight: 500;
+      font-size: clamp(1.1rem, 1.6vw, 1.35rem);
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #190e06;
-      margin: 0 0 20px;
-      padding-left: clamp(0px, 4vw, 56px);
+      color: #111;
+      margin: 0 0 10px;
     }
 
-    .sub-heading {
+    .note-box p {
       font-family: var(--font-body);
-      font-weight: 500;
-      font-size: clamp(0.82rem, 1.2vw, 1.1rem);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #190e06;
-      margin: 22px 0 10px;
-    }
-
-    .clean-list {
-      list-style: disc;
-      padding-left: 22px;
-      margin: 0 0 18px;
-      font-family: var(--font-body);
-      font-weight: 400;
-      font-size: clamp(0.78rem, 1.1vw, 1rem);
-      line-height: 1.68;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: #190e06;
-    }
-
-    .clean-list li {
-      margin-bottom: 4px;
-    }
-
-    /* Rose illustration placed beside the menu at lowered opacity */
-    .rose-side-feature {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      align-self: center;
-      padding: clamp(12px, 2vw, 24px);
-      pointer-events: none;
-    }
-
-    .rose-side-feature img {
-      max-width: min(100%, 340px);
-      max-height: 46dvh;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      opacity: 0.22;
-      mix-blend-mode: multiply;
-      display: block;
-    }
-
-    .menu-bottom {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(28px, 6vw, 96px);
-      align-items: start;
-      width: 100%;
-      max-width: 1380px;
-      margin: 36px auto 0;
-    }
-
-    .bottom-block .sub-heading {
-      margin-top: 0;
-      margin-bottom: 10px;
-    }
-
-    .bottom-copy {
-      font-family: var(--font-body);
-      font-weight: 400;
-      font-size: clamp(0.78rem, 1.08vw, 0.98rem);
-      line-height: 1.62;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: #190e06;
+      font-weight: 300;
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: #222;
       margin: 0;
     }
 
@@ -254,17 +249,14 @@
       .menu-links {
         grid-template-columns: 1fr;
       }
-      .col-heading {
-        padding-left: 0;
+      .services-stage {
+        background-attachment: scroll;
+        padding: 84px 20px 40px;
       }
-      .menu-layout,
-      .menu-bottom {
+      .services-grid,
+      .secondary-grid {
         grid-template-columns: 1fr;
-        gap: 28px;
-      }
-      .rose-side-feature img {
-        max-width: 220px;
-        max-height: 28dvh;
+        gap: 24px;
       }
     }
   </style>
@@ -292,59 +284,52 @@
   </nav>
 
   <main class="services-stage">
-    <div class="menu-layout">
-      <section aria-labelledby="brand-heading">
-        <h1 id="brand-heading" class="col-heading">Brand Strategy &amp; Design:</h1>
+    <div class="services-container">
+      <div class="services-grid">
+        <section class="service-card" aria-labelledby="brand-heading">
+          <h1 id="brand-heading" class="service-title">Brand Strategy &amp; Design</h1>
 
-        <h2 class="sub-heading">Strategy:</h2>
-        <ul class="clean-list">
-          <li>Heritage and Story</li>
-          <li>Mission Direction</li>
-          <li>Target Audience</li>
-          <li>Brand Values</li>
-          <li>Competitor Analysis</li>
-        </ul>
+          <div class="subgroup-label">Strategy</div>
+          <ul class="service-list">
+            <li>Heritage and Story</li>
+            <li>Mission Direction</li>
+            <li>Target Audience</li>
+            <li>Brand Values</li>
+            <li>Competitor Analysis</li>
+          </ul>
 
-        <h2 class="sub-heading">Design:</h2>
-        <ul class="clean-list">
-          <li>Primary, Secondary Logo, Submark and Favicon</li>
-          <li>Colour Palette</li>
-          <li>Font Palette</li>
-        </ul>
-      </section>
+          <div class="subgroup-label">Design</div>
+          <ul class="service-list">
+            <li>Primary, Secondary Logo, Submark and Favicon</li>
+            <li>Colour Palette</li>
+            <li>Font Palette</li>
+          </ul>
+        </section>
 
-      <section aria-labelledby="email-heading">
-        <h2 id="email-heading" class="col-heading">Email Design &amp; Marketing:</h2>
+        <section class="service-card" aria-labelledby="email-heading">
+          <h2 id="email-heading" class="service-title">Email Design &amp; Marketing</h2>
 
-        <ul class="clean-list" style="margin-top: 24px;">
-          <li>Klaviyo / ESP Audit &amp; Revenue Opportunity Map</li>
-          <li>Core Flows (Welcome, Cart, Browse, Post-Purchase &amp; Win-Back)</li>
-          <li>12 Editorial Email Campaigns &amp; 4 SMS Drops Monthly</li>
-          <li>Copywriting, A/B Testing &amp; List Segmentation</li>
-          <li>Monthly Revenue Attribution &amp; Psychology Reports</li>
-        </ul>
+          <ul class="service-list">
+            <li>Klaviyo / ESP Audit &amp; Revenue Opportunity Map</li>
+            <li>Core Flows (Welcome, Cart, Browse, Post-Purchase &amp; Win-Back)</li>
+            <li>12 Editorial Email Campaigns &amp; 4 SMS Drops Monthly</li>
+            <li>Copywriting, A/B Testing &amp; List Segmentation</li>
+            <li>Monthly Revenue Attribution &amp; Psychology Reports</li>
+          </ul>
+        </section>
+      </div>
 
-        <div class="rose-side-feature" aria-hidden="true">
-          <img
-            src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/figure8rose.png"
-            alt=""
-            loading="eager"
-            decoding="sync"
-          />
-        </div>
-      </section>
-    </div>
+      <div class="secondary-grid">
+        <section class="note-box" aria-labelledby="content-heading">
+          <h2 id="content-heading">Content Creation</h2>
+          <p>Social media management and content creation services will be launching in 2027. We will update the service list when the new services are added.</p>
+        </section>
 
-    <div class="menu-bottom">
-      <section class="bottom-block" aria-labelledby="content-heading">
-        <h2 id="content-heading" class="sub-heading">Content Creation:</h2>
-        <p class="bottom-copy">Social media management and content creation services will be launching in 2027.</p>
-      </section>
-
-      <section class="bottom-block" aria-labelledby="addons-heading">
-        <h2 id="addons-heading" class="sub-heading">Add Ons:</h2>
-        <p class="bottom-copy">To request stand alone copywriting, design or strategy services, DM us for info.</p>
-      </section>
+        <section class="note-box" aria-labelledby="addons-heading">
+          <h2 id="addons-heading">Add-Ons</h2>
+          <p>To request stand-alone copywriting, design, or strategy services, DM us for info.</p>
+        </section>
+      </div>
     </div>
   </main>
 
