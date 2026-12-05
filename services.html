@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
-  <title>Write My Socials — Editorial Brand Worlds, Strategy, Design &amp; Email Marketing</title>
+  <title>Write My Socials — Services</title>
 
-  <!-- Cleaned unused fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
@@ -13,7 +12,6 @@
 
   <style>
     :root {
-      --gap: clamp(3rem, 6vw, 6cm);
       --font-heading: 'Playfair Display', serif;
       --font-body: 'Poppins', sans-serif;
     }
@@ -25,134 +23,51 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: #fff;
+      min-height: 100%;
+      background-color: #fff;
+      background-image: url("https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/2.png");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
       color: #000;
       font-family: var(--font-heading);
       overflow-x: hidden;
       max-width: 100vw;
-      scroll-behavior: smooth;
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: high-quality;
     }
 
-    body.menu-open {
-      overflow: hidden;
-    }
-
-    /* ---------- Intro Splash Overlay ---------- */
-    .reveal-overlay {
-      position: fixed;
-      inset: 0;
-      background: #fff;
-      z-index: 4000;
-      opacity: 1;
-      visibility: visible;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 0.4s ease, visibility 0s linear 0.4s;
-      overflow: hidden;
-    }
-    .reveal-overlay.hide {
-      opacity: 0;
-      visibility: hidden;
-    }
-
-    .intro-stage {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      padding: 0 24px;
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .intro-center {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      min-width: 160px;
-      text-align: center;
-    }
-    .intro-center > * {
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-    .intro-logo {
-      width: min(50vw, 460px);
-      height: auto;
-      mix-blend-mode: multiply;
-    }
-    .intro-circle {
-      width: min(12vw, 86px);
-      height: auto;
-    }
-    .intro-circle text {
-      font-family: var(--font-body);
-      font-size: 12px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      fill: #000;
-    }
-    .intro-circle-spin {
-      transform-origin: 50% 50%;
-      animation: spin 18s linear infinite;
-    }
-    .intro-sig {
-      width: min(28vw, 260px);
-      height: auto;
-      opacity: 0.95;
-      mix-blend-mode: multiply;
-    }
-
-    .intro-stage.show-logo .intro-logo { opacity: 1; transform: none; }
-    .intro-stage.show-circle .intro-circle { opacity: 1; transform: none; }
-    .intro-stage.show-sig .intro-sig { opacity: 1; transform: none; }
-
-    /* ---------- Navigation & Fullscreen Image Menu ---------- */
+    /* ---------- Top Navigation & Controls (Preserved) ---------- */
     .menu-btn {
       position: fixed;
       top: 22px;
       left: 24px;
-      z-index: 3200;
-      background: rgba(255, 255, 255, 0.78);
+      z-index: 3100;
+      background: rgba(255, 255, 255, 0.6);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(0, 0, 0, 0.14);
+      border: 1px solid rgba(0, 0, 0, 0.12);
       color: #000;
-      padding: 9px 18px;
+      padding: 8px 18px;
       border-radius: 0;
       font-family: var(--font-body);
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
       cursor: pointer;
       transition: all 0.3s ease;
     }
     .menu-btn:hover {
-      background: rgba(0, 0, 0, 0.92);
+      background: rgba(0, 0, 0, 0.9);
       color: #fff;
       border-color: transparent;
-    }
-    body.menu-open .menu-btn {
-      background: rgba(255, 255, 255, 0.9);
-      color: #000;
-      border-color: rgba(0, 0, 0, 0.2);
-    }
-    body.menu-open .menu-btn:hover {
-      background: #000;
-      color: #fff;
     }
 
     .social-icons {
       position: fixed;
       top: 22px;
       right: 28px;
-      z-index: 3200;
+      z-index: 3100;
       display: flex;
       gap: 20px;
       align-items: center;
@@ -169,494 +84,103 @@
 
     .menu-bar {
       position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100dvh;
+      top: 0; left: 0; right: 0;
       z-index: 3000;
-      background-color: #111;
-      background-image: url("https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/2.png");
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.35s ease, visibility 0s linear 0.35s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: clamp(84px, 14vh, 120px) clamp(20px, 6vw, 48px) clamp(64px, 10vh, 96px);
-      overflow-y: auto;
-    }
-    .menu-bar::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.28);
-      pointer-events: none;
-      z-index: 0;
+      transform: translateY(-100%);
+      transition: transform 0.35s ease, opacity 0.35s ease, visibility 0s linear 0.35s;
+      padding: 20px 0;
     }
     body.menu-open .menu-bar {
       opacity: 1;
       visibility: visible;
-      transition: opacity 0.35s ease, visibility 0s linear 0s;
+      transform: translateY(0);
+      transition: transform 0.35s ease, opacity 0.35s ease, visibility 0s linear 0s;
     }
 
     .menu-inner {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 720px;
-      margin: auto;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 8px 20px;
       display: flex;
       justify-content: center;
-      align-items: center;
     }
 
     .menu-links {
-      width: 100%;
-      max-width: 440px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      width: min(880px, 100%);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
     }
     .menu-links a {
-      display: block;
-      width: 100%;
       text-decoration: none;
-      color: #111;
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(0, 0, 0, 0.16);
-      padding: 16px 24px;
-      text-align: center;
-      font-family: var(--font-body);
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      transition: all 0.25s ease;
-    }
-    .menu-links a:hover,
-    .menu-links a:focus-visible {
-      background: #000;
-      color: #fff;
-      border-color: #000;
-      outline: none;
-    }
-
-    /* ---------- Hero Section ---------- */
-    .hero {
-      max-width: 1100px;
-      margin: 140px auto 0;
-      padding: 0 24px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-      z-index: 1;
-      text-align: center;
-    }
-
-    .circle-wrap {
-      position: absolute;
-      top: 65%;
-      left: -150px;
-      z-index: 10;
-    }
-    .circle-wrap svg { width: 160px; height: auto; display: block; }
-    .circle-wrap text { font-family: var(--font-body); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; fill: #000; }
-    .circle-spin { transform-origin: 50% 50%; animation: spin 18s linear infinite; }
-    @keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
-
-    .logo-wrap { position: relative; display: inline-block; margin: 0 auto; }
-    .logo { display: block; margin: 0 auto; width: min(70vw, 680px); max-width: 680px; height: auto; mix-blend-mode: multiply; }
-    .signature {
-      position: absolute;
-      right: -5%;
-      top: 85%;
-      width: min(42vw, 320px);
-      max-width: 320px;
-      height: auto;
-      opacity: 0.95;
-      pointer-events: none;
-      mix-blend-mode: multiply;
-      z-index: 5;
-    }
-
-    .after-hero { 
-      position: relative; 
-      z-index: 2; 
-      margin-top: clamp(140px, 18vh, 220px); 
-      display: flex; 
-      flex-direction: column; 
-      gap: clamp(100px, 14vw, 180px); 
-      padding-bottom: 120px; 
-    }
-
-    .reveal { opacity: 0; transform: translateY(20px); will-change: transform, opacity; }
-    .reveal.in { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.6s ease; }
-
-    .stagger { opacity: 0; transform: translateY(16px); transition: opacity 0.65s ease, transform 0.65s ease; }
-    body.loaded .hero .stagger:nth-of-type(1) { transition-delay: 0.05s; }
-    body.loaded .words .stagger:nth-of-type(1) { transition-delay: 0.3s; }
-    body.loaded .words .stagger:nth-of-type(2) { transition-delay: 0.45s; }
-    body.loaded .stagger { opacity: 1; transform: none; }
-
-    .words { text-align: center; max-width: 860px; margin: 0 auto; padding: 0 24px; }
-    .words .l2 {
-      font-family: var(--font-body);
-      font-weight: 400;
-      font-size: clamp(1.35rem, 2.8vw, 1.8rem);
-      letter-spacing: 0.01em;
-      color: #111;
-      line-height: 1.55;
-    }
-    .words .l3 {
-      font-family: var(--font-body);
-      font-weight: 300;
-      font-size: clamp(0.95rem, 1.8vw, 1.1rem);
-      margin-top: 1.8rem;
-      opacity: 0.8;
-      line-height: 1.85;
-    }
-
-    /* ---------- Service Pillars Grid ---------- */
-    .services-wrapper {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 32px;
-      width: 100%;
-    }
-
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
-      text-align: center;
-      width: 100%;
-    }
-    .pillar-box {
-      position: relative;
-      padding: 40px 28px;
-      border: 1px solid rgba(0,0,0,0.06);
-      transition: all 0.4s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      background: #fafafa;
-    }
-    .pillar-box:hover {
-      background: #fff;
-      border-color: rgba(0,0,0,0.2);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
-    }
-    .pillar-box.featured-pillar {
-      border: 1px solid #000;
-      background: #fff;
-    }
-    .pillar-box.featured-pillar:hover {
-      border-color: #000;
-    }
-    .popular-circle-badge {
-      position: absolute;
-      top: -36px;
-      right: -22px;
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
-      background: #fff;
-      border: 1px solid #000;
       color: #000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border: 1px solid rgba(0,0,0,0.12);
+      padding: 12px 14px;
       text-align: center;
-      padding: 8px;
       font-family: var(--font-body);
-      font-size: 0.56rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      line-height: 1.35;
-      text-transform: uppercase;
-      z-index: 10;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
-      transform: rotate(8deg);
-    }
-    .pillar-box h3 {
-      font-family: var(--font-body);
-      font-weight: 400;
-      font-size: 0.75rem;
-      letter-spacing: 0.4em;
-      color: #999;
-      margin-bottom: 20px;
-    }
-    .pillar-box h4 {
-      font-family: var(--font-body);
-      font-weight: 500;
-      font-size: 1.05rem;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-      letter-spacing: 0.14em;
-      line-height: 1.45;
-    }
-    .pillar-box .benefit-text {
-      font-family: var(--font-body);
-      font-size: 0.88rem;
-      line-height: 1.8;
-      color: #555;
-      font-weight: 300;
-    }
-    .pillar-box .service-subgroup {
-      margin-top: 20px;
-      width: 100%;
-    }
-    .pillar-box .subgroup-label {
-      font-family: var(--font-body);
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #000;
-      margin: 14px 0 6px;
-    }
-    .pillar-box .service-list {
-      margin: 8px 0 0;
-      padding: 0;
-      list-style: none;
-      font-family: var(--font-body);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      line-height: 2.1;
-      color: #222;
-    }
-    .pillar-box .status-note {
-      margin-top: 20px;
-      padding: 14px 16px;
-      border-top: 1px solid rgba(0,0,0,0.08);
-      border-bottom: 1px solid rgba(0,0,0,0.08);
-      font-family: var(--font-body);
-      font-size: 0.76rem;
+      font-size: 0.8rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      line-height: 1.75;
-      color: #333;
-      width: 100%;
-    }
-
-    .pillar-link {
-      display: inline-block;
-      margin-top: auto;
-      padding-top: 28px;
-      font-family: var(--font-body);
-      font-size: 0.72rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: #000;
-      font-weight: 500;
-      transition: opacity 0.3s;
-    }
-    .pillar-link:hover { opacity: 0.6; }
-
-    /* ---------- Bespoke Add-Ons Bar ---------- */
-    .addons-bar {
-      margin-top: 32px;
-      padding: 40px 44px;
-      border: 1px solid rgba(0,0,0,0.08);
-      background: #fafafa;
-      transition: all 0.4s ease;
-      text-align: center;
-    }
-    .addons-bar:hover {
-      background: #fff;
-      border-color: rgba(0,0,0,0.2);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
-    }
-    .addons-eyebrow {
-      font-family: var(--font-body);
-      font-size: 0.7rem;
-      letter-spacing: 0.35em;
-      text-transform: uppercase;
-      color: #999;
-      margin: 0 0 10px;
-    }
-    .addons-title {
-      font-family: var(--font-body);
-      font-weight: 500;
-      font-size: 1rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      margin: 0 0 12px;
-      color: #111;
-    }
-    .addons-copy {
-      max-width: 680px;
-      margin: 0 auto 24px;
-      font-family: var(--font-body);
-      font-size: 0.88rem;
-      font-weight: 300;
-      line-height: 1.8;
-      color: #555;
-    }
-
-    /* ---------- Portfolio Marquee ---------- */
-    .marquee-wrap {
-      width: 100vw;
-      overflow: hidden;
-      margin-left: calc(-50vw + 50%);
-      margin-right: calc(-50vw + 50%);
-    }
-    .marquee-track {
-      display: flex;
-      gap: 2vw;
-      padding: 0 2vw;
-      width: max-content;
-      animation: marquee-scroll 34s linear infinite;
-    }
-    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
-    .marquee-track img {
-      height: 42vh;
-      width: auto;
-      border-radius: 2px;
-      display: block;
-      object-fit: cover;
-    }
-    @keyframes marquee-scroll {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-
-    /* ---------- Press / Features ---------- */
-    .clients-featured {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 0 24px;
-      text-align: center;
-      width: 100%;
-    }
-    .clients-heading {
-      font-family: var(--font-body);
-      font-weight: 400;
-      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
-      color: #111;
-      margin: 0 0 32px;
-    }
-    .clients-stack {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      row-gap: 20px;
-      column-gap: 36px;
-      max-width: 640px;
-      margin: 0 auto;
-    }
-    .client-name {
-      white-space: nowrap;
-      font-family: var(--font-body);
-      font-weight: 300;
-      font-size: clamp(0.9rem, 1.8vw, 1.05rem);
-      color: #333;
-      opacity: 0;
-      transform: scale(0.85);
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-    .client-name.show { opacity: 1; transform: scale(1); }
-
-    /* ---------- Call To Action ---------- */
-    .cta {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 0 24px;
-      text-align: center;
-      width: 100%;
-    }
-    .cta-eyebrow {
-      font-family: var(--font-body);
-      font-weight: 400;
-      font-size: clamp(1.2rem, 2.5vw, 1.5rem);
-      color: #111;
-      margin-bottom: 12px;
-    }
-    .cta-heading {
-      font-family: var(--font-body);
-      font-weight: 300;
-      font-size: clamp(0.95rem, 1.8vw, 1.05rem);
-      line-height: 1.85;
-      color: #333;
-      margin: 0 0 36px;
-      opacity: 0.85;
-    }
-
-    .cta-button {
-      display: inline-block;
-      font-family: var(--font-body);
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: #000;
-      background: rgba(255, 255, 255, 0.8);
-      border: 1px solid rgba(0, 0, 0, 0.2);
-      padding: 18px 42px;
       transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.5);
+      white-space: nowrap;
     }
-    .cta-button:hover {
-      background: #000;
+    .menu-links a:hover {
+      border-color: #000;
+      background: rgba(0, 0, 0, 0.9);
       color: #fff;
-      border-color: transparent;
     }
 
-    .bottom-tagline {
-      position: fixed; left: 0; right: 0; bottom: 0; width: 100%;
-      background: #000; color: #fff; font-family: var(--font-body);
-      font-size: 0.75rem; letter-spacing: 0.2em; white-space: nowrap; overflow: hidden; z-index: 900;
-      padding: 8px 0;
+    /* ---------- Services Image Fitted Underneath ---------- */
+    .services-page {
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 84px 24px 40px;
     }
-    .bottom-tagline span { display: inline-block; padding-left: 100%; animation: tick 25s linear infinite; }
-    @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 
-    /* Responsive Tweaks */
-    @media(max-width: 900px) {
-      .hero { margin-top: 100px; }
-      .circle-wrap { position: static; margin: 24px auto 0; }
-      .after-hero { margin-top: 140px; gap: 80px; padding-bottom: 90px; }
-      .services-wrapper { padding: 0 20px; }
-      .pillars-grid { grid-template-columns: 1fr; gap: 36px; }
-      .pillar-box { padding: 32px 20px; }
-      .popular-circle-badge { top: -28px; right: 12px; width: 76px; height: 76px; font-size: 0.52rem; }
-      .addons-bar { padding: 32px 20px; }
-      .signature { position: relative; right: 0; top: 0; margin: 16px auto 0; width: 220px; }
-      .menu-btn { top: 16px; left: 16px; padding: 8px 14px; font-size: 0.72rem; }
-      .social-icons { top: 16px; right: 16px; gap: 14px; }
-      .menu-links { max-width: 340px; gap: 12px; }
-      .menu-links a { padding: 14px 18px; font-size: 0.78rem; }
+    .services-photo-frame {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .services-photo {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100dvh - 124px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    @media (max-width: 900px) {
+      .menu-links {
+        grid-template-columns: 1fr;
+      }
+      .services-page {
+        padding: 76px 16px 28px;
+      }
+      .services-photo {
+        max-height: calc(100dvh - 104px);
+      }
     }
   </style>
 </head>
 
 <body>
-  <!-- Intro Splash Screen -->
-  <div class="reveal-overlay" id="introOverlay">
-    <div class="intro-stage" id="introStage">
-      <div class="intro-center">
-        <img class="intro-logo" src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Screenshot%202025-10-27%20at%2011.45.04.png" alt="Write My Socials"/>
-        <svg class="intro-circle" viewBox="0 0 220 220">
-          <defs><path id="introCirclePath" d="M110,110 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0"/></defs>
-          <g class="intro-circle-spin">
-            <text><textPath href="#introCirclePath">WRITE MY SOCIALS • BRAND STRATEGY &amp; DESIGN • EMAIL MARKETING • 2027 SERVICES •</textPath></text>
-          </g>
-        </svg>
-        <img class="intro-sig" src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Screenshot%202025-10-29%20at%2004.14.31.png" alt="With love"/>
-      </div>
-    </div>
-  </div>
-
   <button class="menu-btn" aria-expanded="false" aria-controls="menuBar">MENU</button>
-  
+
   <div class="social-icons">
     <a href="https://linktr.ee/siyanadeveaux" target="_blank" rel="noopener" aria-label="Book Consultation"><i class="far fa-calendar"></i></a>
     <a href="https://www.instagram.com/writemysocials" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
@@ -664,7 +188,7 @@
     <a href="https://www.tiktok.com/@writemysocials" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
   </div>
 
-  <nav class="menu-bar" id="menuBar" aria-label="Main Navigation">
+  <nav class="menu-bar" id="menuBar">
     <div class="menu-inner">
       <div class="menu-links">
         <a href="./">Home</a>
@@ -675,205 +199,31 @@
     </div>
   </nav>
 
-  <header class="hero">
-    <div class="logo-wrap stagger">
-      <div class="circle-wrap">
-        <svg viewBox="0 0 220 220">
-          <defs><path id="circlePath" d="M110,110 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0"/></defs>
-          <g class="circle-spin">
-            <text><textPath href="#circlePath">WRITE MY SOCIALS • BRAND STRATEGY &amp; DESIGN • EMAIL MARKETING • 2027 SERVICES •</textPath></text>
-          </g>
-        </svg>
-      </div>
-      <img class="logo" src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Screenshot%202025-10-27%20at%2011.45.04.png" alt="Write My Socials"/>
-      <img class="signature" src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Screenshot%202025-10-29%20at%2004.14.31.png" alt="With love"/>
+  <main class="services-page">
+    <div class="services-photo-frame">
+      <img
+        class="services-photo"
+        src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/111.png"
+        alt="Write My Socials Services"
+      />
     </div>
-  </header>
-
-  <div class="after-hero">
-    <section class="words">
-      <div class="l2 stagger">Our 2027 WriteMySocials Services</div>
-      <div class="l3 stagger">We build editorial brand worlds and launch campaigns for modern beauty, fashion, and lifestyle founders—combining intentional brand strategy and visual identity with high-converting email and SMS retention.</div>
-    </section>
-
-    <section class="services-wrapper">
-      <div class="pillars-grid">
-        <div class="pillar-box featured-pillar reveal">
-          <div class="popular-circle-badge">2027 Lineup</div>
-          <h3>01</h3>
-          <h4>Brand Strategy &amp; Design</h4>
-          <p class="benefit-text">Foundational brand positioning and cohesive visual identity systems crafted for modern beauty, fashion, and lifestyle brands.</p>
-
-          <div class="service-subgroup">
-            <div class="subgroup-label">Strategy</div>
-            <ul class="service-list">
-              <li>Heritage and Story</li>
-              <li>Mission Direction</li>
-              <li>Target Audience</li>
-              <li>Brand Values</li>
-              <li>Competitor Analysis</li>
-            </ul>
-          </div>
-
-          <div class="service-subgroup">
-            <div class="subgroup-label">Design</div>
-            <ul class="service-list">
-              <li>Primary, Secondary Logo, Submark and Favicon</li>
-              <li>Colour Palette</li>
-              <li>Font Palette</li>
-            </ul>
-          </div>
-
-          <a href="./services.html" class="pillar-link">Explore Service —</a>
-        </div>
-
-        <div class="pillar-box reveal">
-          <h3>02</h3>
-          <h4>Email Design &amp; Marketing</h4>
-          <p class="benefit-text">Strategic email and SMS systems, editorial campaigns, and psychology-backed retention flows built to turn subscribers into repeat buyers.</p>
-          <ul class="service-list">
-            <li>Klaviyo / ESP Audit &amp; Revenue Opportunity Map</li>
-            <li>Core Flows (Welcome, Cart, Browse, Post-Purchase &amp; Win-Back)</li>
-            <li>12 Editorial Email Campaigns &amp; 4 SMS Drops Monthly</li>
-            <li>Copywriting, A/B Testing &amp; List Segmentation</li>
-            <li>Monthly Revenue Attribution &amp; Psychology Reports</li>
-          </ul>
-          <a href="./services.html" class="pillar-link">Explore Service —</a>
-        </div>
-
-        <div class="pillar-box reveal">
-          <h3>03</h3>
-          <h4>Content Creation</h4>
-          <p class="benefit-text">Social media management and content creation services will be launching in 2027.</p>
-          <div class="status-note">
-            Launching in 2027 — We will update the service list when the new services are added.
-          </div>
-          <a href="./services.html" class="pillar-link">View Updates —</a>
-        </div>
-      </div>
-
-      <!-- Add-Ons Bar -->
-      <div class="addons-bar reveal">
-        <p class="addons-eyebrow">2027 Service Lineup</p>
-        <h4 class="addons-title">Add-Ons</h4>
-        <p class="addons-copy">To request stand-alone copywriting, design, or strategy services, DM us for info.</p>
-        <a href="https://www.instagram.com/writemysocials" target="_blank" rel="noopener" class="pillar-link" style="padding-top: 0;">DM Us For Info —</a>
-      </div>
-    </section>
-
-    <div class="marquee-wrap reveal">
-      <div class="marquee-track">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/main/Images/work%20sample1.jpg" alt="Work 1">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/main/Images/work%20sample2.jpg" alt="Work 2">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/main/Images/work%20sample3.jpg" alt="Work 3">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/main/Images/work%20sample4.jpg" alt="Work 4">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/main/Images/work%20sample1.jpg" alt="Work 1" aria-hidden="true">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/main/Images/work%20sample2.jpg" alt="Work 2" aria-hidden="true">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/main/Images/work%20sample3.jpg" alt="Work 3" aria-hidden="true">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/main/Images/work%20sample4.jpg" alt="Work 4" aria-hidden="true">
-      </div>
-    </div>
-
-    <section class="clients-featured reveal">
-      <h3 class="clients-heading">Where Our Clients Have Been Featured</h3>
-      <div class="clients-stack">
-        <span class="client-name">Vanity Fair</span>
-        <span class="client-name">Marie Claire</span>
-        <span class="client-name">Hello May</span>
-        <span class="client-name">Sunrise</span>
-        <span class="client-name">TechRadar</span>
-        <span class="client-name">PCMag</span>
-        <span class="client-name">Home and Away</span>
-        <span class="client-name">The Gadget Flow</span>
-      </div>
-    </section>
-
-    <section class="cta reveal">
-      <p class="cta-eyebrow">Work With Us</p>
-      <h2 class="cta-heading">Building a modern beauty, fashion, or lifestyle brand for 2027? Book a discovery call or DM us to inquire about brand strategy, design, email marketing, or stand-alone add-ons.</h2>
-      <a href="https://linktr.ee/siyanadeveaux" target="_blank" rel="noopener" class="cta-button">BOOK A DISCOVERY CALL —</a>
-    </section>
-  </div>
-
-  <div class="bottom-tagline">
-    <span>WRITEMYSOCIALS • 2027 SERVICES • BRAND STRATEGY &amp; DESIGN • EMAIL DESIGN &amp; MARKETING • CONTENT CREATION LAUNCHING 2027 • STAND-ALONE ADD-ONS •&nbsp;</span>
-  </div>
+  </main>
 
   <script>
-    // Intro sequence
-    document.addEventListener('DOMContentLoaded', function(){
-      var overlay = document.getElementById('introOverlay');
-      var stage = document.getElementById('introStage');
-      
-      setTimeout(function(){ stage.classList.add('show-logo'); }, 200);
-      setTimeout(function(){ stage.classList.add('show-circle'); }, 800);
-      setTimeout(function(){ stage.classList.add('show-sig'); }, 1400);
-      setTimeout(function(){
-        overlay.classList.add('hide');
-        document.body.classList.add('loaded');
-      }, 2200);
-    });
-
-    // Menu toggle
     (function(){
       var btn = document.querySelector('.menu-btn');
       var root = document.body;
-      function setMenuState(open){
-        root.classList.toggle('menu-open', open);
-        btn.setAttribute('aria-expanded', String(open));
-        btn.textContent = open ? 'CLOSE' : 'MENU';
-      }
       btn.addEventListener('click', function(){
-        var open = !root.classList.contains('menu-open');
-        setMenuState(open);
+        var open = root.classList.toggle('menu-open');
+        btn.setAttribute('aria-expanded', open);
       });
-      document.addEventListener('keydown', function(e){
-        if(e.key === 'Escape' && root.classList.contains('menu-open')){
-          setMenuState(false);
+      document.addEventListener('click', function(e){
+        if(root.classList.contains('menu-open') && !e.target.closest('#menuBar') && !e.target.closest('.menu-btn')){
+          root.classList.remove('menu-open');
+          btn.setAttribute('aria-expanded', 'false');
         }
       });
     })();
-
-    // Animated client list
-    (function(){
-      var names = document.querySelectorAll('.client-name');
-      if(!names.length) return;
-      var appearStep = 800;
-      var holdTime = 1800;
-      var restTime = 700;
-      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      
-      function cycle(){
-        if(reduceMotion) return;
-        var i = 0;
-        function landNext(){
-          if(i < names.length){
-            names[i].classList.add('show');
-            i++;
-            setTimeout(landNext, appearStep);
-          } else {
-            setTimeout(function(){
-              names.forEach(function(el){ el.classList.remove('show'); });
-              setTimeout(cycle, restTime);
-            }, holdTime);
-          }
-        }
-        landNext();
-      }
-      cycle();
-    })();
-
-    // Scroll Observer
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ 
-        if(e.isIntersecting){ 
-          e.target.classList.add('in'); 
-          io.unobserve(e.target); 
-        } 
-      });
-    }, { threshold: 0.1 });
-    
-    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
   </script>
 </body>
 </html>
