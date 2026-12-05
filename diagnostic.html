@@ -55,7 +55,7 @@
             --ink: #111111;
             --cream: #fdfcfa;
             --muted: #5e5852;
-            --line: rgba(17, 17, 17, 0.08);
+            --line: rgba(17, 17, 17, 0.1);
             --font-heading: 'Alta Brand', 'EB Garamond', Garamond, 'Playfair Display', serif;
             --font-body: 'Filena Brand', 'Poppins', sans-serif;
             --font-accent: 'Gravity 1 Brand', 'Cormorant Garamond', Garamond, serif;
@@ -68,7 +68,14 @@
         }
 
         html, body {
-            background: var(--cream);
+            background-color: #2f1d11;
+            background-image:
+                linear-gradient(rgba(253, 252, 250, 0.84), rgba(247, 242, 234, 0.88)),
+                url("https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/ac706f2583bbf3559c4e969de945e6fc07620ff0/Images/AdobeStock_2108998656.jpeg");
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
             color: var(--ink);
             font-family: var(--font-body);
             line-height: 1.75;
@@ -83,7 +90,7 @@
             top: 22px;
             left: 24px;
             z-index: 3100;
-            background: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.65);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(0, 0, 0, 0.12);
@@ -125,7 +132,7 @@
             position: fixed;
             top: 0; left: 0; right: 0;
             z-index: 3000;
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid rgba(0, 0, 0, 0.08);
@@ -247,7 +254,9 @@
         }
 
         .deliverables-card {
-            background: #fff;
+            background: rgba(255, 255, 255, 0.84);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             border: 1px solid var(--line);
             padding: 48px 44px;
         }
@@ -278,7 +287,9 @@
             max-width: 850px;
             margin: 0 auto 110px;
             padding: 68px 56px;
-            background: #fff;
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             border: 1px solid var(--line);
         }
 
@@ -384,7 +395,7 @@
         }
 
         .cta-button.secondary {
-            background: transparent;
+            background: rgba(255, 255, 255, 0.75);
             color: var(--ink);
             margin-left: 18px;
         }
@@ -395,6 +406,7 @@
         }
 
         @media (max-width: 900px) {
+            html, body { background-attachment: scroll; }
             .menu-links { grid-template-columns: 1fr; }
             .grid-2 { grid-template-columns: 1fr; gap: 56px; }
             .form-section { padding: 40px 24px; }
