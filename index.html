@@ -37,22 +37,18 @@
       overflow: hidden;
     }
 
-    /* ---------- Intro Splash Overlay (Max 2s Sequential Collage) ---------- */
+    /* ---------- Full-Bleed Scattered Editorial Moodboard Intro (No Text) ---------- */
     .reveal-overlay {
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100dvh;
-      background: #f5f2ec;
+      background: #efeae2;
       z-index: 4000;
       opacity: 1;
       visibility: visible;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: clamp(16px, 4vw, 40px);
-      transition: opacity 0.35s ease, visibility 0s linear 0.35s;
       overflow: hidden;
+      transition: opacity 0.35s ease, visibility 0s linear 0.35s;
       cursor: pointer;
     }
     .reveal-overlay.hide {
@@ -61,102 +57,123 @@
       pointer-events: none;
     }
 
-    .intro-stage {
-      position: relative;
-      width: min(92vw, 680px);
-      max-height: 80dvh;
-      margin: auto;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(2, minmax(110px, 1fr));
-      gap: clamp(8px, 1.5vw, 14px);
-      padding: clamp(10px, 2vw, 18px);
-      background: #fff;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
-    }
-
-    .intro-piece {
+    .moodboard-canvas {
       position: relative;
       width: 100%;
       height: 100%;
-      min-height: clamp(110px, 24dvh, 220px);
       overflow: hidden;
-      background: #ece8e1;
-      opacity: 0;
-      transform: translateY(18px) scale(0.96);
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
     }
-    .intro-piece img {
+
+    .mb-tile {
+      position: absolute;
+      overflow: hidden;
+      background: #e6dfd5;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.14);
+      opacity: 0;
+      transition: opacity 0.18s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+
+    .mb-tile img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .intro-stage.step-1 .intro-piece:nth-child(1),
-    .intro-stage.step-2 .intro-piece:nth-child(2),
-    .intro-stage.step-3 .intro-piece:nth-child(3),
-    .intro-stage.step-4 .intro-piece:nth-child(4),
-    .intro-stage.step-5 .intro-piece:nth-child(5),
-    .intro-stage.step-6 .intro-piece:nth-child(6) {
+    /* Tight framing so logos/marks read clearly without excess background */
+    .mb-tile--1 { left: -3%; top: -3%; width: 38%; height: 39%; z-index: 1; transform: translate(-24px, -20px) rotate(-2.5deg); }
+    .mb-tile--1 img { transform: scale(1.42) translate(-2%, 4%); }
+
+    .mb-tile--2 { left: 31%; top: -2%; width: 39%; height: 36%; z-index: 2; transform: translate(0, -24px) rotate(1.8deg); }
+    .mb-tile--2 img { transform: scale(1.48); }
+
+    .mb-tile--3 { right: -3%; top: -2%; width: 36%; height: 42%; z-index: 3; transform: translate(24px, -18px) rotate(2.2deg); }
+    .mb-tile--3 img { transform: scale(1.38); }
+
+    .mb-tile--4 { left: -2%; top: 31%; width: 35%; height: 38%; z-index: 4; transform: translate(-26px, 0) rotate(2deg); }
+    .mb-tile--4 img { transform: scale(1.45); }
+
+    .mb-tile--5 { left: 30%; top: 29%; width: 41%; height: 41%; z-index: 5; transform: scale(0.9) rotate(-1.5deg); }
+    .mb-tile--5 img { transform: scale(1.52); }
+
+    .mb-tile--6 { right: -2%; top: 34%; width: 37%; height: 37%; z-index: 6; transform: translate(26px, 8px) rotate(-2deg); }
+    .mb-tile--6 img { transform: scale(1.45); }
+
+    .mb-tile--7 { left: -3%; bottom: -3%; width: 39%; height: 38%; z-index: 7; transform: translate(-20px, 24px) rotate(-1.8deg); }
+    .mb-tile--7 img { transform: scale(1.42); }
+
+    .mb-tile--8 { left: 32%; bottom: -3%; width: 37%; height: 36%; z-index: 8; transform: translate(0, 26px) rotate(2.4deg); }
+    .mb-tile--8 img { transform: scale(1.44); }
+
+    .mb-tile--9 { right: -3%; bottom: -3%; width: 38%; height: 39%; z-index: 9; transform: translate(22px, 22px) rotate(-2.2deg); }
+    .mb-tile--9 img { transform: scale(1.38); }
+
+    .moodboard-canvas.show-1 .mb-tile--1,
+    .moodboard-canvas.show-2 .mb-tile--2,
+    .moodboard-canvas.show-3 .mb-tile--3,
+    .moodboard-canvas.show-4 .mb-tile--4,
+    .moodboard-canvas.show-5 .mb-tile--5,
+    .moodboard-canvas.show-6 .mb-tile--6,
+    .moodboard-canvas.show-7 .mb-tile--7,
+    .moodboard-canvas.show-8 .mb-tile--8,
+    .moodboard-canvas.show-9 .mb-tile--9 {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translate(0, 0) scale(1) rotate(var(--tile-rot, 0deg));
     }
 
-    .intro-enter-btn {
-      position: fixed;
-      bottom: clamp(18px, 3.5vh, 32px);
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 4100;
-      background: rgba(255, 255, 255, 0.92);
-      color: #000;
-      border: 1px solid rgba(0, 0, 0, 0.22);
-      padding: 10px 24px;
-      font-family: var(--font-body);
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-    .intro-enter-btn:hover {
-      background: #000;
-      color: #fff;
-      border-color: #000;
-    }
+    .mb-tile--1 { --tile-rot: -2deg; }
+    .mb-tile--2 { --tile-rot: 1.5deg; }
+    .mb-tile--3 { --tile-rot: 2deg; }
+    .mb-tile--4 { --tile-rot: 1.8deg; }
+    .mb-tile--5 { --tile-rot: -1.2deg; }
+    .mb-tile--6 { --tile-rot: -1.8deg; }
+    .mb-tile--7 { --tile-rot: -1.5deg; }
+    .mb-tile--8 { --tile-rot: 2deg; }
+    .mb-tile--9 { --tile-rot: -2deg; }
 
-    /* ---------- Navigation & Controls ---------- */
+    /* ---------- Navigation & Fullscreen Image Menu ---------- */
     .menu-btn {
       position: fixed;
       top: 22px;
       left: 24px;
-      z-index: 3100;
-      background: rgba(255, 255, 255, 0.6);
+      z-index: 3200;
+      background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(0, 0, 0, 0.12);
+      border: 1px solid rgba(0, 0, 0, 0.14);
       color: #000;
-      padding: 8px 18px;
+      padding: 9px 18px;
       border-radius: 0;
       font-family: var(--font-body);
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       cursor: pointer;
       transition: all 0.3s ease;
     }
     .menu-btn:hover {
-      background: rgba(0, 0, 0, 0.9);
+      background: rgba(0, 0, 0, 0.92);
       color: #fff;
       border-color: transparent;
+    }
+    body.menu-open .menu-btn {
+      background: rgba(255, 255, 255, 0.9);
+      color: #000;
+      border-color: rgba(0, 0, 0, 0.2);
+    }
+    body.menu-open .menu-btn:hover {
+      background: #000;
+      color: #fff;
     }
 
     .social-icons {
       position: fixed;
       top: 22px;
       right: 28px;
-      z-index: 3100;
+      z-index: 3200;
       display: flex;
       gap: 20px;
       align-items: center;
@@ -173,57 +190,80 @@
 
     .menu-bar {
       position: fixed;
-      top: 0; left: 0; right: 0;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
       z-index: 3000;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      background-color: #111;
+      background-image: url("https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/2.png");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
       opacity: 0;
       visibility: hidden;
-      transform: translateY(-100%);
-      transition: transform 0.35s ease, opacity 0.35s ease, visibility 0s linear 0.35s;
-      padding: 20px 0;
+      transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(84px, 14vh, 120px) clamp(20px, 6vw, 48px) clamp(64px, 10vh, 96px);
+      overflow-y: auto;
+    }
+    .menu-bar::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.28);
+      pointer-events: none;
+      z-index: 0;
     }
     body.menu-open .menu-bar {
       opacity: 1;
       visibility: visible;
-      transform: translateY(0);
-      transition: transform 0.35s ease, opacity 0.35s ease, visibility 0s linear 0s;
+      transition: opacity 0.35s ease, visibility 0s linear 0s;
     }
 
     .menu-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 8px 20px;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 720px;
+      margin: auto;
       display: flex;
       justify-content: center;
+      align-items: center;
     }
 
     .menu-links {
-      width: min(880px, 100%);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
     .menu-links a {
+      display: block;
+      width: 100%;
       text-decoration: none;
-      color: #000;
-      border: 1px solid rgba(0,0,0,0.12);
-      padding: 12px 14px;
+      color: #111;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      padding: 16px 24px;
       text-align: center;
       font-family: var(--font-body);
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      transition: all 0.3s ease;
-      background: rgba(255, 255, 255, 0.5);
-      white-space: nowrap;
+      transition: all 0.25s ease;
     }
-    .menu-links a:hover {
-      border-color: #000;
-      background: rgba(0, 0, 0, 0.9);
+    .menu-links a:hover,
+    .menu-links a:focus-visible {
+      background: #000;
       color: #fff;
+      border-color: #000;
+      outline: none;
     }
 
     /* ---------- Hero Section ---------- */
@@ -602,15 +642,16 @@
 
     /* Responsive Tweaks */
     @media(max-width: 900px) {
-      .intro-stage {
-        width: min(94vw, 440px);
-        max-height: 76dvh;
-        grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: repeat(3, minmax(96px, 1fr));
-        gap: 6px;
-        padding: 8px;
-      }
-      .intro-piece { min-height: 96px; }
+      .mb-tile--1 { left: -4%; top: -2%; width: 54%; height: 27%; }
+      .mb-tile--2 { right: -4%; left: auto; top: -2%; width: 54%; height: 26%; }
+      .mb-tile--3 { left: -4%; top: 22%; width: 52%; height: 28%; }
+      .mb-tile--4 { right: -4%; left: auto; top: 23%; width: 54%; height: 27%; }
+      .mb-tile--5 { left: 22%; top: 44%; width: 56%; height: 28%; }
+      .mb-tile--6 { left: -4%; bottom: 20%; top: auto; width: 53%; height: 25%; }
+      .mb-tile--7 { right: -4%; left: auto; bottom: 20%; top: auto; width: 53%; height: 25%; }
+      .mb-tile--8 { left: -4%; bottom: -2%; top: auto; width: 54%; height: 24%; }
+      .mb-tile--9 { right: -4%; left: auto; bottom: -2%; top: auto; width: 54%; height: 24%; }
+
       .hero { margin-top: 100px; }
       .circle-wrap { position: static; margin: 24px auto 0; }
       .after-hero { margin-top: 140px; gap: 80px; padding-bottom: 90px; }
@@ -620,35 +661,46 @@
       .popular-circle-badge { top: -28px; right: 12px; width: 76px; height: 76px; font-size: 0.52rem; }
       .addons-bar { padding: 32px 20px; }
       .signature { position: relative; right: 0; top: 0; margin: 16px auto 0; width: 220px; }
-      .menu-links { grid-template-columns: 1fr; }
+      .menu-btn { top: 16px; left: 16px; padding: 8px 14px; font-size: 0.72rem; }
+      .social-icons { top: 16px; right: 16px; gap: 14px; }
+      .menu-links { max-width: 340px; gap: 12px; }
+      .menu-links a { padding: 14px 18px; font-size: 0.78rem; }
     }
   </style>
 </head>
 
 <body class="intro-active">
-  <!-- Interactive 2-Second Launch Splash Using Your Uploaded Images -->
-  <div class="reveal-overlay" id="introOverlay" role="dialog" aria-label="Write My Socials launch preview">
-    <div class="intro-stage" id="introStage">
-      <div class="intro-piece">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/salium1111.jpg" alt="Salium Taste the Sea"/>
+  <!-- Full-Screen Scattered Moodboard Intro (No Text) -->
+  <div class="reveal-overlay" id="introOverlay" role="presentation" title="Click anywhere to enter">
+    <div class="moodboard-canvas" id="moodboardCanvas">
+      <div class="mb-tile mb-tile--1">
+        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/salium11.png" alt="" loading="eager"/>
       </div>
-      <div class="intro-piece">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/roseandwinesmall.jpg" alt="Rose and Wine"/>
+      <div class="mb-tile mb-tile--2">
+        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/roseandwine.png" alt="" loading="eager"/>
       </div>
-      <div class="intro-piece">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/HMlogo.jpg" alt="HM embossed mark"/>
+      <div class="mb-tile mb-tile--3">
+        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/roseandwinedebossnobackground.png" alt="" loading="eager"/>
       </div>
-      <div class="intro-piece">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/roseandwinedebossnobackground.jpg" alt="Rose illustration"/>
+      <div class="mb-tile mb-tile--4">
+        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/1.png" alt="" loading="eager"/>
       </div>
-      <div class="intro-piece">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Santrope.jpg" alt="Santrope"/>
+      <div class="mb-tile mb-tile--5">
+        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/roseandwinesmall.png" alt="" loading="eager"/>
       </div>
-      <div class="intro-piece">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Klogoembossed.jpg" alt="K embossed mark"/>
+      <div class="mb-tile mb-tile--6">
+        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/roseandwinesilver.png" alt="" loading="eager"/>
+      </div>
+      <div class="mb-tile mb-tile--7">
+        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Santrope.png" alt="" loading="eager"/>
+      </div>
+      <div class="mb-tile mb-tile--8">
+        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Klogoembossed.png" alt="" loading="eager"/>
+      </div>
+      <div class="mb-tile mb-tile--9">
+        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/figure8rose.png" alt="" loading="eager"/>
       </div>
     </div>
-    <button type="button" class="intro-enter-btn" id="enterSiteBtn">Enter Write My Socials</button>
   </div>
 
   <button class="menu-btn" aria-expanded="false" aria-controls="menuBar">MENU</button>
@@ -660,7 +712,7 @@
     <a href="https://www.tiktok.com/@writemysocials" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
   </div>
 
-  <nav class="menu-bar" id="menuBar">
+  <nav class="menu-bar" id="menuBar" aria-label="Main Navigation">
     <div class="menu-inner">
       <div class="menu-links">
         <a href="./">Home</a>
@@ -796,11 +848,10 @@
   </div>
 
   <script>
-    // Interactive 2-second sequential assembly using uploaded images, revealing Write My Socials underneath
+    // Full-screen moodboard intro: tiles land one by one, full board shows ~0.5s, then reveals Write My Socials
     document.addEventListener('DOMContentLoaded', function(){
       var overlay = document.getElementById('introOverlay');
-      var stage = document.getElementById('introStage');
-      var enterBtn = document.getElementById('enterSiteBtn');
+      var canvas = document.getElementById('moodboardCanvas');
       var launched = false;
       var timers = [];
 
@@ -814,38 +865,38 @@
         overlay.classList.add('hide');
       }
 
-      // 6 uploaded pieces arriving one by one within ~1.45s, revealing Write My Socials at 2.0s max
-      var stepDelays = [120, 340, 560, 780, 1000, 1220];
-      stepDelays.forEach(function(delay, idx) {
-        timers.push(setTimeout(function() {
-          stage.classList.add('step-' + (idx + 1));
-        }, delay));
-      });
+      // 9 tiles appear sequentially every 110ms (80ms to 960ms), full board holds ~500ms, then launches at 1480ms
+      var stepInterval = 110;
+      for (var i = 1; i <= 9; i++) {
+        (function(step){
+          timers.push(setTimeout(function(){
+            canvas.classList.add('show-' + step);
+          }, step * stepInterval));
+        })(i);
+      }
 
-      timers.push(setTimeout(launchWriteMySocials, 2000));
+      var fullBoardShownAt = 9 * stepInterval + 280; // ~1270ms when all 9 are settled
+      timers.push(setTimeout(launchWriteMySocials, fullBoardShownAt + 500)); // ~0.5s total view of full board
 
-      enterBtn.addEventListener('click', function(e) {
-        e.stopPropagation();
-        launchWriteMySocials();
-      });
-
-      overlay.addEventListener('click', function() {
-        launchWriteMySocials();
-      });
+      overlay.addEventListener('click', launchWriteMySocials);
     });
 
     // Menu toggle
     (function(){
       var btn = document.querySelector('.menu-btn');
       var root = document.body;
+      function setMenuState(open){
+        root.classList.toggle('menu-open', open);
+        btn.setAttribute('aria-expanded', String(open));
+        btn.textContent = open ? 'CLOSE' : 'MENU';
+      }
       btn.addEventListener('click', function(){
-        var open = root.classList.toggle('menu-open');
-        btn.setAttribute('aria-expanded', open);
+        var open = !root.classList.contains('menu-open');
+        setMenuState(open);
       });
-      document.addEventListener('click', function(e){
-        if(root.classList.contains('menu-open') && !e.target.closest('#menuBar') && !e.target.closest('.menu-btn')){
-          root.classList.remove('menu-open');
-          btn.setAttribute('aria-expanded', 'false');
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape' && root.classList.contains('menu-open')){
+          setMenuState(false);
         }
       });
     })();
@@ -890,9 +941,6 @@
     }, { threshold: 0.1 });
     
     document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
-  </script>
-</body>
-</html>
   </script>
 </body>
 </html>
