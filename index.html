@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
   <title>Write My Socials — Editorial Brand Worlds, Strategy, Design &amp; Email Marketing</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous"/>
 
   <style>
@@ -53,9 +50,9 @@
 
     :root {
       --gap: clamp(3rem, 6vw, 6cm);
-      --font-heading: 'Alta Brand', 'EB Garamond', Garamond, 'Playfair Display', serif;
-      --font-body: 'Filena Brand', 'Poppins', sans-serif;
-      --font-accent: 'Gravity 1 Brand', 'Cormorant Garamond', Garamond, serif;
+      --font-heading: 'Alta Brand', serif;
+      --font-body: 'Filena Brand', sans-serif;
+      --font-accent: 'Gravity 1 Brand', serif;
     }
 
     *, *::before, *::after {
@@ -125,7 +122,6 @@
       will-change: transform, opacity;
     }
 
-    /* Alternating tonal/color surfaces so adjacent cells never clash or repeat the same look */
     .board-cell--tone-warm    { background: #e6dfd3; }
     .board-cell--tone-crimson { background: #3a0712; }
     .board-cell--tone-paper   { background: #faf8f4; }
@@ -155,21 +151,22 @@
       transform: translateY(0);
     }
 
-    /* ---------- Navigation & Controls ---------- */
+    /* ---------- Top Navigation Bar, MENU & Controls ---------- */
     .menu-btn {
       position: fixed;
-      top: 22px;
+      top: 18px;
       left: 24px;
       z-index: 3100;
-      background: rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(0, 0, 0, 0.12);
+      border: 1px solid rgba(0, 0, 0, 0.16);
       color: #000;
       padding: 8px 18px;
       border-radius: 0;
       font-family: var(--font-body);
       font-size: 0.8rem;
+      font-weight: 600;
       letter-spacing: 0.12em;
       cursor: pointer;
       transition: all 0.3s ease;
@@ -178,6 +175,38 @@
       background: rgba(0, 0, 0, 0.9);
       color: #fff;
       border-color: transparent;
+    }
+
+    .top-nav-tabs {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3050;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      padding: 5px 8px;
+    }
+    .top-nav-tabs a {
+      text-decoration: none;
+      color: #000;
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      white-space: nowrap;
+    }
+    .top-nav-tabs a:hover {
+      background: rgba(0, 0, 0, 0.9);
+      color: #fff;
     }
 
     .social-icons {
@@ -203,7 +232,7 @@
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 3000;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid rgba(0, 0, 0, 0.08);
@@ -229,9 +258,9 @@
     }
 
     .menu-links {
-      width: min(880px, 100%);
+      width: min(980px, 100%);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 12px;
     }
     .menu-links a {
@@ -293,14 +322,14 @@
       z-index: 5;
     }
 
-    .after-hero { 
-      position: relative; 
-      z-index: 2; 
-      margin-top: clamp(140px, 18vh, 220px); 
-      display: flex; 
-      flex-direction: column; 
-      gap: clamp(100px, 14vw, 180px); 
-      padding-bottom: 120px; 
+    .after-hero {
+      position: relative;
+      z-index: 2;
+      margin-top: clamp(140px, 18vh, 220px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(100px, 14vw, 180px);
+      padding-bottom: 120px;
     }
 
     .reveal { opacity: 0; transform: translateY(20px); will-change: transform, opacity; }
@@ -627,6 +656,12 @@
     @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 
     /* Responsive Tweaks */
+    @media(max-width: 1024px) {
+      .top-nav-tabs {
+        display: none;
+      }
+    }
+
     @media(max-width: 900px) {
       .moodboard-grid {
         grid-template-columns: 1fr;
@@ -667,7 +702,7 @@
         <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Klogoembossed.png" alt="" loading="eager" decoding="sync"/>
       </div>
 
-      <!-- Row 2: Sand / Charcoal / Warm Cream (No adjacent crimson or matching tones) -->
+      <!-- Row 2: Sand / Charcoal / Warm Cream -->
       <div class="board-cell board-cell--tone-sand">
         <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Santrope.png" alt="" loading="eager" decoding="sync"/>
       </div>
@@ -692,7 +727,15 @@
   </div>
 
   <button class="menu-btn" aria-expanded="false" aria-controls="menuBar">MENU</button>
-  
+
+  <nav class="top-nav-tabs" aria-label="Top Navigation">
+    <a href="./">Home</a>
+    <a href="./about.html">About</a>
+    <a href="./portfolio.html">Portfolio</a>
+    <a href="./services.html">Services</a>
+    <a href="./diagnostic.html">Diagnostic</a>
+  </nav>
+
   <div class="social-icons">
     <a href="https://linktr.ee/siyanadeveaux" target="_blank" rel="noopener" aria-label="Book Consultation"><i class="far fa-calendar"></i></a>
     <a href="https://www.instagram.com/writemysocials" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
@@ -700,11 +743,12 @@
     <a href="https://www.tiktok.com/@writemysocials" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
   </div>
 
-  <nav class="menu-bar" id="menuBar">
+  <nav class="menu-bar" id="menuBar" aria-label="Primary">
     <div class="menu-inner">
       <div class="menu-links">
         <a href="./">Home</a>
         <a href="./about.html">About</a>
+        <a href="./portfolio.html">Portfolio</a>
         <a href="./services.html">Services</a>
         <a href="./diagnostic.html">Diagnostic</a>
       </div>
@@ -892,7 +936,7 @@
       var holdTime = 1800;
       var restTime = 700;
       var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      
+
       function cycle(){
         if(reduceMotion) return;
         var i = 0;
@@ -915,16 +959,15 @@
 
     // Scroll Observer
     var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ 
-        if(e.isIntersecting){ 
-          e.target.classList.add('in'); 
-          io.unobserve(e.target); 
-        } 
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
       });
     }, { threshold: 0.1 });
-    
+
     document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
   </script>
 </body>
 </html>
-      entries.forEach(function(e){
