@@ -153,9 +153,9 @@
     }
 
     .menu-links {
-      width: min(880px, 100%);
+      width: min(980px, 100%);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 12px;
     }
     .menu-links a {
@@ -310,11 +310,12 @@
     <a href="https://www.tiktok.com/@writemysocials" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
   </div>
 
-  <nav class="menu-bar" id="menuBar">
+  <nav class="menu-bar" id="menuBar" aria-label="Primary">
     <div class="menu-inner">
       <div class="menu-links">
         <a href="./">Home</a>
         <a href="./about.html">About</a>
+        <a href="./portfolio.html">Portfolio</a>
         <a href="./services.html">Services</a>
         <a href="./diagnostic.html">Diagnostic</a>
       </div>
@@ -383,6 +384,12 @@
       });
       document.addEventListener('click', function(e){
         if(root.classList.contains('menu-open') && !e.target.closest('#menuBar') && !e.target.closest('.menu-btn')){
+          root.classList.remove('menu-open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape' && root.classList.contains('menu-open')){
           root.classList.remove('menu-open');
           btn.setAttribute('aria-expanded', 'false');
         }
