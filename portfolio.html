@@ -52,6 +52,8 @@
       --font-title: 'Alta Brand';
       --font-body: 'Filena Brand';
       --font-accent: 'Gravity 1 Brand';
+      --topbar-h: 52px;
+      --bottombar-h: 40px;
     }
 
     *, *::before, *::after {
@@ -70,25 +72,25 @@
       overscroll-behavior: none;
     }
 
-    /* ======= CONSISTENT MENU + SOCIAL ICONS ======= */
+    /* ======= CONSISTENT MENU + SOCIAL BAR ======= */
     .menu-btn {
       position: fixed;
-      top: 18px;
-      left: 24px;
+      top: 10px;
+      left: 20px;
       z-index: 3100;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(0, 0, 0, 0.2);
       color: #000;
-      padding: 8px 18px;
+      padding: 7px 16px;
       border-radius: 0;
       font-family: var(--font-body);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.12em;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
     }
     .menu-btn:hover {
       background: rgba(0, 0, 0, 0.92);
@@ -98,21 +100,21 @@
 
     .social-icons {
       position: fixed;
-      top: 18px;
-      right: 24px;
+      top: 10px;
+      right: 20px;
       z-index: 3100;
       display: flex;
-      gap: 16px;
+      gap: 14px;
       align-items: center;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      padding: 7px 14px;
-      border: 1px solid rgba(0, 0, 0, 0.14);
+      padding: 6px 12px;
+      border: 1px solid rgba(0, 0, 0, 0.16);
     }
     .social-icons a {
       color: #000;
-      font-size: 1.05rem;
+      font-size: 1rem;
       transition: color 0.25s ease, transform 0.2s ease;
     }
     .social-icons a:hover {
@@ -126,15 +128,15 @@
       left: 0;
       right: 0;
       z-index: 3000;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.12);
       opacity: 0;
       visibility: hidden;
       transform: translateY(-100%);
       transition: transform 0.35s ease, opacity 0.35s ease, visibility 0s linear 0.35s;
-      padding: 20px 0;
+      padding: 18px 0;
     }
     body.menu-open .menu-bar {
       opacity: 1;
@@ -169,7 +171,7 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       transition: all 0.3s ease;
-      background: rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.75);
       white-space: nowrap;
     }
     .menu-links a:hover {
@@ -178,11 +180,13 @@
       color: #fff;
     }
 
-    /* ======= FULL-SCREEN FINGER-SWIPE SLIDESHOW ======= */
+    /* ======= FULL-VIEWPORT SLIDE STAGE (ZERO CROPPING) ======= */
     .slideshow-viewport {
-      position: relative;
-      width: 100vw;
-      height: 100dvh;
+      position: fixed;
+      top: var(--topbar-h);
+      bottom: var(--bottombar-h);
+      left: 0;
+      right: 0;
       overflow: hidden;
       touch-action: pan-y pinch-zoom;
       user-select: none;
@@ -203,10 +207,10 @@
     }
 
     .slide {
-      flex: 0 0 100vw;
-      width: 100vw;
-      height: 100dvh;
-      position: relative;
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      padding: 8px 16px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -214,37 +218,41 @@
     }
 
     .slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
       object-position: center;
       display: block;
       pointer-events: none;
       -webkit-user-drag: none;
     }
 
-    /* Clean, aligned bottom HUD bar */
+    /* ======= DEDICATED BOTTOM NAVIGATION STRIP ======= */
     .slide-hud {
       position: fixed;
-      bottom: 14px;
-      left: 24px;
-      right: 24px;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--bottombar-h);
+      padding: 0 20px;
       z-index: 2500;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      background: rgba(20, 11, 5, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       pointer-events: none;
     }
 
     .slide-counter {
       font-family: var(--font-accent);
-      font-size: clamp(1.15rem, 2vw, 1.5rem);
+      font-size: 1.2rem;
       letter-spacing: 0.05em;
       color: #fff;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
-      background: rgba(0, 0, 0, 0.35);
-      padding: 2px 10px;
     }
 
     .slide-dots {
@@ -252,8 +260,6 @@
       gap: 8px;
       align-items: center;
       pointer-events: auto;
-      background: rgba(0, 0, 0, 0.35);
-      padding: 6px 12px;
     }
 
     .slide-dot {
@@ -277,10 +283,7 @@
       font-size: 0.72rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.95);
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
-      background: rgba(0, 0, 0, 0.35);
-      padding: 5px 12px;
+      color: rgba(255, 255, 255, 0.92);
       white-space: nowrap;
     }
 
@@ -294,25 +297,30 @@
     }
 
     @media (max-width: 600px) {
+      :root {
+        --topbar-h: 48px;
+        --bottombar-h: 36px;
+      }
       .menu-btn {
-        top: 14px;
+        top: 9px;
         left: 14px;
         padding: 6px 12px;
-        font-size: 0.76rem;
+        font-size: 0.75rem;
       }
       .social-icons {
-        top: 14px;
+        top: 9px;
         right: 14px;
-        gap: 12px;
-        padding: 6px 10px;
+        gap: 10px;
+        padding: 5px 10px;
       }
       .social-icons a {
-        font-size: 1rem;
+        font-size: 0.95rem;
+      }
+      .slide {
+        padding: 6px 8px;
       }
       .slide-hud {
-        bottom: 12px;
-        left: 14px;
-        right: 14px;
+        padding: 0 14px;
       }
       .swipe-hint {
         display: none;
@@ -422,7 +430,8 @@
       }
 
       function updateUI(){
-        track.style.transform = 'translate3d(' + (-currentIndex * 100) + 'vw, 0, 0)';
+        var width = viewport.clientWidth || window.innerWidth;
+        track.style.transform = 'translate3d(' + (-currentIndex * width) + 'px, 0, 0)';
         counter.textContent = formatNum(currentIndex) + ' / 0' + total;
         dots.forEach(function(dot, idx){
           dot.classList.toggle('active', idx === currentIndex);
@@ -464,7 +473,8 @@
       viewport.addEventListener('touchmove', function(e){
         if (!isDragging || e.touches.length !== 1) return;
         currentDeltaX = e.touches[0].clientX - startX;
-        var baseOffset = -currentIndex * window.innerWidth;
+        var width = viewport.clientWidth || window.innerWidth;
+        var baseOffset = -currentIndex * width;
         track.style.transform = 'translate3d(' + (baseOffset + currentDeltaX) + 'px, 0, 0)';
       }, { passive: true });
 
