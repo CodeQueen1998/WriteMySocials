@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Portfolio | Write My Socials</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous"/>
+
+  <style>
+    @font-face {
+      font-family: 'Alta Brand';
+      src: url("https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Alta_regular.otf") format("opentype");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Filena Brand';
+      src: url("https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Filena-Thin.otf") format("opentype");
+      font-weight: 100 300;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Filena Brand';
+      src: url("https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Filena-SemiBold.otf") format("opentype");
+      font-weight: 400 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Filena Brand';
+      src: url("https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Filena-Bold.otf") format("opentype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Gravity 1 Brand';
+      src: url("https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Gravity%201%20Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --font-title: 'Alta Brand';
+      --font-body: 'Filena Brand';
+      --font-accent: 'Gravity 1 Brand';
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: #140b05;
+      color: #fff;
+      font-family: var(--font-body);
+      overscroll-behavior: none;
+    }
+
+    /* ======= TOP-LEFT MENU & DROPDOWN BAR (MATCHES OTHER PAGES) ======= */
+    .menu-btn {
+      position: fixed;
+      top: 22px;
+      left: 24px;
+      z-index: 3100;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 0, 0, 0.18);
+      color: #000;
+      padding: 9px 20px;
+      border-radius: 0;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .menu-btn:hover {
+      background: rgba(0, 0, 0, 0.92);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .social-icons {
+      position: fixed;
+      top: 22px;
+      right: 28px;
+      z-index: 3100;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 8px 14px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+    }
+    .social-icons a {
+      color: #000;
+      font-size: 1.2rem;
+      transition: color 0.3s ease, transform 0.2s ease;
+    }
+    .social-icons a:hover {
+      color: #000;
+      transform: translateY(-1px);
+    }
+
+    .menu-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 3000;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-100%);
+      transition: transform 0.35s ease, opacity 0.35s ease, visibility 0s linear 0.35s;
+      padding: 20px 0;
+    }
+    body.menu-open .menu-bar {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition: transform 0.35s ease, opacity 0.35s ease, visibility 0s linear 0s;
+    }
+
+    .menu-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .menu-links {
+      width: min(920px, 100%);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    .menu-links a {
+      text-decoration: none;
+      color: #000;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      padding: 12px 14px;
+      text-align: center;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.65);
+      white-space: nowrap;
+    }
+    .menu-links a:hover {
+      border-color: #000;
+      background: rgba(0, 0, 0, 0.92);
+      color: #fff;
+    }
+
+    /* ======= FULL-SCREEN TOUCH SLIDESHOW ======= */
+    .slideshow-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      touch-action: pan-y pinch-zoom;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .slideshow-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .slideshow-track.dragging {
+      transition: none;
+    }
+
+    .slide {
+      flex: 0 0 100vw;
+      width: 100vw;
+      height: 100dvh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #140b05;
+      overflow: hidden;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Subtle bottom-center slide counter & swipe cue */
+    .slide-hud {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .slide-counter {
+      font-family: var(--font-accent);
+      font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+      letter-spacing: 0.06em;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    .slide-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      pointer-events: auto;
+    }
+
+    .slide-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .slide-dot.active {
+      background: #fff;
+      transform: scale(1.25);
+    }
+
+    .swipe-hint {
+      font-family: var(--font-title);
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.88);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    @media (max-width: 900px) {
+      .menu-links {
+        grid-template-columns: 1fr;
+      }
+      .menu-inner {
+        padding: 64px 20px 12px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .menu-btn {
+        top: 16px;
+        left: 16px;
+        padding: 7px 14px;
+        font-size: 0.82rem;
+      }
+      .social-icons {
+        top: 16px;
+        right: 16px;
+        gap: 14px;
+        padding: 6px 10px;
+      }
+      .social-icons a {
+        font-size: 1.05rem;
+      }
+      .slide-hud {
+        bottom: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fixed MENU + Social -->
+  <button class="menu-btn" aria-expanded="false" aria-controls="menuBar">MENU</button>
+  <div class="social-icons" aria-label="social links">
+    <a href="https://linktr.ee/siyanadeveaux" target="_blank" rel="noopener" aria-label="Book Consultation"><i class="far fa-calendar"></i></a>
+    <a href="https://www.instagram.com/writemysocials" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.linkedin.com/in/siyana-deveaux-29a058279/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+    <a href="https://www.tiktok.com/@writemysocials" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+  </div>
+
+  <!-- Drop-down menu -->
+  <nav class="menu-bar" id="menuBar" aria-label="Primary">
+    <div class="menu-inner">
+      <div class="menu-links">
+        <a href="./" aria-label="Home">Home</a>
+        <a href="./about.html" aria-label="About">About</a>
+        <a href="./services.html" aria-label="Services">Services</a>
+        <a href="./diagnostic.html" aria-label="Diagnostic">Diagnostic</a>
+        <a href="./portfolio.html" aria-label="Portfolio">Portfolio</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Full-Screen Swipeable Portfolio Slideshow (Slides 1–9) -->
+  <main class="slideshow-viewport" id="slideshowViewport" aria-label="Portfolio slideshow">
+    <div class="slideshow-track" id="slideshowTrack">
+      <div class="slide"><img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/1.png" alt="Portfolio Slide 1" /></div>
+      <div class="slide"><img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/2.png" alt="Portfolio Slide 2" /></div>
+      <div class="slide"><img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/3.png" alt="Portfolio Slide 3" /></div>
+      <div class="slide"><img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/4.png" alt="Portfolio Slide 4" /></div>
+      <div class="slide"><img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/5.png" alt="Portfolio Slide 5" /></div>
+      <div class="slide"><img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/6.png" alt="Portfolio Slide 6" /></div>
+      <div class="slide"><img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/7.png" alt="Portfolio Slide 7" /></div>
+      <div class="slide"><img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/8.png" alt="Portfolio Slide 8" /></div>
+      <div class="slide"><img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/9.png" alt="Portfolio Slide 9" /></div>
+    </div>
+  </main>
+
+  <div class="slide-hud" aria-hidden="false">
+    <div class="slide-counter" id="slideCounter">01 / 09</div>
+    <div class="slide-dots" id="slideDots" role="tablist" aria-label="Slide selector"></div>
+    <div class="swipe-hint">Swipe to advance</div>
+  </div>
+
+  <script>
+    /* Menu toggle */
+    (function(){
+      var btn = document.querySelector('.menu-btn');
+      var root = document.body;
+      btn.addEventListener('click', function(){
+        var open = root.classList.toggle('menu-open');
+        btn.setAttribute('aria-expanded', open);
+      });
+      document.addEventListener('click', function(e){
+        if(root.classList.contains('menu-open') && !e.target.closest('#menuBar') && !e.target.closest('.menu-btn')){
+          root.classList.remove('menu-open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape' && root.classList.contains('menu-open')){
+          root.classList.remove('menu-open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+
+    /* Full-screen finger swipe slideshow */
+    (function(){
+      var viewport = document.getElementById('slideshowViewport');
+      var track = document.getElementById('slideshowTrack');
+      var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+      var counter = document.getElementById('slideCounter');
+      var dotsWrap = document.getElementById('slideDots');
+      var total = slides.length;
+      var currentIndex = 0;
+
+      var startX = 0;
+      var currentDeltaX = 0;
+      var isDragging = false;
+      var swipeThreshold = 45;
+
+      slides.forEach(function(_, idx){
+        var dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'slide-dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Go to slide ' + (idx + 1));
+        dot.addEventListener('click', function(e){
+          e.stopPropagation();
+          goToSlide(idx);
+        });
+        dotsWrap.appendChild(dot);
+      });
+
+      var dots = Array.prototype.slice.call(dotsWrap.querySelectorAll('.slide-dot'));
+
+      function formatNum(n){
+        return (n + 1 < 10 ? '0' : '') + (n + 1);
+      }
+
+      function updateUI(){
+        track.style.transform = 'translate3d(' + (-currentIndex * 100) + 'vw, 0, 0)';
+        counter.textContent = formatNum(currentIndex) + ' / 0' + total;
+        dots.forEach(function(dot, idx){
+          dot.classList.toggle('active', idx === currentIndex);
+        });
+      }
+
+      function goToSlide(index){
+        if (index < 0) index = 0;
+        if (index >= total) index = total - 1;
+        currentIndex = index;
+        track.classList.remove('dragging');
+        updateUI();
+      }
+
+      function nextSlide(){
+        if (currentIndex < total - 1) {
+          goToSlide(currentIndex + 1);
+        } else {
+          goToSlide(currentIndex);
+        }
+      }
+
+      function prevSlide(){
+        if (currentIndex > 0) {
+          goToSlide(currentIndex - 1);
+        } else {
+          goToSlide(currentIndex);
+        }
+      }
+
+      viewport.addEventListener('touchstart', function(e){
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        currentDeltaX = 0;
+        isDragging = true;
+        track.classList.add('dragging');
+      }, { passive: true });
+
+      viewport.addEventListener('touchmove', function(e){
+        if (!isDragging || e.touches.length !== 1) return;
+        currentDeltaX = e.touches[0].clientX - startX;
+        var baseOffset = -currentIndex * window.innerWidth;
+        track.style.transform = 'translate3d(' + (baseOffset + currentDeltaX) + 'px, 0, 0)';
+      }, { passive: true });
+
+      viewport.addEventListener('touchend', function(){
+        if (!isDragging) return;
+        isDragging = false;
+        track.classList.remove('dragging');
+
+        if (currentDeltaX < -swipeThreshold) {
+          nextSlide();
+        } else if (currentDeltaX > swipeThreshold) {
+          prevSlide();
+        } else {
+          updateUI();
+        }
+        currentDeltaX = 0;
+      });
+
+      document.addEventListener('keydown', function(e){
+        if (document.body.classList.contains('menu-open')) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+          nextSlide();
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          prevSlide();
+        }
+      });
+
+      window.addEventListener('resize', updateUI);
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
