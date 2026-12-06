@@ -64,27 +64,27 @@
       width: 100vw;
       height: 100dvh;
       overflow: hidden;
-      background: #140b05;
+      background: #9f6737;
       color: #fff;
       font-family: var(--font-body);
       overscroll-behavior: none;
     }
 
-    /* ======= TOP-LEFT MENU & DROPDOWN BAR (MATCHES OTHER PAGES) ======= */
+    /* ======= CONSISTENT MENU + SOCIAL ICONS ======= */
     .menu-btn {
       position: fixed;
-      top: 22px;
+      top: 18px;
       left: 24px;
       z-index: 3100;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(0, 0, 0, 0.18);
       color: #000;
-      padding: 9px 20px;
+      padding: 8px 18px;
       border-radius: 0;
       font-family: var(--font-body);
-      font-size: 0.9rem;
+      font-size: 0.8rem;
       font-weight: 600;
       letter-spacing: 0.12em;
       cursor: pointer;
@@ -98,22 +98,22 @@
 
     .social-icons {
       position: fixed;
-      top: 22px;
-      right: 28px;
+      top: 18px;
+      right: 24px;
       z-index: 3100;
       display: flex;
-      gap: 20px;
+      gap: 16px;
       align-items: center;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 7px 14px;
       border: 1px solid rgba(0, 0, 0, 0.14);
     }
     .social-icons a {
       color: #000;
-      font-size: 1.2rem;
-      transition: color 0.3s ease, transform 0.2s ease;
+      font-size: 1.05rem;
+      transition: color 0.25s ease, transform 0.2s ease;
     }
     .social-icons a:hover {
       color: #000;
@@ -126,7 +126,7 @@
       left: 0;
       right: 0;
       z-index: 3000;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid rgba(0, 0, 0, 0.1);
@@ -152,7 +152,7 @@
     }
 
     .menu-links {
-      width: min(920px, 100%);
+      width: min(980px, 100%);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 12px;
@@ -164,12 +164,12 @@
       padding: 12px 14px;
       text-align: center;
       font-family: var(--font-body);
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 500;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       transition: all 0.3s ease;
-      background: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.7);
       white-space: nowrap;
     }
     .menu-links a:hover {
@@ -178,7 +178,7 @@
       color: #fff;
     }
 
-    /* ======= FULL-SCREEN TOUCH SLIDESHOW ======= */
+    /* ======= FULL-SCREEN FINGER-SWIPE SLIDESHOW ======= */
     .slideshow-viewport {
       position: relative;
       width: 100vw;
@@ -210,7 +210,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #140b05;
       overflow: hidden;
     }
 
@@ -224,26 +223,28 @@
       -webkit-user-drag: none;
     }
 
-    /* Subtle bottom-center slide counter & swipe cue */
+    /* Clean, aligned bottom HUD bar */
     .slide-hud {
       position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
+      bottom: 14px;
+      left: 24px;
+      right: 24px;
       z-index: 2500;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 16px;
       pointer-events: none;
     }
 
     .slide-counter {
       font-family: var(--font-accent);
-      font-size: clamp(1.3rem, 2.4vw, 1.8rem);
-      letter-spacing: 0.06em;
+      font-size: clamp(1.15rem, 2vw, 1.5rem);
+      letter-spacing: 0.05em;
       color: #fff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 2px 10px;
     }
 
     .slide-dots {
@@ -251,13 +252,15 @@
       gap: 8px;
       align-items: center;
       pointer-events: auto;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 6px 12px;
     }
 
     .slide-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.95);
       background: transparent;
       padding: 0;
       cursor: pointer;
@@ -271,11 +274,14 @@
 
     .swipe-hint {
       font-family: var(--font-title);
-      font-size: 0.75rem;
-      letter-spacing: 0.16em;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.88);
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+      color: rgba(255, 255, 255, 0.95);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 5px 12px;
+      white-space: nowrap;
     }
 
     @media (max-width: 900px) {
@@ -289,22 +295,27 @@
 
     @media (max-width: 600px) {
       .menu-btn {
-        top: 16px;
-        left: 16px;
-        padding: 7px 14px;
-        font-size: 0.82rem;
+        top: 14px;
+        left: 14px;
+        padding: 6px 12px;
+        font-size: 0.76rem;
       }
       .social-icons {
-        top: 16px;
-        right: 16px;
-        gap: 14px;
+        top: 14px;
+        right: 14px;
+        gap: 12px;
         padding: 6px 10px;
       }
       .social-icons a {
-        font-size: 1.05rem;
+        font-size: 1rem;
       }
       .slide-hud {
-        bottom: 18px;
+        bottom: 12px;
+        left: 14px;
+        right: 14px;
+      }
+      .swipe-hint {
+        display: none;
       }
     }
   </style>
@@ -326,9 +337,9 @@
       <div class="menu-links">
         <a href="./" aria-label="Home">Home</a>
         <a href="./about.html" aria-label="About">About</a>
+        <a href="./portfolio.html" aria-label="Portfolio">Portfolio</a>
         <a href="./services.html" aria-label="Services">Services</a>
         <a href="./diagnostic.html" aria-label="Diagnostic">Diagnostic</a>
-        <a href="./portfolio.html" aria-label="Portfolio">Portfolio</a>
       </div>
     </div>
   </nav>
