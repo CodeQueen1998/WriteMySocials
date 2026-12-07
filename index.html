@@ -178,38 +178,6 @@
       border-color: transparent;
     }
 
-    .top-nav-tabs {
-      position: fixed;
-      top: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 3050;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(0, 0, 0, 0.12);
-      padding: 5px 8px;
-    }
-    .top-nav-tabs a {
-      text-decoration: none;
-      color: #000;
-      font-family: var(--font-body);
-      font-size: 0.74rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 6px 12px;
-      transition: background-color 0.25s ease, color 0.25s ease;
-      white-space: nowrap;
-    }
-    .top-nav-tabs a:hover {
-      background: rgba(0, 0, 0, 0.9);
-      color: #fff;
-    }
-
     .social-icons {
       position: fixed;
       top: 22px;
@@ -657,12 +625,6 @@
     @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 
     /* Responsive Tweaks */
-    @media(max-width: 1024px) {
-      .top-nav-tabs {
-        display: none;
-      }
-    }
-
     @media(max-width: 900px) {
       .moodboard-grid {
         grid-template-columns: 1fr;
@@ -728,14 +690,6 @@
   </div>
 
   <button class="menu-btn" aria-expanded="false" aria-controls="menuBar">MENU</button>
-
-  <nav class="top-nav-tabs" aria-label="Top Navigation">
-    <a href="./">Home</a>
-    <a href="./about.html">About</a>
-    <a href="./portfolio.html">Portfolio</a>
-    <a href="./services.html">Services</a>
-    <a href="./diagnostic.html">Diagnostic</a>
-  </nav>
 
   <div class="social-icons">
     <a href="https://linktr.ee/siyanadeveaux" target="_blank" rel="noopener" aria-label="Book Consultation"><i class="far fa-calendar"></i></a>
