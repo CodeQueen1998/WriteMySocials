@@ -50,11 +50,13 @@
     }
 
     :root {
-      --font-title: 'Alta Brand';
-      --font-body: 'Filena Brand';
-      --font-accent: 'Gravity 1 Brand';
-      --topbar-h: 52px;
-      --bottombar-h: 44px;
+      --font-title: 'Alta Brand', serif;
+      --font-body: 'Filena Brand', sans-serif;
+      --font-accent: 'Gravity 1 Brand', serif;
+      --topbar-h: 56px;
+      --bottombar-h: 46px;
+      /* Chosen texture: AdobeStock_668268730.jpeg (alt: AdobeStock_2108998656.jpeg) */
+      --bg-texture: url("https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/AdobeStock_668268730.jpeg");
     }
 
     *, *::before, *::after {
@@ -67,58 +69,62 @@
       width: 100vw;
       height: 100dvh;
       overflow: hidden;
-      background: #9f6737;
+      background: #1b1512 var(--bg-texture) center / cover no-repeat fixed;
       color: #fff;
       font-family: var(--font-body);
       overscroll-behavior: none;
     }
 
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 13, 10, 0.72);
+      pointer-events: none;
+      z-index: 0;
+    }
+
     /* ======= CONSISTENT MENU + SOCIAL BAR ======= */
     .menu-btn {
       position: fixed;
-      top: 10px;
-      left: 20px;
+      top: 12px;
+      left: 24px;
       z-index: 3100;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(0, 0, 0, 0.2);
-      color: #000;
-      padding: 7px 16px;
-      border-radius: 0;
+      background: rgba(250, 247, 242, 0.95);
+      border: 1px solid rgba(0, 0, 0, 0.18);
+      color: #111;
+      padding: 8px 18px;
       font-family: var(--font-body);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: background 0.25s ease, color 0.25s ease;
     }
     .menu-btn:hover {
-      background: rgba(0, 0, 0, 0.92);
+      background: #111;
       color: #fff;
-      border-color: transparent;
     }
 
     .social-icons {
       position: fixed;
-      top: 10px;
-      right: 20px;
+      top: 12px;
+      right: 24px;
       z-index: 3100;
       display: flex;
       gap: 14px;
       align-items: center;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      padding: 6px 12px;
+      background: rgba(250, 247, 242, 0.95);
+      padding: 7px 14px;
       border: 1px solid rgba(0, 0, 0, 0.16);
     }
     .social-icons a {
-      color: #000;
-      font-size: 1rem;
-      transition: color 0.25s ease, transform 0.2s ease;
+      color: #111;
+      font-size: 0.98rem;
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
     .social-icons a:hover {
+      opacity: 0.7;
       transform: translateY(-1px);
     }
 
@@ -128,15 +134,15 @@
       left: 0;
       right: 0;
       z-index: 3000;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: rgba(250, 247, 242, 0.98);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid rgba(0, 0, 0, 0.12);
       opacity: 0;
       visibility: hidden;
       transform: translateY(-100%);
       transition: transform 0.35s ease, opacity 0.35s ease, visibility 0s linear 0.35s;
-      padding: 18px 0;
+      padding: 20px 0;
     }
     body.menu-open .menu-bar {
       opacity: 1;
@@ -161,23 +167,23 @@
     }
     .menu-links a {
       text-decoration: none;
-      color: #000;
+      color: #111;
       border: 1px solid rgba(0, 0, 0, 0.14);
       padding: 12px 14px;
       text-align: center;
       font-family: var(--font-body);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 500;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      transition: all 0.3s ease;
-      background: rgba(255, 255, 255, 0.75);
+      transition: all 0.25s ease;
+      background: #fff;
       white-space: nowrap;
     }
     .menu-links a:hover {
-      border-color: #000;
-      background: rgba(0, 0, 0, 0.92);
+      background: #111;
       color: #fff;
+      border-color: #111;
     }
 
     /* ======= FULL-VIEWPORT SLIDE STAGE ======= */
@@ -187,6 +193,7 @@
       bottom: var(--bottombar-h);
       left: 0;
       right: 0;
+      z-index: 1;
       overflow: hidden;
       touch-action: pan-y pinch-zoom;
       user-select: none;
@@ -210,29 +217,34 @@
       flex: 0 0 100%;
       width: 100%;
       height: 100%;
-      padding: 14px 24px;
+      padding: 20px 68px;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
     }
 
     .slide-card {
-      width: min(1160px, 100%);
+      width: min(1040px, 100%);
       height: 100%;
+      max-height: 760px;
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
-      gap: 24px;
+      grid-template-columns: minmax(260px, 420px) minmax(0, 1fr);
+      gap: 40px;
       align-items: center;
-      background: rgba(20, 11, 5, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 20px;
+      background: rgba(247, 243, 236, 0.96);
+      color: #161412;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      padding: 28px 34px;
     }
 
     .slide-media {
       width: 100%;
       height: 100%;
       min-height: 0;
+      background: #eae4d9;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      padding: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -245,51 +257,53 @@
       width: auto;
       height: auto;
       object-fit: contain;
-      object-position: center;
       display: block;
       pointer-events: none;
       -webkit-user-drag: none;
     }
 
     .slide-meta {
-      height: 100%;
+      max-height: 100%;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 12px;
-      padding: 8px 6px;
+      gap: 16px;
       text-align: left;
+      padding-right: 6px;
     }
 
     .slide-tag {
       font-family: var(--font-body);
       font-size: 0.72rem;
+      font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.78);
+      color: #6b5e53;
     }
 
     .slide-title {
       margin: 0;
       font-family: var(--font-title);
-      font-size: clamp(1.25rem, 2.2vw, 1.8rem);
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
       font-weight: 400;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      line-height: 1.2;
-      color: #fff;
+      line-height: 1.15;
+      color: #111;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.14);
     }
 
     .slide-copy-notes {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 14px;
       font-family: var(--font-body);
-      font-size: 0.9rem;
-      font-weight: 300;
-      line-height: 1.65;
-      color: rgba(255, 255, 255, 0.94);
+      font-size: 0.94rem;
+      font-weight: 400;
+      line-height: 1.72;
+      color: #2b2622;
     }
 
     .slide-copy-notes p {
@@ -297,9 +311,13 @@
     }
 
     .slide-copy-notes strong {
-      font-weight: 600;
-      color: #fff;
-      letter-spacing: 0.04em;
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #111;
+      margin-bottom: 4px;
     }
 
     .slide-nav-btn {
@@ -307,10 +325,10 @@
       top: 50%;
       transform: translateY(-50%);
       z-index: 2600;
-      width: 40px;
-      height: 40px;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      background: rgba(20, 11, 5, 0.58);
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(18, 13, 10, 0.75);
       color: #fff;
       font-size: 0.95rem;
       cursor: pointer;
@@ -320,11 +338,12 @@
       transition: background 0.2s ease, border-color 0.2s ease;
     }
     .slide-nav-btn:hover {
-      background: rgba(0, 0, 0, 0.85);
+      background: #fff;
+      color: #111;
       border-color: #fff;
     }
-    .slide-nav-btn.prev { left: 10px; }
-    .slide-nav-btn.next { right: 10px; }
+    .slide-nav-btn.prev { left: 16px; }
+    .slide-nav-btn.next { right: 16px; }
 
     /* ======= DEDICATED BOTTOM NAVIGATION STRIP ======= */
     .slide-hud {
@@ -333,41 +352,40 @@
       left: 0;
       right: 0;
       height: var(--bottombar-h);
-      padding: 0 20px;
+      padding: 0 24px;
       z-index: 2500;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      background: rgba(20, 11, 5, 0.55);
+      background: rgba(18, 13, 10, 0.88);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      pointer-events: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .slide-counter {
       font-family: var(--font-accent);
-      font-size: 1.2rem;
-      letter-spacing: 0.05em;
+      font-size: 1.15rem;
+      letter-spacing: 0.08em;
       color: #fff;
     }
 
     .slide-dots {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       align-items: center;
-      pointer-events: auto;
     }
 
     .slide-dot {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       background: transparent;
       padding: 0;
       cursor: pointer;
-      transition: transform 0.25s ease, background-color 0.25s ease;
+      transition: transform 0.2s ease, background-color 0.2s ease;
     }
 
     .slide-dot.active {
@@ -380,7 +398,7 @@
       font-size: 0.72rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.85);
       white-space: nowrap;
     }
 
@@ -391,11 +409,14 @@
       .menu-inner {
         padding: 64px 20px 12px;
       }
+      .slide {
+        padding: 14px 16px;
+      }
       .slide-card {
         grid-template-columns: 1fr;
-        grid-template-rows: minmax(0, 1.15fr) minmax(0, 1fr);
-        gap: 14px;
-        padding: 14px;
+        grid-template-rows: minmax(0, 1.15fr) minmax(0, 0.95fr);
+        gap: 18px;
+        padding: 18px;
       }
       .slide-nav-btn {
         display: none;
@@ -404,14 +425,14 @@
 
     @media (max-width: 600px) {
       :root {
-        --topbar-h: 48px;
-        --bottombar-h: 40px;
+        --topbar-h: 50px;
+        --bottombar-h: 42px;
       }
       .menu-btn {
         top: 9px;
         left: 14px;
         padding: 6px 12px;
-        font-size: 0.75rem;
+        font-size: 0.74rem;
       }
       .social-icons {
         top: 9px;
@@ -421,9 +442,6 @@
       }
       .social-icons a {
         font-size: 0.95rem;
-      }
-      .slide {
-        padding: 8px;
       }
       .slide-hud {
         padding: 0 14px;
@@ -466,48 +484,48 @@
       <article class="slide">
         <div class="slide-card">
           <div class="slide-media">
-            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/louisvuittonemail.png" alt="Louis Vuitton Email Campaign Concept" />
+            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/louisvuittonemail.png" alt="Louis Vuitton gifting season email campaign" />
           </div>
           <div class="slide-meta">
             <span class="slide-tag">Email Campaign · 01 / 04</span>
             <h2 class="slide-title">Louis Vuitton</h2>
             <div class="slide-copy-notes">
-              <p><strong>Design choices:</strong> Luxury editorial pacing with generous whitespace, restrained typography, and high-craft imagery so the product remains the focal point rather than competing with banners.</p>
-              <p><strong>Copy choices:</strong> Quiet, status-led framing that leans on heritage, craftsmanship, and invitation—avoiding discount urgency in favor of desire and private-client relevance.</p>
+              <p><strong>Design choices</strong>Editorial vertical pacing with restrained typography, generous margins, and warm stone framing so the campaign imagery and product hierarchy stay front and center.</p>
+              <p><strong>Copy choices</strong>Concise, gifting-led framing with clear audience splits (For Her / For Him) and service reassurance (complimentary delivery) that removes hesitation without discount clutter.</p>
             </div>
           </div>
         </div>
       </article>
 
-      <!-- Slide 2: Hey -->
+      <!-- Slide 2: Saiid Kobeisy -->
       <article class="slide">
         <div class="slide-card">
           <div class="slide-media">
-            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/hey.png" alt="Hey Email Campaign Concept" />
+            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/hey.png" alt="Saiid Kobeisy bridal collection email campaign" />
           </div>
           <div class="slide-meta">
             <span class="slide-tag">Email Campaign · 02 / 04</span>
-            <h2 class="slide-title">Hey</h2>
+            <h2 class="slide-title">Saiid Kobeisy</h2>
             <div class="slide-copy-notes">
-              <p><strong>Design choices:</strong> Clean, scannable hierarchy with clear visual anchors and mobile-first breathing room so readers can grasp the core message in seconds.</p>
-              <p><strong>Copy choices:</strong> Conversational, direct opening copy that lowers friction, establishes a human voice immediately, and guides subscribers toward a single low-pressure action.</p>
+              <p><strong>Design choices</strong>High-contrast runway hero stacked into a clean, single-column flow with one boxed CTA to keep mobile scanning effortless.</p>
+              <p><strong>Copy choices</strong>Poetic, quote-driven editorial copy that builds emotional resonance around the collection before asking the subscriber to explore.</p>
             </div>
           </div>
         </div>
       </article>
 
-      <!-- Slide 3: Heya -->
+      <!-- Slide 3: Femme Gym -->
       <article class="slide">
         <div class="slide-card">
           <div class="slide-media">
-            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/heya.png" alt="Heya Email Campaign Concept" />
+            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/heya.png" alt="Femme Gym weekly schedule email campaign" />
           </div>
           <div class="slide-meta">
             <span class="slide-tag">Email Campaign · 03 / 04</span>
-            <h2 class="slide-title">Heya</h2>
+            <h2 class="slide-title">Femme Gym</h2>
             <div class="slide-copy-notes">
-              <p><strong>Design choices:</strong> Playful editorial contrast that differentiates this touchpoint from standard promotional blasts while keeping CTAs unmistakable.</p>
-              <p><strong>Copy choices:</strong> Warm, familiar cadence built for retention and re-engagement—using curiosity and rhythm to turn passive openers back into active clickers.</p>
+              <p><strong>Design choices</strong>Bold magenta frame and modular schedule blocks that separate class highlights from social links and footer utility info.</p>
+              <p><strong>Copy choices</strong>Energetic, community-first copy focused on weekly routine prompts and class variety to drive repeat bookings.</p>
             </div>
           </div>
         </div>
@@ -517,14 +535,14 @@
       <article class="slide">
         <div class="slide-card">
           <div class="slide-media">
-            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maibelleicecream.png" alt="Maibelle Ice Cream Email Campaign Concept" />
+            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maibelleicecream.png" alt="Maibelle Ice Cream email campaign" />
           </div>
           <div class="slide-meta">
             <span class="slide-tag">Email Campaign · 04 / 04</span>
             <h2 class="slide-title">Maibelle Ice Cream</h2>
             <div class="slide-copy-notes">
-              <p><strong>Design choices:</strong> Tactile, appetizing visual storytelling with dessert-forward color cues and crisp modular blocks that keep flavor details easy to browse.</p>
-              <p><strong>Copy choices:</strong> Sensory, crave-driven copy focused on texture, small-batch appeal, and occasion-based prompts (weekend treats, gifting, and repeat orders).</p>
+              <p><strong>Design choices</strong>Custom cone-and-scoop layout with plum and cream contrast that makes flavor callouts and CTAs immediately scannable.</p>
+              <p><strong>Copy choices</strong>Sensory, flavor-forward copy anchored on indulgence, assortment depth, and local shop visit prompts.</p>
             </div>
           </div>
         </div>
@@ -625,13 +643,8 @@
         updateUI();
       }
 
-      function nextSlide(){
-        goToSlide(currentIndex + 1);
-      }
-
-      function prevSlide(){
-        goToSlide(currentIndex - 1);
-      }
+      function nextSlide(){ goToSlide(currentIndex + 1); }
+      function prevSlide(){ goToSlide(currentIndex - 1); }
 
       prevBtn.addEventListener('click', prevSlide);
       nextBtn.addEventListener('click', nextSlide);
