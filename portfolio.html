@@ -41,18 +41,9 @@
       font-display: swap;
     }
 
-    @font-face {
-      font-family: 'Gravity 1 Brand';
-      src: url("https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Gravity%201%20Regular.ttf") format("truetype");
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-
     :root {
       --font-title: 'Alta Brand', serif;
       --font-body: 'Filena Brand', sans-serif;
-      --font-accent: 'Gravity 1 Brand', serif;
       --topbar-h: 56px;
       --bottombar-h: 46px;
       /* Chosen texture: AdobeStock_668268730.jpeg (alt: AdobeStock_2108998656.jpeg) */
@@ -79,7 +70,7 @@
       content: "";
       position: fixed;
       inset: 0;
-      background: rgba(18, 13, 10, 0.72);
+      background: rgba(18, 13, 10, 0.74);
       pointer-events: none;
       z-index: 0;
     }
@@ -217,93 +208,93 @@
       flex: 0 0 100%;
       width: 100%;
       height: 100%;
-      padding: 20px 68px;
+      padding: 14px 72px;
       display: flex;
-      align-items: center;
+      align-items: stretch;
       justify-content: center;
     }
 
-    .slide-card {
-      width: min(1040px, 100%);
+    .slide-layout {
+      width: 100%;
+      max-width: 1440px;
       height: 100%;
-      max-height: 760px;
       display: grid;
-      grid-template-columns: minmax(260px, 420px) minmax(0, 1fr);
-      gap: 40px;
+      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 440px);
+      gap: 32px;
       align-items: center;
-      background: rgba(247, 243, 236, 0.96);
-      color: #161412;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-      padding: 28px 34px;
     }
 
+    /* Email spans across the stage without a heavy wrapper card */
     .slide-media {
       width: 100%;
       height: 100%;
       min-height: 0;
-      background: #eae4d9;
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      padding: 14px;
+      overflow-y: auto;
+      overflow-x: hidden;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      overflow: hidden;
+      padding: 4px 0;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
     }
 
     .slide-media img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
+      width: 100%;
+      max-width: 780px;
       height: auto;
-      object-fit: contain;
       display: block;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
       pointer-events: none;
       -webkit-user-drag: none;
     }
 
+    /* White box strictly for text notes (Alta + Filena only) */
     .slide-meta {
+      background: #ffffff;
+      color: #141210;
+      padding: 32px 34px;
       max-height: 100%;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      justify-content: center;
       gap: 16px;
       text-align: left;
-      padding-right: 6px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.32);
     }
 
     .slide-tag {
-      font-family: var(--font-body);
-      font-size: 0.72rem;
+      font-family: var(--font-title);
+      font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: #6b5e53;
+      color: #5b534c;
     }
 
     .slide-title {
       margin: 0;
       font-family: var(--font-title);
-      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+      font-size: clamp(1.6rem, 2.4vw, 2.25rem);
       font-weight: 400;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      line-height: 1.15;
+      line-height: 1.12;
       color: #111;
-      padding-bottom: 12px;
+      padding-bottom: 14px;
       border-bottom: 1px solid rgba(0, 0, 0, 0.14);
     }
 
     .slide-copy-notes {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
       font-family: var(--font-body);
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       font-weight: 400;
       line-height: 1.72;
-      color: #2b2622;
+      color: #24201d;
     }
 
     .slide-copy-notes p {
@@ -312,12 +303,13 @@
 
     .slide-copy-notes strong {
       display: block;
-      font-size: 0.74rem;
-      font-weight: 700;
+      font-family: var(--font-title);
+      font-size: 0.82rem;
+      font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #111;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .slide-nav-btn {
@@ -328,7 +320,7 @@
       width: 44px;
       height: 44px;
       border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(18, 13, 10, 0.75);
+      background: rgba(18, 13, 10, 0.78);
       color: #fff;
       font-size: 0.95rem;
       cursor: pointer;
@@ -365,9 +357,9 @@
     }
 
     .slide-counter {
-      font-family: var(--font-accent);
-      font-size: 1.15rem;
-      letter-spacing: 0.08em;
+      font-family: var(--font-title);
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
       color: #fff;
     }
 
@@ -395,14 +387,14 @@
 
     .swipe-hint {
       font-family: var(--font-title);
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: rgba(255, 255, 255, 0.85);
       white-space: nowrap;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .menu-links {
         grid-template-columns: 1fr;
       }
@@ -410,13 +402,20 @@
         padding: 64px 20px 12px;
       }
       .slide {
-        padding: 14px 16px;
+        padding: 12px 16px;
       }
-      .slide-card {
+      .slide-layout {
         grid-template-columns: 1fr;
-        grid-template-rows: minmax(0, 1.15fr) minmax(0, 0.95fr);
-        gap: 18px;
-        padding: 18px;
+        grid-template-rows: minmax(0, 1.35fr) auto;
+        gap: 14px;
+        align-items: stretch;
+      }
+      .slide-media img {
+        max-width: 100%;
+      }
+      .slide-meta {
+        padding: 20px 22px;
+        max-height: 42dvh;
       }
       .slide-nav-btn {
         display: none;
@@ -482,7 +481,7 @@
 
       <!-- Slide 1: Louis Vuitton -->
       <article class="slide">
-        <div class="slide-card">
+        <div class="slide-layout">
           <div class="slide-media">
             <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/louisvuittonemail.png" alt="Louis Vuitton gifting season email campaign" />
           </div>
@@ -490,8 +489,8 @@
             <span class="slide-tag">Email Campaign · 01 / 04</span>
             <h2 class="slide-title">Louis Vuitton</h2>
             <div class="slide-copy-notes">
-              <p><strong>Design choices</strong>Editorial vertical pacing with restrained typography, generous margins, and warm stone framing so the campaign imagery and product hierarchy stay front and center.</p>
-              <p><strong>Copy choices</strong>Concise, gifting-led framing with clear audience splits (For Her / For Him) and service reassurance (complimentary delivery) that removes hesitation without discount clutter.</p>
+              <p><strong>Why I designed it this way</strong>Luxury buyers don't need loud banners shouting at them. I kept the vertical rhythm calm, let the product photography carry the room, and used restrained spacing so nothing feels cheap or rushed.</p>
+              <p><strong>Why I wrote the copy this way</strong>When someone is spending at this level, friction kills carts. Splitting gifting paths (For Her / For Him) and leading with service reassurance like complimentary delivery answers objections before they even form.</p>
             </div>
           </div>
         </div>
@@ -499,7 +498,7 @@
 
       <!-- Slide 2: Saiid Kobeisy -->
       <article class="slide">
-        <div class="slide-card">
+        <div class="slide-layout">
           <div class="slide-media">
             <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/hey.png" alt="Saiid Kobeisy bridal collection email campaign" />
           </div>
@@ -507,8 +506,8 @@
             <span class="slide-tag">Email Campaign · 02 / 04</span>
             <h2 class="slide-title">Saiid Kobeisy</h2>
             <div class="slide-copy-notes">
-              <p><strong>Design choices</strong>High-contrast runway hero stacked into a clean, single-column flow with one boxed CTA to keep mobile scanning effortless.</p>
-              <p><strong>Copy choices</strong>Poetic, quote-driven editorial copy that builds emotional resonance around the collection before asking the subscriber to explore.</p>
+              <p><strong>Why I designed it this way</strong>Bridal is emotional first, transactional second. A single-column runway stack with one clean CTA keeps the eye moving naturally instead of competing with five different links.</p>
+              <p><strong>Why I wrote the copy this way</strong>I leaned into poetic, quote-led pacing so the reader feels the mood of the collection before deciding to click—because a hard sell breaks the spell in couture.</p>
             </div>
           </div>
         </div>
@@ -516,7 +515,7 @@
 
       <!-- Slide 3: Femme Gym -->
       <article class="slide">
-        <div class="slide-card">
+        <div class="slide-layout">
           <div class="slide-media">
             <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/heya.png" alt="Femme Gym weekly schedule email campaign" />
           </div>
@@ -524,8 +523,8 @@
             <span class="slide-tag">Email Campaign · 03 / 04</span>
             <h2 class="slide-title">Femme Gym</h2>
             <div class="slide-copy-notes">
-              <p><strong>Design choices</strong>Bold magenta frame and modular schedule blocks that separate class highlights from social links and footer utility info.</p>
-              <p><strong>Copy choices</strong>Energetic, community-first copy focused on weekly routine prompts and class variety to drive repeat bookings.</p>
+              <p><strong>Why I designed it this way</strong>Retention lives in routine. That magenta frame and modular block structure make it easy for members to skim what's happening this week, grab a spot, and move on with their day.</p>
+              <p><strong>Why I wrote the copy this way</strong>I wrote it like a group chat hype-up—social proof, clear class variety, and low-pressure momentum so booking feels like showing up for yourself, not doing homework.</p>
             </div>
           </div>
         </div>
@@ -533,7 +532,7 @@
 
       <!-- Slide 4: Maibelle Ice Cream -->
       <article class="slide">
-        <div class="slide-card">
+        <div class="slide-layout">
           <div class="slide-media">
             <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maibelleicecream.png" alt="Maibelle Ice Cream email campaign" />
           </div>
@@ -541,8 +540,8 @@
             <span class="slide-tag">Email Campaign · 04 / 04</span>
             <h2 class="slide-title">Maibelle Ice Cream</h2>
             <div class="slide-copy-notes">
-              <p><strong>Design choices</strong>Custom cone-and-scoop layout with plum and cream contrast that makes flavor callouts and CTAs immediately scannable.</p>
-              <p><strong>Copy choices</strong>Sensory, flavor-forward copy anchored on indulgence, assortment depth, and local shop visit prompts.</p>
+              <p><strong>Why I designed it this way</strong>Food marketing wins on appetite. Framing the layout around custom cone-and-scoop contrast with plum and cream gives the email an unmistakable point of view in a crowded inbox.</p>
+              <p><strong>Why I wrote the copy this way</strong>I prioritized sensory payoffs and flavor range over cleverness—giving local regulars an easy reason to stop in tonight instead of saving the email for "later."</p>
             </div>
           </div>
         </div>
