@@ -66,15 +66,6 @@
       overscroll-behavior: none;
     }
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: rgba(18, 13, 10, 0.74);
-      pointer-events: none;
-      z-index: 0;
-    }
-
     /* ======= CONSISTENT MENU + SOCIAL BAR ======= */
     .menu-btn {
       position: fixed;
@@ -208,7 +199,7 @@
       flex: 0 0 100%;
       width: 100%;
       height: 100%;
-      padding: 14px 72px;
+      padding: 18px 72px;
       display: flex;
       align-items: stretch;
       justify-content: center;
@@ -224,26 +215,24 @@
       align-items: center;
     }
 
-    /* Email spans across the stage without a heavy wrapper card */
+    /* Full email fits comfortably in view without zooming in */
     .slide-media {
       width: 100%;
       height: 100%;
       min-height: 0;
-      overflow-y: auto;
-      overflow-x: hidden;
+      overflow: hidden;
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: center;
-      padding: 4px 0;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+      padding: 8px;
     }
 
     .slide-media img {
-      width: 100%;
-      max-width: 780px;
+      width: auto;
+      max-width: 100%;
       height: auto;
+      max-height: 100%;
+      object-fit: contain;
       display: block;
       box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
       pointer-events: none;
@@ -412,6 +401,7 @@
       }
       .slide-media img {
         max-width: 100%;
+        max-height: 100%;
       }
       .slide-meta {
         padding: 20px 22px;
@@ -675,6 +665,26 @@
           prevSlide();
         } else {
           updateUI();
+        }
+        currentDeltaX = 0;
+      });
+
+      document.addEventListener('keydown', function(e){
+        if (document.body.classList.contains('menu-open')) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+          nextSlide();
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          prevSlide();
+        }
+      });
+
+      window.addEventListener('resize', updateUI);
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
+
         }
         currentDeltaX = 0;
       });
