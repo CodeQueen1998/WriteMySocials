@@ -52,6 +52,7 @@
       --font-heading: 'Alta Brand', serif;
       --font-body: 'Filena Brand', sans-serif;
       --font-accent: 'Gravity 1 Brand', serif;
+      --bg-photo: url("https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/AdobeStock_2198458356.jpeg");
     }
 
     *, *::before, *::after {
@@ -61,7 +62,7 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: #fff;
+      background: #191512 var(--bg-photo) center / cover no-repeat fixed;
       color: #000;
       font-family: var(--font-body);
       overflow-x: hidden;
@@ -75,11 +76,11 @@
       top: 18px;
       left: 24px;
       z-index: 3100;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(250, 247, 242, 0.94);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(0, 0, 0, 0.18);
-      color: #000;
+      color: #111;
       padding: 8px 18px;
       border-radius: 0;
       font-family: var(--font-body);
@@ -87,10 +88,10 @@
       font-weight: 600;
       letter-spacing: 0.12em;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
     }
     .menu-btn:hover {
-      background: #000;
+      background: #111;
       color: #fff;
     }
 
@@ -102,11 +103,14 @@
       display: flex;
       gap: 20px;
       align-items: center;
+      background: rgba(250, 247, 242, 0.92);
+      padding: 7px 14px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
     }
     .social-icons a {
-      color: #333;
-      font-size: 1.15rem;
-      transition: color 0.3s ease, transform 0.2s ease;
+      color: #111;
+      font-size: 1.05rem;
+      transition: color 0.25s ease, transform 0.2s ease;
     }
     .social-icons a:hover {
       color: #000;
@@ -117,10 +121,10 @@
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 3000;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(250, 247, 242, 0.96);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.12);
       opacity: 0;
       visibility: hidden;
       transform: translateY(-100%);
@@ -150,38 +154,31 @@
     }
     .menu-links a {
       text-decoration: none;
-      color: #000;
-      border: 1px solid rgba(0,0,0,0.12);
+      color: #111;
+      border: 1px solid rgba(0,0,0,0.14);
       padding: 12px 14px;
       text-align: center;
       font-family: var(--font-body);
       font-size: 0.8rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      transition: all 0.3s ease;
-      background: rgba(255, 255, 255, 0.5);
+      transition: all 0.25s ease;
+      background: #fff;
       white-space: nowrap;
     }
     .menu-links a:hover {
-      border-color: #000;
-      background: #000;
+      border-color: #111;
+      background: #111;
       color: #fff;
     }
 
-    /* ---------- HUB VIEW (3 Stacked Editorial Cards on Brushed Metal) ---------- */
+    /* ---------- HUB VIEW (3 Stacked Cards on Requested Background) ---------- */
     .hub-view {
       min-height: 100dvh;
       width: 100%;
       background:
-        linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(0,0,0,0.08) 50%, rgba(255,255,255,0.18) 100%),
-        repeating-linear-gradient(
-          90deg,
-          rgba(255,255,255,0.07) 0px,
-          rgba(255,255,255,0.07) 1px,
-          rgba(0,0,0,0.03) 2px,
-          rgba(255,255,255,0.05) 4px
-        ),
-        linear-gradient(180deg, #cfd2d6 0%, #b4b8bd 45%, #d6d9dd 100%);
+        linear-gradient(180deg, rgba(20, 16, 13, 0.32) 0%, rgba(20, 16, 13, 0.48) 100%),
+        var(--bg-photo) center / cover no-repeat fixed;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -192,17 +189,20 @@
     .hub-brand {
       text-align: center;
       margin-bottom: 36px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 20px 32px;
+      border: 1px solid rgba(0, 0, 0, 0.16);
     }
     .hub-brand img {
-      width: min(68vw, 360px);
+      width: min(62vw, 320px);
       height: auto;
       mix-blend-mode: multiply;
       display: block;
-      margin: 0 auto 10px;
+      margin: 0 auto 8px;
     }
     .hub-eyebrow {
       font-family: var(--font-accent);
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       color: #2b2b2b;
       margin: 0;
     }
@@ -217,7 +217,7 @@
     .hub-card {
       width: 100%;
       min-height: 116px;
-      background: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border: 1px solid #111;
@@ -235,7 +235,7 @@
       background: #000;
       color: #fff;
       transform: translateY(-2px);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
     }
     .hub-card-label {
       font-family: var(--font-heading);
@@ -250,7 +250,7 @@
       font-size: 0.72rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      opacity: 0.78;
+      opacity: 0.82;
     }
 
     /* ---------- FULL-SCREEN SECTION VIEW ---------- */
@@ -258,7 +258,9 @@
       display: none;
       min-height: 100dvh;
       width: 100%;
-      background: #fff;
+      background:
+        linear-gradient(180deg, rgba(250, 248, 245, 0.92) 0%, rgba(250, 248, 245, 0.96) 100%),
+        var(--bg-photo) center / cover no-repeat fixed;
       padding: 96px 0 120px;
     }
     .section-view.is-active {
@@ -266,7 +268,7 @@
     }
 
     .section-topbar {
-      max-width: 1200px;
+      max-width: 1280px;
       margin: 0 auto 36px;
       padding: 0 32px;
       display: flex;
@@ -299,8 +301,8 @@
       gap: 8px;
     }
     .switch-pill {
-      background: #fafafa;
-      border: 1px solid rgba(0,0,0,0.18);
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.22);
       color: #000;
       padding: 9px 16px;
       font-family: var(--font-body);
@@ -316,15 +318,14 @@
       border-color: #000;
     }
 
-    /* Full-screen hero logo + large moodboard + concept explanation */
     .full-hero {
-      max-width: 1200px;
-      margin: 0 auto 64px;
+      max-width: 1280px;
+      margin: 0 auto 56px;
       padding: 0 32px;
       text-align: center;
     }
     .full-hero-logo {
-      width: min(62vw, 440px);
+      width: min(62vw, 420px);
       height: auto;
       display: block;
       margin: 0 auto 14px;
@@ -352,7 +353,7 @@
       gap: 16px;
       padding: 18px;
       background: #f2ede4;
-      border: 1px solid rgba(0,0,0,0.1);
+      border: 1px solid rgba(0,0,0,0.12);
       margin-bottom: 36px;
     }
     .large-moodboard-cell {
@@ -380,8 +381,8 @@
       max-width: 860px;
       margin: 0 auto;
       padding: 32px;
-      border: 1px solid rgba(0,0,0,0.12);
-      background: #fafafa;
+      border: 1px solid rgba(0,0,0,0.14);
+      background: #fff;
       text-align: center;
     }
     .concept-box h2 {
@@ -401,78 +402,203 @@
       margin: 0;
     }
 
-    /* Email Archive */
-    .archive-wrap {
-      max-width: 1200px;
+    /* ---------- EMAIL SLIDESHOW STAGE (Moved inside Email section) ---------- */
+    .email-stage-wrap {
+      max-width: 1380px;
       margin: 0 auto;
       padding: 0 32px;
     }
-    .archive-heading {
-      font-family: var(--font-heading);
-      font-weight: 400;
-      font-size: 1.45rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      text-align: center;
-      margin: 0 0 28px;
+    .email-stage-shell {
+      position: relative;
+      border: 1px solid rgba(0,0,0,0.18);
+      background: #1b1512 var(--bg-photo) center / cover no-repeat;
+      overflow: hidden;
+      padding: 24px 64px 28px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.25);
     }
-    .email-marquee {
+    .slideshow-viewport {
       width: 100%;
       overflow: hidden;
-      border: 1px solid rgba(0,0,0,0.1);
-      background: #fafafa;
-      padding: 24px 0;
-      margin-bottom: 44px;
+      touch-action: pan-y pinch-zoom;
+      user-select: none;
+      -webkit-user-select: none;
     }
-    .email-marquee-track {
+    .slideshow-track {
       display: flex;
-      gap: 24px;
-      padding: 0 24px;
-      width: max-content;
-      animation: emailScroll 40s linear infinite;
-    }
-    .email-marquee:hover .email-marquee-track {
-      animation-play-state: paused;
-    }
-    @keyframes emailScroll {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-    .email-card {
-      width: 300px;
-      flex: 0 0 auto;
-      background: #fff;
-      border: 1px solid rgba(0,0,0,0.12);
-      padding: 14px;
-    }
-    .email-card img {
       width: 100%;
-      height: 330px;
-      object-fit: cover;
-      display: block;
-      margin-bottom: 12px;
-      background: #f2ede4;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
-    .email-card-brand {
+    .slideshow-track.dragging {
+      transition: none;
+    }
+    .slide {
+      flex: 0 0 100%;
+      width: 100%;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+    .slide-layout {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 440px);
+      gap: 32px;
+      align-items: center;
+    }
+    .slide-media {
+      width: 100%;
+      height: min(68dvh, 660px);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+    .slide-media img {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+    .slide-meta {
+      background: #ffffff;
+      color: #141210;
+      padding: 32px 34px;
+      max-height: min(68dvh, 660px);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-align: left;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.32);
+    }
+    .slide-tag {
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #5b534c;
+    }
+    .slide-title {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: clamp(1.6rem, 2.4vw, 2.25rem);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.12;
+      color: #111;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+    }
+    .slide-copy-notes {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      font-weight: 400;
+      line-height: 1.72;
+      color: #24201d;
+    }
+    .slide-copy-notes p { margin: 0; }
+    .slide-copy-notes strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #111;
+      margin-bottom: 5px;
+    }
+
+    .slide-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(18, 13, 10, 0.82);
+      color: #fff;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .slide-nav-btn:hover {
+      background: #fff;
+      color: #111;
+    }
+    .slide-nav-btn.prev { left: 14px; }
+    .slide-nav-btn.next { right: 14px; }
+
+    .slide-hud {
+      margin-top: 18px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(18, 13, 10, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+    .slide-counter {
       font-family: var(--font-heading);
       font-size: 1rem;
       letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #000;
     }
-    .email-card-detail {
-      font-size: 0.82rem;
-      font-weight: 300;
-      color: #555;
-      margin-top: 4px;
-      line-height: 1.5;
+    .slide-dots {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .slide-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .slide-dot.active {
+      background: #fff;
+      transform: scale(1.25);
+    }
+    .swipe-hint {
+      font-family: var(--font-heading);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+      white-space: nowrap;
     }
 
-    /* Branding Systems */
+    /* ---------- Branding Systems ---------- */
+    .archive-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
     .brand-system {
       margin-bottom: 52px;
-      border: 1px solid rgba(0,0,0,0.12);
-      background: #fafafa;
+      border: 1px solid rgba(0,0,0,0.14);
+      background: #fff;
       padding: 36px;
     }
     .brand-system-header {
@@ -512,7 +638,7 @@
       gap: 24px;
     }
     .brand-tile {
-      background: #fff;
+      background: #fafafa;
       border: 1px solid rgba(0,0,0,0.08);
       padding: 16px;
       margin: 0;
@@ -549,10 +675,10 @@
       color: #666;
     }
 
-    /* Social Media Placeholder */
+    /* Social Media Card */
     .social-card {
-      border: 1px solid rgba(0,0,0,0.12);
-      background: #fafafa;
+      border: 1px solid rgba(0,0,0,0.14);
+      background: #fff;
       padding: 56px 32px;
       text-align: center;
       max-width: 780px;
@@ -606,14 +732,20 @@
     .bottom-tagline span { display: inline-block; padding-left: 100%; animation: tick 25s linear infinite; }
     @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .large-moodboard { grid-template-columns: 1fr; }
+      .email-stage-shell { padding: 16px; }
+      .slide-layout { grid-template-columns: 1fr; gap: 16px; }
+      .slide-media { height: 46dvh; }
+      .slide-meta { max-height: none; padding: 20px 22px; }
+      .slide-nav-btn { display: none; }
       .brand-grid { grid-template-columns: 1fr; }
       .brand-tile--wide { grid-column: auto; }
       .brand-tile img, .brand-tile video,
       .brand-tile--wide img, .brand-tile--wide video { height: 280px; }
       .brand-system { padding: 22px 18px; }
       .menu-links { grid-template-columns: 1fr; }
+      .swipe-hint { display: none; }
     }
   </style>
 </head>
@@ -649,7 +781,7 @@
     <div class="hub-stack">
       <button class="hub-card" type="button" data-open="email">
         <span class="hub-card-label">Email</span>
-        <span class="hub-card-sub">Retention Flows, Campaigns &amp; Editorial Examples</span>
+        <span class="hub-card-sub">Interactive Campaign Slideshow &amp; Copy Notes</span>
       </button>
 
       <button class="hub-card" type="button" data-open="socials">
@@ -682,68 +814,143 @@
 
       <div class="large-moodboard" aria-label="Email editorial moodboard">
         <div class="large-moodboard-cell large-moodboard-cell--linen">
-          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/salium11.png" alt="Editorial email study"/>
+          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/louisvuittonemail.png" alt="Louis Vuitton email study"/>
         </div>
         <div class="large-moodboard-cell large-moodboard-cell--crimson">
-          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/roseandwine.png" alt="Luxury campaign email study"/>
+          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/dua.png" alt="Dua email study"/>
         </div>
         <div class="large-moodboard-cell large-moodboard-cell--sand">
-          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Santrope.png" alt="Seasonal drop email study"/>
+          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maibelleicecream.png" alt="Maibelle Ice Cream email study"/>
         </div>
       </div>
 
       <div class="concept-box">
         <h2>The Concept</h2>
-        <p>Email marketing is our core revenue engine: psychology-backed flows, editorial campaign calendars, SMS pairings, and segmentation built to turn first-time subscribers into repeat buyers—including reference studies inspired by luxury houses like Louis Vuitton and Dua-style editorial drops.</p>
+        <p>Swipe or use the arrows below to inspect each full email concept alongside its design rationale and copywriting notes—from luxury gifting and couture to retention schedules and sensory food campaigns.</p>
       </div>
     </header>
 
-    <div class="archive-wrap">
-      <h3 class="archive-heading">Email Campaign &amp; Flow Archive</h3>
-      <div class="email-marquee">
-        <div class="email-marquee-track">
-          <article class="email-card">
-            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/salium11.png" alt="Louis Vuitton inspired editorial email"/>
-            <div class="email-card-brand">Louis Vuitton Study</div>
-            <div class="email-card-detail">Editorial trunk &amp; heritage launch sequence</div>
-          </article>
-          <article class="email-card">
-            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/roseandwine.png" alt="Dua inspired campaign email"/>
-            <div class="email-card-brand">Dua / Fragrance Study</div>
-            <div class="email-card-detail">Scent-note storytelling &amp; VIP replenishment flow</div>
-          </article>
-          <article class="email-card">
-            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Santrope.png" alt="Welcome flow study"/>
-            <div class="email-card-brand">Welcome &amp; Onboarding</div>
-            <div class="email-card-detail">First-purchase framing &amp; segmented offers</div>
-          </article>
-          <article class="email-card">
-            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/1.png" alt="Cart and browse recovery"/>
-            <div class="email-card-brand">Cart &amp; Browse Recovery</div>
-            <div class="email-card-detail">Objection-handling copy &amp; high-contrast CTAs</div>
-          </article>
+    <div class="email-stage-wrap">
+      <div class="email-stage-shell">
+        <main class="slideshow-viewport" id="slideshowViewport" aria-label="Email marketing portfolio slideshow">
+          <div class="slideshow-track" id="slideshowTrack">
 
-          <!-- Seamless loop duplicate -->
-          <article class="email-card" aria-hidden="true">
-            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/salium11.png" alt=""/>
-            <div class="email-card-brand">Louis Vuitton Study</div>
-            <div class="email-card-detail">Editorial trunk &amp; heritage launch sequence</div>
-          </article>
-          <article class="email-card" aria-hidden="true">
-            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/roseandwine.png" alt=""/>
-            <div class="email-card-brand">Dua / Fragrance Study</div>
-            <div class="email-card-detail">Scent-note storytelling &amp; VIP replenishment flow</div>
-          </article>
-          <article class="email-card" aria-hidden="true">
-            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Santrope.png" alt=""/>
-            <div class="email-card-brand">Welcome &amp; Onboarding</div>
-            <div class="email-card-detail">First-purchase framing &amp; segmented offers</div>
-          </article>
-          <article class="email-card" aria-hidden="true">
-            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/1.png" alt=""/>
-            <div class="email-card-brand">Cart &amp; Browse Recovery</div>
-            <div class="email-card-detail">Objection-handling copy &amp; high-contrast CTAs</div>
-          </article>
+            <!-- Slide 1: The Vectiv -->
+            <article class="slide">
+              <div class="slide-layout">
+                <div class="slide-media">
+                  <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/thevectiv.png" alt="The Vectiv concept email campaign" />
+                </div>
+                <div class="slide-meta">
+                  <span class="slide-tag">Concept &middot; Email Campaign &middot; 01 / 06</span>
+                  <h2 class="slide-title">The Vectiv</h2>
+                  <div class="slide-copy-notes">
+                    <p><strong>Why I designed it this way</strong>This concept piece leans on bold visual hierarchy and clean breathing room so the imagery leads the story without feeling cluttered.</p>
+                    <p><strong>Why I wrote the copy this way</strong>Short, confident copy keeps the momentum moving toward the call to action while letting the brand voice shine through naturally.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 2: Dua -->
+            <article class="slide">
+              <div class="slide-layout">
+                <div class="slide-media">
+                  <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/dua.png" alt="Dua concept email campaign" />
+                </div>
+                <div class="slide-meta">
+                  <span class="slide-tag">Concept &middot; Email Campaign &middot; 02 / 06</span>
+                  <h2 class="slide-title">Dua</h2>
+                  <div class="slide-copy-notes">
+                    <p><strong>Why I designed it this way</strong>This concept piece leans on bold visual hierarchy and clean breathing room so the imagery leads the story without feeling cluttered.</p>
+                    <p><strong>Why I wrote the copy this way</strong>Short, confident copy keeps the momentum moving toward the call to action while letting the brand voice shine through naturally.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 3: Louis Vuitton -->
+            <article class="slide">
+              <div class="slide-layout">
+                <div class="slide-media">
+                  <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/louisvuittonemail.png" alt="Louis Vuitton gifting season email campaign" />
+                </div>
+                <div class="slide-meta">
+                  <span class="slide-tag">Concept &middot; Email Campaign &middot; 03 / 06</span>
+                  <h2 class="slide-title">Louis Vuitton</h2>
+                  <div class="slide-copy-notes">
+                    <p><strong>Why I designed it this way</strong>Luxury buyers don't need loud banners shouting at them. I kept the vertical rhythm calm, let the product photography carry the room, and used restrained spacing so nothing feels cheap or rushed.</p>
+                    <p><strong>Why I wrote the copy this way</strong>When someone is spending at this level, friction kills carts. Splitting gifting paths (For Her / For Him) and leading with service reassurance like complimentary delivery answers objections before they even form.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 4: Saiid Kobeisy -->
+            <article class="slide">
+              <div class="slide-layout">
+                <div class="slide-media">
+                  <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/hey.png" alt="Saiid Kobeisy bridal collection email campaign" />
+                </div>
+                <div class="slide-meta">
+                  <span class="slide-tag">Concept &middot; Email Campaign &middot; 04 / 06</span>
+                  <h2 class="slide-title">Saiid Kobeisy</h2>
+                  <div class="slide-copy-notes">
+                    <p><strong>Why I designed it this way</strong>Bridal is emotional first, transactional second. A single-column runway stack with one clean CTA keeps the eye moving naturally instead of competing with five different links.</p>
+                    <p><strong>Why I wrote the copy this way</strong>I leaned into poetic, quote-led pacing so the reader feels the mood of the collection before deciding to click&mdash;because a hard sell breaks the spell in couture.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 5: Femme Gym -->
+            <article class="slide">
+              <div class="slide-layout">
+                <div class="slide-media">
+                  <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/heya.png" alt="Femme Gym weekly schedule email campaign" />
+                </div>
+                <div class="slide-meta">
+                  <span class="slide-tag">Concept &middot; Email Campaign &middot; 05 / 06</span>
+                  <h2 class="slide-title">Femme Gym</h2>
+                  <div class="slide-copy-notes">
+                    <p><strong>Why I designed it this way</strong>Retention lives in routine. That magenta frame and modular block structure make it easy for members to skim what's happening this week, grab a spot, and move on with their day.</p>
+                    <p><strong>Why I wrote the copy this way</strong>I wrote it like a group chat hype-up&mdash;social proof, clear class variety, and low-pressure momentum so booking feels like showing up for yourself, not doing homework.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 6: Maibelle Ice Cream -->
+            <article class="slide">
+              <div class="slide-layout">
+                <div class="slide-media">
+                  <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maibelleicecream.png" alt="Maibelle Ice Cream email campaign" />
+                </div>
+                <div class="slide-meta">
+                  <span class="slide-tag">Concept &middot; Email Campaign &middot; 06 / 06</span>
+                  <h2 class="slide-title">Maibelle Ice Cream</h2>
+                  <div class="slide-copy-notes">
+                    <p><strong>Why I designed it this way</strong>Food marketing wins on appetite. Framing the layout around custom cone-and-scoop contrast with plum and cream gives the email an unmistakable point of view in a crowded inbox.</p>
+                    <p><strong>Why I wrote the copy this way</strong>I prioritized sensory payoffs and flavor range over cleverness&mdash;giving local regulars an easy reason to stop in tonight instead of saving the email for "later."</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </main>
+
+        <button type="button" class="slide-nav-btn prev" id="prevSlideBtn" aria-label="Previous email slide">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button type="button" class="slide-nav-btn next" id="nextSlideBtn" aria-label="Next email slide">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <div class="slide-hud" aria-hidden="false">
+          <div class="slide-counter" id="slideCounter">01 / 06</div>
+          <div class="slide-dots" id="slideDots" role="tablist" aria-label="Slide selector"></div>
+          <div class="swipe-hint">Swipe or use arrows</div>
         </div>
       </div>
     </div>
@@ -779,7 +986,7 @@
 
       <div class="concept-box">
         <h2>The Concept</h2>
-        <p>Social media marketing bridges top-of-funnel discovery with email retention—combining content pillars, short-form concepts, caption voice, and feed pacing. Full case studies for this section are expanding in 2027.</p>
+        <p>Social media marketing bridges top-of-funnel discovery with email retention&mdash;combining content pillars, short-form concepts, caption voice, and feed pacing. Full case studies for this section are expanding in 2027.</p>
       </div>
     </header>
 
@@ -788,7 +995,7 @@
         <p class="eyebrow">Expanding in 2027</p>
         <h3>Social Media Archive Coming Soon</h3>
         <p>We are curating dedicated social feed breakdowns, creator scripts, and launch calendars for this section. Book a discovery call or DM us for custom social packs.</p>
-        <a href="https://linktr.ee/siyanadeveaux" target="_blank" rel="noopener" class="cta-link">Book a Discovery Call —</a>
+        <a href="https://linktr.ee/siyanadeveaux" target="_blank" rel="noopener" class="cta-link">Book a Discovery Call &mdash;</a>
       </div>
     </div>
   </section>
@@ -859,7 +1066,7 @@
 
           <figure class="brand-tile brand-tile--wide">
             <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maisonsolenematches.png" alt="Maison Solène matches packaging"/>
-            <figcaption class="brand-caption">Tactile Packaging System — Matches</figcaption>
+            <figcaption class="brand-caption">Tactile Packaging System &mdash; Matches</figcaption>
             <div class="brand-subcaption">Object-level branding, die-line restraint, and keepsake finish</div>
           </figure>
         </div>
@@ -878,7 +1085,7 @@
         <div class="brand-grid">
           <figure class="brand-tile brand-tile--wide">
             <video src="Images/undo12.mp4" autoplay loop muted playsinline controls></video>
-            <figcaption class="brand-caption">Motion Study — undo12</figcaption>
+            <figcaption class="brand-caption">Motion Study &mdash; undo12</figcaption>
             <div class="brand-subcaption">Pacing, transitions, and editorial motion language</div>
           </figure>
         </div>
@@ -887,7 +1094,7 @@
   </section>
 
   <div class="bottom-tagline">
-    <span>WRITEMYSOCIALS • PORTFOLIO • EMAIL • SOCIAL MEDIA • BRANDING •&nbsp;</span>
+    <span>WRITEMYSOCIALS &bull; PORTFOLIO &bull; EMAIL &bull; SOCIAL MEDIA &bull; BRANDING &bull;&nbsp;</span>
   </div>
 
   <script>
@@ -904,6 +1111,122 @@
           btn.setAttribute('aria-expanded', 'false');
         }
       });
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape' && root.classList.contains('menu-open')){
+          root.classList.remove('menu-open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+
+    var updateEmailSlideshowLayout = null;
+
+    (function(){
+      var viewport = document.getElementById('slideshowViewport');
+      var track = document.getElementById('slideshowTrack');
+      var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+      var counter = document.getElementById('slideCounter');
+      var dotsWrap = document.getElementById('slideDots');
+      var prevBtn = document.getElementById('prevSlideBtn');
+      var nextBtn = document.getElementById('nextSlideBtn');
+      var total = slides.length;
+      var currentIndex = 0;
+
+      var startX = 0;
+      var currentDeltaX = 0;
+      var isDragging = false;
+      var swipeThreshold = 45;
+
+      slides.forEach(function(_, idx){
+        var dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'slide-dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Go to slide ' + (idx + 1));
+        dot.addEventListener('click', function(e){
+          e.stopPropagation();
+          goToSlide(idx);
+        });
+        dotsWrap.appendChild(dot);
+      });
+
+      var dots = Array.prototype.slice.call(dotsWrap.querySelectorAll('.slide-dot'));
+
+      function formatNum(n){
+        return (n < 10 ? '0' : '') + n;
+      }
+
+      function updateUI(){
+        var width = viewport.clientWidth || window.innerWidth;
+        track.style.transform = 'translate3d(' + (-currentIndex * width) + 'px, 0, 0)';
+        counter.textContent = formatNum(currentIndex + 1) + ' / ' + formatNum(total);
+        dots.forEach(function(dot, idx){
+          dot.classList.toggle('active', idx === currentIndex);
+        });
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === total - 1;
+        prevBtn.style.opacity = currentIndex === 0 ? '0.35' : '1';
+        nextBtn.style.opacity = currentIndex === total - 1 ? '0.35' : '1';
+      }
+
+      updateEmailSlideshowLayout = updateUI;
+
+      function goToSlide(index){
+        if (index < 0) index = 0;
+        if (index >= total) index = total - 1;
+        currentIndex = index;
+        track.classList.remove('dragging');
+        updateUI();
+      }
+
+      function nextSlide(){ goToSlide(currentIndex + 1); }
+      function prevSlide(){ goToSlide(currentIndex - 1); }
+
+      prevBtn.addEventListener('click', prevSlide);
+      nextBtn.addEventListener('click', nextSlide);
+
+      viewport.addEventListener('touchstart', function(e){
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        currentDeltaX = 0;
+        isDragging = true;
+        track.classList.add('dragging');
+      }, { passive: true });
+
+      viewport.addEventListener('touchmove', function(e){
+        if (!isDragging || e.touches.length !== 1) return;
+        currentDeltaX = e.touches[0].clientX - startX;
+        var width = viewport.clientWidth || window.innerWidth;
+        var baseOffset = -currentIndex * width;
+        track.style.transform = 'translate3d(' + (baseOffset + currentDeltaX) + 'px, 0, 0)';
+      }, { passive: true });
+
+      viewport.addEventListener('touchend', function(){
+        if (!isDragging) return;
+        isDragging = false;
+        track.classList.remove('dragging');
+
+        if (currentDeltaX < -swipeThreshold) {
+          nextSlide();
+        } else if (currentDeltaX > swipeThreshold) {
+          prevSlide();
+        } else {
+          updateUI();
+        }
+        currentDeltaX = 0;
+      });
+
+      document.addEventListener('keydown', function(e){
+        if (document.body.classList.contains('menu-open')) return;
+        if (!document.getElementById('email').classList.contains('is-active')) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+          nextSlide();
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          prevSlide();
+        }
+      });
+
+      window.addEventListener('resize', updateUI);
+      updateUI();
     })();
 
     (function(){
@@ -935,6 +1258,9 @@
           views[key].classList.toggle('is-active', key === id);
         });
         window.scrollTo(0, 0);
+        if (id === 'email' && typeof updateEmailSlideshowLayout === 'function') {
+          requestAnimationFrame(updateEmailSlideshowLayout);
+        }
         if (updateHash) {
           history.replaceState(null, '', '#' + id);
         }
