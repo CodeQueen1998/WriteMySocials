@@ -297,7 +297,7 @@
       transform: scale(1.2);
     }
 
-    /* ======= BRANDING & SOCIAL (NO TEXT/BOXES, FULL SIZE) ======= */
+    /* ======= BRANDING STACK (NO TEXT/BOXES, FULL SIZE) ======= */
     .media-stack {
       display: flex;
       flex-direction: column;
@@ -314,14 +314,18 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
     }
 
-    .missing-asset {
-      border: 1px dashed rgba(255, 255, 255, 0.5);
-      background: rgba(20, 18, 16, 0.62);
-      padding: 48px 28px;
+    /* ======= SOCIAL MEDIA VIEW ======= */
+    .coming-soon {
+      min-height: 60dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      font-size: 0.95rem;
-      letter-spacing: 0.08em;
-      color: rgba(255, 255, 255, 0.88);
+      font-family: var(--font-title);
+      font-size: clamp(1.8rem, 3.8vw, 3rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #141210;
     }
 
     @media (max-width: 820px) {
@@ -359,11 +363,11 @@
     </div>
   </nav>
 
-  <!-- ======= DEFAULT LANDING HUB ======= -->
+  <!-- ======= DEFAULT LANDING HUB (EMAIL, BRANDING, SOCIAL MEDIA) ======= -->
   <main id="hubView" class="hub-view" aria-label="Portfolio sections">
     <button type="button" class="hub-btn" data-open="email">Email</button>
-    <button type="button" class="hub-btn" data-open="social">Social Media</button>
     <button type="button" class="hub-btn" data-open="branding">Branding</button>
+    <button type="button" class="hub-btn" data-open="social">Social Media</button>
   </main>
 
   <!-- ======= 1. EMAIL SECTION ======= -->
@@ -404,32 +408,28 @@
     <div class="deck-dots" id="emailDots" role="tablist" aria-label="Email slides"></div>
   </section>
 
-  <!-- ======= 2. SOCIAL MEDIA SECTION ======= -->
-  <section id="view-social" class="section-view" aria-label="Social media">
-    <div class="view-top">
-      <button type="button" class="back-btn" data-back>All Sections</button>
-    </div>
-
-    <div class="media-stack">
-      <!-- Paste your Social Media image/video URLs here -->
-      <div class="missing-asset">Add your social media URLs here</div>
-    </div>
-  </section>
-
-  <!-- ======= 3. BRANDING SECTION (MOODBOARD, LOGO, VIDEO — NO TEXT/BOXES) ======= -->
+  <!-- ======= 2. BRANDING SECTION ======= -->
   <section id="view-branding" class="section-view" aria-label="Branding">
     <div class="view-top">
       <button type="button" class="back-btn" data-back>All Sections</button>
     </div>
 
     <div class="media-stack">
-      <!-- Moodboard URL -->
-      <div class="missing-asset">Add your moodboard image URL here</div>
-      <!-- Logo URL -->
-      <div class="missing-asset">Add your logo image URL here</div>
-      <!-- Branding Video URL (<video src="..." controls playsinline preload="metadata"></video>) -->
-      <div class="missing-asset">Add your branding video URL here</div>
+      <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maisonsolenemoodboard.png" alt="Maison Solene moodboard" />
+      <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maison.png" alt="Maison Solene logo" />
+      <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maisonsolene1.png" alt="Maison Solene identity" />
+      <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maisonsolenematches.png" alt="Maison Solene matches packaging" />
+      <video src="Images/undo12.mp4" controls playsinline preload="metadata"></video>
     </div>
+  </section>
+
+  <!-- ======= 3. SOCIAL MEDIA SECTION ======= -->
+  <section id="view-social" class="section-view" aria-label="Social media">
+    <div class="view-top">
+      <button type="button" class="back-btn" data-back>All Sections</button>
+    </div>
+
+    <div class="coming-soon">Coming in 2027</div>
   </section>
 
   <script>
@@ -457,8 +457,8 @@
       var hub = document.getElementById('hubView');
       var views = {
         email: document.getElementById('view-email'),
-        social: document.getElementById('view-social'),
-        branding: document.getElementById('view-branding')
+        branding: document.getElementById('view-branding'),
+        social: document.getElementById('view-social')
       };
 
       function openView(key, updateHash) {
@@ -495,7 +495,7 @@
       });
 
       var hash = (window.location.hash || '').replace('#', '').toLowerCase();
-      if (hash === 'email' || hash === 'social' || hash === 'branding') {
+      if (hash === 'email' || hash === 'branding' || hash === 'social') {
         openView(hash, false);
       }
     })();
@@ -533,11 +533,11 @@
         var w = viewport.clientWidth || window.innerWidth;
         track.style.transform = 'translate3d(' + (-index * w) + 'px, 0, 0)';
         counter.textContent = fmt(index + 1) + ' / ' + fmt(total);
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === total - 1;
         dots.forEach(function (dot, idx) {
           dot.classList.toggle('active', idx === index);
         });
-        prevBtn.disabled = index === 0;
-        nextBtn.disabled = index === total - 1;
       }
 
       function go(i) {
