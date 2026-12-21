@@ -297,21 +297,32 @@
       transform: scale(1.2);
     }
 
-    /* ======= BRANDING STACK (NO TEXT/BOXES, FULL SIZE) ======= */
+    /* ======= BRANDING STACK (NO TEXT/BOXES, FULL / HIGHEST QUALITY) ======= */
     .media-stack {
       display: flex;
       flex-direction: column;
       gap: 64px;
-      max-width: 1280px;
+      width: 100%;
+      max-width: 1440px;
       margin: 0 auto;
     }
 
     .media-stack img,
     .media-stack video {
       width: 100%;
+      max-width: 100%;
       height: auto;
       display: block;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: auto;
+      transform: translateZ(0);
+    }
+
+    .media-stack video {
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #0e0c0a;
     }
 
     /* ======= SOCIAL MEDIA VIEW ======= */
@@ -385,22 +396,22 @@
     <div class="deck-viewport" id="emailViewport">
       <div class="deck-track" id="emailTrack">
         <article class="email-slide">
-          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/thevectiv.png" alt="The Vectiv email concept" />
+          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/thevectiv.png" alt="The Vectiv email concept" decoding="sync" />
         </article>
         <article class="email-slide">
-          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/dua.png" alt="Dua email concept" />
+          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/dua.png" alt="Dua email concept" decoding="sync" />
         </article>
         <article class="email-slide">
-          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/louisvuittonemail.png" alt="Louis Vuitton email concept" />
+          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/louisvuittonemail.png" alt="Louis Vuitton email concept" decoding="sync" />
         </article>
         <article class="email-slide">
-          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/hey.png" alt="Saiid Kobeisy email concept" />
+          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/hey.png" alt="Saiid Kobeisy email concept" decoding="sync" />
         </article>
         <article class="email-slide">
-          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/heya.png" alt="Femme Gym email concept" />
+          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/heya.png" alt="Femme Gym email concept" decoding="sync" />
         </article>
         <article class="email-slide">
-          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maibelleicecream.png" alt="Maibelle Ice Cream email concept" />
+          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maibelleicecream.png" alt="Maibelle Ice Cream email concept" decoding="sync" />
         </article>
       </div>
     </div>
@@ -408,18 +419,18 @@
     <div class="deck-dots" id="emailDots" role="tablist" aria-label="Email slides"></div>
   </section>
 
-  <!-- ======= 2. BRANDING SECTION ======= -->
+  <!-- ======= 2. BRANDING SECTION (VIDEO FIRST, THEN HIGHEST-QUALITY ASSETS) ======= -->
   <section id="view-branding" class="section-view" aria-label="Branding">
     <div class="view-top">
       <button type="button" class="back-btn" data-back>All Sections</button>
     </div>
 
     <div class="media-stack">
-      <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maisonsolenemoodboard.png" alt="Maison Solene moodboard" />
-      <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maison.png" alt="Maison Solene logo" />
-      <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maisonsolene1.png" alt="Maison Solene identity" />
-      <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maisonsolenematches.png" alt="Maison Solene matches packaging" />
-      <video src="Images/undo12.mp4" controls playsinline preload="metadata"></video>
+      <video src="Images/undo12.mp4" controls playsinline preload="auto"></video>
+      <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maisonsolenemoodboard.png" alt="Maison Solene moodboard" decoding="sync" fetchpriority="high" />
+      <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maison.png" alt="Maison Solene logo" decoding="sync" fetchpriority="high" />
+      <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maisonsolene1.png" alt="Maison Solene identity" decoding="sync" fetchpriority="high" />
+      <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maisonsolenematches.png" alt="Maison Solene matches packaging" decoding="sync" fetchpriority="high" />
     </div>
   </section>
 
@@ -533,11 +544,11 @@
         var w = viewport.clientWidth || window.innerWidth;
         track.style.transform = 'translate3d(' + (-index * w) + 'px, 0, 0)';
         counter.textContent = fmt(index + 1) + ' / ' + fmt(total);
-        prevBtn.disabled = index === 0;
-        nextBtn.disabled = index === total - 1;
         dots.forEach(function (dot, idx) {
           dot.classList.toggle('active', idx === index);
         });
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === total - 1;
       }
 
       function go(i) {
