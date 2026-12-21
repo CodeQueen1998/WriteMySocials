@@ -46,7 +46,7 @@
       --font-body: 'Filena Brand', sans-serif;
       --bg-texture: url("https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/AdobeStock_668268730.jpeg");
       --ink: #141210;
-      --line: rgba(20, 18, 16, 0.16);
+      --line: rgba(20, 18, 16, 0.25);
     }
 
     *, *::before, *::after {
@@ -141,93 +141,119 @@
       background: #fff;
     }
 
-    /* ======= PAGE CONTAINER ======= */
-    .page {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 84px 28px 96px;
-    }
-
-    .section-nav {
+    /* ======= LANDING HUB (3 CENTERED BOXES) ======= */
+    .hub-view {
+      min-height: 100dvh;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-      margin-bottom: 40px;
+      gap: 54px;
+      padding: 88px 24px;
+    }
+    .hub-view.is-hidden {
+      display: none;
     }
 
-    .tab-btn {
-      background: rgba(20, 18, 16, 0.65);
+    .hub-btn {
+      width: min(360px, 86vw);
+      height: 104px;
+      background: transparent;
+      border: 1px solid #141210;
+      color: #141210;
+      font-family: var(--font-title);
+      font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .hub-btn:hover {
+      background: #141210;
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      padding: 10px 22px;
+      transform: translateY(-2px);
+    }
+
+    /* ======= SECTION VIEWS ======= */
+    .section-view {
+      display: none;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 82px 28px 96px;
+    }
+    .section-view.is-active {
+      display: block;
+    }
+
+    .view-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .back-btn {
+      background: rgba(20, 18, 16, 0.78);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      padding: 9px 18px;
       font-family: var(--font-title);
       font-size: 0.8rem;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       cursor: pointer;
     }
-    .tab-btn:hover,
-    .tab-btn[aria-selected="true"] {
+    .back-btn:hover {
       background: #fff;
-      color: var(--ink);
-      border-color: #fff;
-    }
-
-    .portfolio-section {
-      display: none;
-    }
-    .portfolio-section.is-active {
-      display: block;
+      color: #141210;
     }
 
     .masthead {
       text-align: center;
-      margin-bottom: 36px;
+      margin-bottom: 28px;
     }
     .masthead h1 {
       margin: 0;
       font-family: var(--font-title);
-      font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+      font-size: clamp(2rem, 4.2vw, 3.2rem);
       font-weight: 400;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       line-height: 1.05;
     }
     .masthead p {
-      margin: 10px 0 0;
-      font-size: 0.85rem;
+      margin: 8px 0 0;
+      font-size: 0.84rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.86);
     }
 
-    /* ======= EMAIL SLIDESHOW DECK (DISTANT FULL VIEW) ======= */
+    /* ======= EMAIL SLIDESHOW (LARGE FULL-HEIGHT) ======= */
     .deck-controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      max-width: 960px;
-      margin: 0 auto 20px;
+      max-width: 1120px;
+      margin: 0 auto 18px;
     }
     .deck-btn {
-      background: rgba(20, 18, 16, 0.78);
+      background: rgba(20, 18, 16, 0.82);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      padding: 10px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      padding: 10px 22px;
       font-family: var(--font-title);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       cursor: pointer;
     }
     .deck-btn:hover:not(:disabled) {
       background: #fff;
-      color: var(--ink);
+      color: #141210;
     }
     .deck-btn:disabled {
       opacity: 0.35;
@@ -235,7 +261,7 @@
     }
     .deck-counter {
       font-family: var(--font-title);
-      font-size: 0.95rem;
+      font-size: 1rem;
       letter-spacing: 0.18em;
     }
 
@@ -264,17 +290,17 @@
 
     .email-slide img {
       width: auto;
-      max-width: 100%;
-      max-height: 74dvh;
-      height: auto;
+      max-width: 96vw;
+      height: 86dvh;
+      max-height: 920px;
       object-fit: contain;
       display: block;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
     }
 
     .email-notes {
       width: 100%;
-      max-width: 780px;
+      max-width: 820px;
       text-align: left;
       padding-top: 12px;
       border-top: 1px solid rgba(255, 255, 255, 0.35);
@@ -285,11 +311,11 @@
       font-size: 0.78rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(255, 255, 255, 0.82);
       margin-bottom: 6px;
     }
     .email-title {
-      margin: 0 0 12px;
+      margin: 0 0 10px;
       font-family: var(--font-title);
       font-size: clamp(1.5rem, 2.8vw, 2.15rem);
       font-weight: 400;
@@ -300,7 +326,7 @@
       margin: 0 0 10px;
       font-size: 0.98rem;
       line-height: 1.7;
-      color: rgba(255, 255, 255, 0.94);
+      color: rgba(255, 255, 255, 0.95);
     }
     .email-notes strong {
       font-family: var(--font-title);
@@ -315,7 +341,7 @@
       display: flex;
       flex-direction: column;
       gap: 72px;
-      max-width: 1040px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
@@ -328,7 +354,7 @@
     .media-label {
       margin: 0;
       font-family: var(--font-title);
-      font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
       font-weight: 400;
       letter-spacing: 0.18em;
       text-transform: uppercase;
@@ -337,28 +363,32 @@
 
     .media-item img {
       width: 100%;
-      max-height: 76dvh;
-      object-fit: contain;
+      height: auto;
       display: block;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
     .missing-asset {
-      border: 1px dashed rgba(255, 255, 255, 0.45);
-      background: rgba(20, 18, 16, 0.55);
-      padding: 44px 28px;
+      border: 1px dashed rgba(255, 255, 255, 0.5);
+      background: rgba(20, 18, 16, 0.62);
+      padding: 48px 28px;
       text-align: center;
       font-size: 0.95rem;
       letter-spacing: 0.08em;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.88);
     }
 
     @media (max-width: 820px) {
       .menu-links {
         grid-template-columns: 1fr;
       }
-      .page {
-        padding: 76px 18px 72px;
+      .section-view {
+        padding: 76px 16px 72px;
+      }
+      .email-slide img {
+        height: auto;
+        max-height: 78dvh;
+        width: 100%;
       }
     }
   </style>
@@ -383,137 +413,144 @@
     </div>
   </nav>
 
-  <main class="page">
-    <div class="section-nav" role="tablist" aria-label="Portfolio sections">
-      <button type="button" class="tab-btn" role="tab" id="tab-email" aria-selected="true" data-section="email">Email</button>
-      <button type="button" class="tab-btn" role="tab" id="tab-branding" aria-selected="false" data-section="branding">Branding</button>
-      <button type="button" class="tab-btn" role="tab" id="tab-social" aria-selected="false" data-section="social">Social Media</button>
+  <!-- ======= DEFAULT LANDING HUB ======= -->
+  <main id="hubView" class="hub-view" aria-label="Portfolio sections">
+    <button type="button" class="hub-btn" data-open="email">Email</button>
+    <button type="button" class="hub-btn" data-open="social">Social Media</button>
+    <button type="button" class="hub-btn" data-open="branding">Branding</button>
+  </main>
+
+  <!-- ======= 1. EMAIL SECTION ======= -->
+  <section id="view-email" class="section-view" aria-label="Email marketing">
+    <div class="view-top">
+      <button type="button" class="back-btn" data-back>All Sections</button>
     </div>
 
-    <!-- ======= 1. EMAIL SECTION ======= -->
-    <section id="section-email" class="portfolio-section is-active" role="tabpanel" aria-labelledby="tab-email">
-      <header class="masthead">
-        <h1>Email Marketing</h1>
-        <p>Concept Campaigns</p>
-      </header>
+    <header class="masthead">
+      <h1>Email Marketing</h1>
+      <p>Concept Campaigns</p>
+    </header>
 
-      <div class="deck-controls">
-        <button type="button" class="deck-btn" id="prevEmailBtn">Prev</button>
-        <div class="deck-counter" id="emailCounter">01 / 06</div>
-        <button type="button" class="deck-btn" id="nextEmailBtn">Next</button>
+    <div class="deck-controls">
+      <button type="button" class="deck-btn" id="prevEmailBtn">Prev</button>
+      <div class="deck-counter" id="emailCounter">01 / 06</div>
+      <button type="button" class="deck-btn" id="nextEmailBtn">Next</button>
+    </div>
+
+    <div class="deck-viewport" id="emailViewport">
+      <div class="deck-track" id="emailTrack">
+
+        <article class="email-slide">
+          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/thevectiv.png" alt="The Vectiv email concept" />
+          <div class="email-notes">
+            <span class="email-tag">Concept · Email</span>
+            <h2 class="email-title">The Vectiv</h2>
+            <p><strong>Design</strong>Bold visual hierarchy and clean breathing room so the imagery leads without clutter.</p>
+            <p><strong>Copy</strong>Short, confident lines that keep momentum toward the call to action.</p>
+          </div>
+        </article>
+
+        <article class="email-slide">
+          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/dua.png" alt="Dua email concept" />
+          <div class="email-notes">
+            <span class="email-tag">Concept · Email</span>
+            <h2 class="email-title">Dua</h2>
+            <p><strong>Design</strong>High-contrast framing built to hold attention from the hero through the routine stack.</p>
+            <p><strong>Copy</strong>Direct, editorial copy that lets the brand voice land naturally.</p>
+          </div>
+        </article>
+
+        <article class="email-slide">
+          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/louisvuittonemail.png" alt="Louis Vuitton email concept" />
+          <div class="email-notes">
+            <span class="email-tag">Concept · Email</span>
+            <h2 class="email-title">Louis Vuitton</h2>
+            <p><strong>Design</strong>Calm vertical rhythm and restrained spacing so product photography carries the room.</p>
+            <p><strong>Copy</strong>Split gifting paths (For Her / For Him) plus service reassurance to reduce friction.</p>
+          </div>
+        </article>
+
+        <article class="email-slide">
+          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/hey.png" alt="Saiid Kobeisy email concept" />
+          <div class="email-notes">
+            <span class="email-tag">Concept · Email</span>
+            <h2 class="email-title">Saiid Kobeisy</h2>
+            <p><strong>Design</strong>Single-column runway stack with one clean CTA so nothing competes for focus.</p>
+            <p><strong>Copy</strong>Poetic, quote-led pacing suited to bridal and couture.</p>
+          </div>
+        </article>
+
+        <article class="email-slide">
+          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/heya.png" alt="Femme Gym email concept" />
+          <div class="email-notes">
+            <span class="email-tag">Concept · Email</span>
+            <h2 class="email-title">Femme Gym</h2>
+            <p><strong>Design</strong>Magenta frame and modular blocks built for quick weekly scanning.</p>
+            <p><strong>Copy</strong>Group-chat energy and social proof to make booking feel effortless.</p>
+          </div>
+        </article>
+
+        <article class="email-slide">
+          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maibelleicecream.png" alt="Maibelle Ice Cream email concept" />
+          <div class="email-notes">
+            <span class="email-tag">Concept · Email</span>
+            <h2 class="email-title">Maibelle Ice Cream</h2>
+            <p><strong>Design</strong>Custom cone-and-scoop contrast in plum and cream for instant inbox recognition.</p>
+            <p><strong>Copy</strong>Sensory payoffs and flavor variety over cleverness.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= 2. SOCIAL MEDIA SECTION ======= -->
+  <section id="view-social" class="section-view" aria-label="Social media">
+    <div class="view-top">
+      <button type="button" class="back-btn" data-back>All Sections</button>
+    </div>
+
+    <header class="masthead">
+      <h1>Social Media</h1>
+      <p>Campaigns &amp; Content</p>
+    </header>
+
+    <div class="media-stack">
+      <div class="media-item">
+        <h2 class="media-label">Social Media</h2>
+        <div class="missing-asset">Add your social media image URLs here</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= 3. BRANDING SECTION ======= -->
+  <section id="view-branding" class="section-view" aria-label="Branding">
+    <div class="view-top">
+      <button type="button" class="back-btn" data-back>All Sections</button>
+    </div>
+
+    <header class="masthead">
+      <h1>Branding</h1>
+      <p>Identity &amp; Worldbuilding</p>
+    </header>
+
+    <div class="media-stack">
+      <div class="media-item">
+        <h2 class="media-label">The Logo</h2>
+        <div class="missing-asset">Add your logo image URL here</div>
       </div>
 
-      <div class="deck-viewport" id="emailViewport">
-        <div class="deck-track" id="emailTrack">
-
-          <article class="email-slide">
-            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/thevectiv.png" alt="The Vectiv email concept" />
-            <div class="email-notes">
-              <span class="email-tag">Concept · Email</span>
-              <h2 class="email-title">The Vectiv</h2>
-              <p><strong>Design</strong>Bold visual hierarchy and clean breathing room so the imagery leads without clutter.</p>
-              <p><strong>Copy</strong>Short, confident lines that keep momentum toward the call to action.</p>
-            </div>
-          </article>
-
-          <article class="email-slide">
-            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/dua.png" alt="Dua email concept" />
-            <div class="email-notes">
-              <span class="email-tag">Concept · Email</span>
-              <h2 class="email-title">Dua</h2>
-              <p><strong>Design</strong>High-contrast framing built to hold attention from the hero through the routine stack.</p>
-              <p><strong>Copy</strong>Direct, editorial copy that lets the brand voice land naturally.</p>
-            </div>
-          </article>
-
-          <article class="email-slide">
-            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/louisvuittonemail.png" alt="Louis Vuitton email concept" />
-            <div class="email-notes">
-              <span class="email-tag">Concept · Email</span>
-              <h2 class="email-title">Louis Vuitton</h2>
-              <p><strong>Design</strong>Calm vertical rhythm and restrained spacing so product photography carries the room.</p>
-              <p><strong>Copy</strong>Split gifting paths (For Her / For Him) plus service reassurance to reduce friction.</p>
-            </div>
-          </article>
-
-          <article class="email-slide">
-            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/hey.png" alt="Saiid Kobeisy email concept" />
-            <div class="email-notes">
-              <span class="email-tag">Concept · Email</span>
-              <h2 class="email-title">Saiid Kobeisy</h2>
-              <p><strong>Design</strong>Single-column runway stack with one clean CTA so nothing competes for focus.</p>
-              <p><strong>Copy</strong>Poetic, quote-led pacing suited to bridal and couture.</p>
-            </div>
-          </article>
-
-          <article class="email-slide">
-            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/heya.png" alt="Femme Gym email concept" />
-            <div class="email-notes">
-              <span class="email-tag">Concept · Email</span>
-              <h2 class="email-title">Femme Gym</h2>
-              <p><strong>Design</strong>Magenta frame and modular blocks built for quick weekly scanning.</p>
-              <p><strong>Copy</strong>Group-chat energy and social proof to make booking feel effortless.</p>
-            </div>
-          </article>
-
-          <article class="email-slide">
-            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maibelleicecream.png" alt="Maibelle Ice Cream email concept" />
-            <div class="email-notes">
-              <span class="email-tag">Concept · Email</span>
-              <h2 class="email-title">Maibelle Ice Cream</h2>
-              <p><strong>Design</strong>Custom cone-and-scoop contrast in plum and cream for instant inbox recognition.</p>
-              <p><strong>Copy</strong>Sensory payoffs and flavor variety over cleverness.</p>
-            </div>
-          </article>
-
-        </div>
+      <div class="media-item">
+        <h2 class="media-label">The Moodboard</h2>
+        <div class="missing-asset">Add your moodboard image URL here</div>
       </div>
-    </section>
 
-    <!-- ======= 2. BRANDING SECTION ======= -->
-    <section id="section-branding" class="portfolio-section" role="tabpanel" aria-labelledby="tab-branding">
-      <header class="masthead">
-        <h1>Branding</h1>
-        <p>Identity &amp; Worldbuilding</p>
-      </header>
-
-      <div class="media-stack">
-        <div class="media-item">
-          <h2 class="media-label">The Logo</h2>
-          <!-- Paste your GitHub raw URL for the logo here -->
-          <div class="missing-asset">Add your logo image URL here</div>
-        </div>
-
-        <div class="media-item">
-          <h2 class="media-label">The Moodboard</h2>
-          <!-- Paste your GitHub raw URL for the moodboard here -->
-          <div class="missing-asset">Add your moodboard image URL here</div>
-        </div>
-
-        <div class="media-item">
-          <h2 class="media-label">The Website</h2>
-          <!-- Paste your GitHub raw URL for the website mockup here -->
-          <div class="missing-asset">Add your website mockup image URL here</div>
-        </div>
+      <div class="media-item">
+        <h2 class="media-label">The Website</h2>
+        <div class="missing-asset">Add your website mockup image URL here</div>
       </div>
-    </section>
-
-    <!-- ======= 3. SOCIAL MEDIA SECTION ======= -->
-    <section id="section-social" class="portfolio-section" role="tabpanel" aria-labelledby="tab-social">
-      <header class="masthead">
-        <h1>Social Media</h1>
-        <p>Campaigns &amp; Content</p>
-      </header>
-
-      <div class="media-stack">
-        <div class="media-item">
-          <h2 class="media-label">Social Media</h2>
-          <!-- Paste your GitHub raw URLs for social media assets here -->
-          <div class="missing-asset">Add your social media image URLs here</div>
-        </div>
-      </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
   <script>
     (function () {
@@ -531,36 +568,46 @@
     })();
 
     (function () {
-      var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
-      var sections = {
-        email: document.getElementById('section-email'),
-        branding: document.getElementById('section-branding'),
-        social: document.getElementById('section-social')
+      var hub = document.getElementById('hubView');
+      var views = {
+        email: document.getElementById('view-email'),
+        social: document.getElementById('view-social'),
+        branding: document.getElementById('view-branding')
       };
 
-      function showSection(key, updateHash) {
-        if (!sections[key]) key = 'email';
-        tabs.forEach(function (t) {
-          t.setAttribute('aria-selected', t.dataset.section === key ? 'true' : 'false');
-        });
-        Object.keys(sections).forEach(function (k) {
-          sections[k].classList.toggle('is-active', k === key);
-        });
-        if (updateHash) {
-          history.replaceState(null, '', '#' + key);
+      function openView(key, updateHash) {
+        if (!key || !views[key]) {
+          hub.classList.remove('is-hidden');
+          Object.keys(views).forEach(function (k) {
+            views[k].classList.remove('is-active');
+          });
+          if (updateHash) history.replaceState(null, '', window.location.pathname);
+          return;
         }
+        hub.classList.add('is-hidden');
+        Object.keys(views).forEach(function (k) {
+          views[k].classList.toggle('is-active', k === key);
+        });
+        if (updateHash) history.replaceState(null, '', '#' + key);
+        window.scrollTo(0, 0);
         window.dispatchEvent(new Event('resize'));
       }
 
-      tabs.forEach(function (t) {
-        t.addEventListener('click', function () {
-          showSection(t.dataset.section, true);
+      document.querySelectorAll('[data-open]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          openView(el.dataset.open, true);
         });
       });
 
-      var initial = (window.location.hash || '').replace('#', '').toLowerCase();
-      if (initial === 'branding' || initial === 'social' || initial === 'email') {
-        showSection(initial, false);
+      document.querySelectorAll('[data-back]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          openView(null, true);
+        });
+      });
+
+      var hash = (window.location.hash || '').replace('#', '').toLowerCase();
+      if (hash === 'email' || hash === 'social' || hash === 'branding') {
+        openView(hash, false);
       }
     })();
 
