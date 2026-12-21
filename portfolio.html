@@ -69,20 +69,16 @@
       scroll-behavior: smooth;
     }
 
-    section[id] {
-      scroll-margin-top: 100px;
-    }
-
-    /* ---------- Top Navigation Bar, MENU & Controls ---------- */
+    /* ---------- Navigation ---------- */
     .menu-btn {
       position: fixed;
       top: 18px;
       left: 24px;
       z-index: 3100;
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(0, 0, 0, 0.16);
+      border: 1px solid rgba(0, 0, 0, 0.18);
       color: #000;
       padding: 8px 18px;
       border-radius: 0;
@@ -94,9 +90,8 @@
       transition: all 0.3s ease;
     }
     .menu-btn:hover {
-      background: rgba(0, 0, 0, 0.9);
+      background: #000;
       color: #fff;
-      border-color: transparent;
     }
 
     .social-icons {
@@ -122,7 +117,7 @@
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 3000;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid rgba(0, 0, 0, 0.08);
@@ -169,326 +164,439 @@
     }
     .menu-links a:hover {
       border-color: #000;
-      background: rgba(0, 0, 0, 0.9);
+      background: #000;
       color: #fff;
     }
 
-    /* ---------- Page Header & 3-Section Selector ---------- */
-    .portfolio-header {
-      max-width: 1160px;
-      margin: 124px auto 0;
-      padding: 0 28px;
-      text-align: center;
+    /* ---------- HUB VIEW (3 Stacked Editorial Cards on Brushed Metal) ---------- */
+    .hub-view {
+      min-height: 100dvh;
+      width: 100%;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(0,0,0,0.08) 50%, rgba(255,255,255,0.18) 100%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255,255,255,0.07) 0px,
+          rgba(255,255,255,0.07) 1px,
+          rgba(0,0,0,0.03) 2px,
+          rgba(255,255,255,0.05) 4px
+        ),
+        linear-gradient(180deg, #cfd2d6 0%, #b4b8bd 45%, #d6d9dd 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 110px 24px 100px;
     }
 
-    .eyebrow {
+    .hub-brand {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .hub-brand img {
+      width: min(68vw, 360px);
+      height: auto;
+      mix-blend-mode: multiply;
+      display: block;
+      margin: 0 auto 10px;
+    }
+    .hub-eyebrow {
       font-family: var(--font-accent);
-      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
-      color: #666;
-      margin: 0 0 8px;
+      font-size: 1.5rem;
+      color: #2b2b2b;
+      margin: 0;
     }
 
-    .page-title {
-      font-family: var(--font-heading);
-      font-weight: 400;
-      font-size: clamp(2rem, 4vw, 3rem);
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      margin: 0 0 16px;
-      color: #111;
+    .hub-stack {
+      width: min(540px, 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
     }
 
-    .page-subtitle {
-      max-width: 680px;
-      margin: 0 auto 44px;
-      font-size: 0.95rem;
-      font-weight: 300;
-      line-height: 1.85;
-      color: #555;
-    }
-
-    .section-switcher {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-bottom: 64px;
-    }
-
-    .section-tab {
-      position: relative;
-      border: 1px solid rgba(0,0,0,0.16);
-      background: #fafafa;
-      color: #111;
-      padding: 24px 20px;
+    .hub-card {
+      width: 100%;
+      min-height: 116px;
+      background: rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid #111;
+      color: #000;
+      padding: 28px 32px;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      transition: all 0.3s ease;
-      font-family: inherit;
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
     }
-
-    .section-tab:hover {
-      border-color: #000;
-      background: #fff;
+    .hub-card:hover {
+      background: #000;
+      color: #fff;
       transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+    }
+    .hub-card-label {
+      font-family: var(--font-heading);
+      font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+    .hub-card-sub {
+      margin-top: 8px;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.78;
     }
 
-    .section-tab.is-active {
+    /* ---------- FULL-SCREEN SECTION VIEW ---------- */
+    .section-view {
+      display: none;
+      min-height: 100dvh;
+      width: 100%;
+      background: #fff;
+      padding: 96px 0 120px;
+    }
+    .section-view.is-active {
+      display: block;
+    }
+
+    .section-topbar {
+      max-width: 1200px;
+      margin: 0 auto 36px;
+      padding: 0 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .back-btn {
+      background: #fff;
+      border: 1px solid #000;
+      color: #000;
+      padding: 10px 20px;
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .back-btn:hover {
+      background: #000;
+      color: #fff;
+    }
+
+    .section-switch-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .switch-pill {
+      background: #fafafa;
+      border: 1px solid rgba(0,0,0,0.18);
+      color: #000;
+      padding: 9px 16px;
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .switch-pill.is-current {
       background: #000;
       color: #fff;
       border-color: #000;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
     }
 
-    .tab-num {
+    /* Full-screen hero logo + large moodboard + concept explanation */
+    .full-hero {
+      max-width: 1200px;
+      margin: 0 auto 64px;
+      padding: 0 32px;
+      text-align: center;
+    }
+    .full-hero-logo {
+      width: min(62vw, 440px);
+      height: auto;
       display: block;
+      margin: 0 auto 14px;
+      mix-blend-mode: multiply;
+    }
+    .full-hero-kicker {
       font-family: var(--font-accent);
-      font-size: 1.3rem;
-      opacity: 0.7;
-      margin-bottom: 6px;
+      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+      color: #555;
+      margin: 0 0 8px;
     }
-
-    .tab-title {
-      display: block;
+    .full-hero-title {
       font-family: var(--font-heading);
-      font-size: 1.05rem;
+      font-weight: 400;
+      font-size: clamp(2.1rem, 4.4vw, 3.2rem);
       letter-spacing: 0.14em;
       text-transform: uppercase;
+      margin: 0 0 28px;
     }
 
-    .tab-meta {
+    .large-moodboard {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding: 18px;
+      background: #f2ede4;
+      border: 1px solid rgba(0,0,0,0.1);
+      margin-bottom: 36px;
+    }
+    .large-moodboard-cell {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .large-moodboard-cell--warm    { background: #e6dfd3; }
+    .large-moodboard-cell--crimson { background: #3a0712; }
+    .large-moodboard-cell--paper   { background: #faf8f4; }
+    .large-moodboard-cell--sand    { background: #dfd5c5; }
+    .large-moodboard-cell--charcoal{ background: #1e1918; }
+    .large-moodboard-cell--linen   { background: #ebe5da; }
+    .large-moodboard-cell img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
       display: block;
-      margin-top: 8px;
-      font-size: 0.72rem;
+    }
+
+    .concept-box {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px;
+      border: 1px solid rgba(0,0,0,0.12);
+      background: #fafafa;
+      text-align: center;
+    }
+    .concept-box h2 {
+      font-family: var(--font-heading);
+      font-weight: 400;
+      font-size: 1.25rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+    }
+    .concept-box p {
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: #333;
+      margin: 0;
+    }
+
+    /* Email Archive */
+    .archive-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    .archive-heading {
+      font-family: var(--font-heading);
+      font-weight: 400;
+      font-size: 1.45rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      opacity: 0.75;
+      text-align: center;
+      margin: 0 0 28px;
     }
-
-    /* ---------- Portfolio Sections ---------- */
-    .portfolio-main {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 0 28px 130px;
-    }
-
-    .portfolio-section {
-      display: none;
-      animation: fadeSection 0.35s ease;
-    }
-
-    .portfolio-section.is-active {
-      display: block;
-    }
-
-    @keyframes fadeSection {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .section-banner {
-      border-top: 1px solid rgba(0,0,0,0.12);
-      border-bottom: 1px solid rgba(0,0,0,0.12);
-      padding: 28px 0;
+    .email-marquee {
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.1);
+      background: #fafafa;
+      padding: 24px 0;
       margin-bottom: 44px;
+    }
+    .email-marquee-track {
+      display: flex;
+      gap: 24px;
+      padding: 0 24px;
+      width: max-content;
+      animation: emailScroll 40s linear infinite;
+    }
+    .email-marquee:hover .email-marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes emailScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .email-card {
+      width: 300px;
+      flex: 0 0 auto;
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.12);
+      padding: 14px;
+    }
+    .email-card img {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 12px;
+      background: #f2ede4;
+    }
+    .email-card-brand {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #000;
+    }
+    .email-card-detail {
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: #555;
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    /* Branding Systems */
+    .brand-system {
+      margin-bottom: 52px;
+      border: 1px solid rgba(0,0,0,0.12);
+      background: #fafafa;
+      padding: 36px;
+    }
+    .brand-system-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
+      align-items: baseline;
+      gap: 16px;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      padding-bottom: 18px;
+      margin-bottom: 28px;
     }
-
-    .section-banner h2 {
+    .brand-system-tag {
+      font-family: var(--font-accent);
+      font-size: 1.45rem;
+      color: #666;
+    }
+    .brand-system-title {
       font-family: var(--font-heading);
       font-weight: 400;
-      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      font-size: 1.5rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      margin: 0 0 8px;
-    }
-
-    .section-banner p {
       margin: 0;
+    }
+    .brand-system-desc {
       max-width: 640px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 300;
       line-height: 1.75;
       color: #555;
+      margin: 0;
+    }
+    .brand-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .brand-tile {
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.08);
+      padding: 16px;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-tile--wide {
+      grid-column: 1 / -1;
+    }
+    .brand-tile img,
+    .brand-tile video {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      display: block;
+      background: #f2ede4;
+    }
+    .brand-tile--wide img,
+    .brand-tile--wide video {
+      height: 480px;
+    }
+    .brand-caption {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #111;
+      font-weight: 600;
+    }
+    .brand-subcaption {
+      margin-top: 4px;
+      font-size: 0.84rem;
+      font-weight: 300;
+      color: #666;
     }
 
-    .section-cta-link {
-      text-decoration: none;
+    /* Social Media Placeholder */
+    .social-card {
+      border: 1px solid rgba(0,0,0,0.12);
+      background: #fafafa;
+      padding: 56px 32px;
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .social-card .eyebrow {
+      font-family: var(--font-accent);
+      font-size: 1.7rem;
+      color: #666;
+      margin: 0 0 10px;
+    }
+    .social-card h3 {
+      font-family: var(--font-heading);
+      font-weight: 400;
+      font-size: 1.5rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin: 0 0 16px;
+    }
+    .social-card p {
+      font-size: 0.94rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: #555;
+      max-width: 560px;
+      margin: 0 auto 28px;
+    }
+    .cta-link {
+      display: inline-block;
+      border: 1px solid #000;
       color: #000;
-      border: 1px solid rgba(0,0,0,0.22);
-      padding: 12px 22px;
-      font-size: 0.72rem;
+      text-decoration: none;
+      padding: 14px 30px;
+      font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       transition: all 0.25s ease;
-      white-space: nowrap;
     }
-    .section-cta-link:hover {
+    .cta-link:hover {
       background: #000;
       color: #fff;
-      border-color: #000;
     }
 
-    /* ---------- Email Archive Grid (Isolated to Email Marketing) ---------- */
-    .email-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-
-    .email-card {
-      border: 1px solid rgba(0,0,0,0.09);
-      background: #fafafa;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      transition: all 0.3s ease;
-    }
-
-    .email-card:hover {
-      background: #fff;
-      border-color: rgba(0,0,0,0.24);
-      box-shadow: 0 12px 30px rgba(0,0,0,0.05);
-    }
-
-    .email-thumb {
-      aspect-ratio: 4 / 5;
-      background: #f2ede4;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .email-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .email-tag {
-      font-size: 0.68rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #666;
-    }
-
-    .email-card h3 {
-      font-family: var(--font-heading);
-      font-weight: 400;
-      font-size: 1.1rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin: 0;
-    }
-
-    .email-card p {
-      margin: 0;
-      font-size: 0.85rem;
-      font-weight: 300;
-      line-height: 1.7;
-      color: #555;
-    }
-
-    /* ---------- Branding Showcase Grid ---------- */
-    .branding-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 32px;
-    }
-
-    .branding-card {
-      border: 1px solid rgba(0,0,0,0.1);
-      background: #fafafa;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      transition: all 0.3s ease;
-    }
-
-    .branding-card--wide {
-      grid-column: 1 / -1;
-    }
-
-    .branding-card:hover {
-      background: #fff;
-      border-color: rgba(0,0,0,0.26);
-      box-shadow: 0 14px 36px rgba(0,0,0,0.06);
-    }
-
-    .branding-media {
-      background: #f2ede4;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      aspect-ratio: 16 / 10;
-    }
-
-    .branding-card--wide .branding-media {
-      aspect-ratio: 16 / 9;
-      max-height: 580px;
-    }
-
-    .branding-media img,
-    .branding-media video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .branding-card h3 {
-      font-family: var(--font-heading);
-      font-weight: 400;
-      font-size: 1.2rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin: 0;
-    }
-
-    .branding-card p {
-      margin: 0;
-      font-size: 0.88rem;
-      font-weight: 300;
-      line-height: 1.75;
-      color: #555;
-    }
-
-    /* ---------- Social Media Marketing Placeholder ---------- */
-    .socials-empty {
-      border: 1px solid rgba(0,0,0,0.12);
-      background: #fafafa;
-      padding: 64px 32px;
-      text-align: center;
-    }
-
-    .socials-empty h3 {
-      font-family: var(--font-heading);
-      font-weight: 400;
-      font-size: 1.4rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin: 0 0 12px;
-    }
-
-    .socials-empty p {
-      max-width: 560px;
-      margin: 0 auto 28px;
-      font-size: 0.92rem;
-      font-weight: 300;
-      line-height: 1.8;
-      color: #555;
-    }
-
-    /* ---------- Bottom Ticker ---------- */
     .bottom-tagline {
       position: fixed; left: 0; right: 0; bottom: 0; width: 100%;
       background: #000; color: #fff; font-family: var(--font-body);
@@ -499,15 +607,16 @@
     @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 
     @media (max-width: 900px) {
-      .section-switcher { grid-template-columns: 1fr; }
-      .email-grid { grid-template-columns: 1fr; }
-      .branding-grid { grid-template-columns: 1fr; }
-      .branding-card--wide { grid-column: auto; }
+      .large-moodboard { grid-template-columns: 1fr; }
+      .brand-grid { grid-template-columns: 1fr; }
+      .brand-tile--wide { grid-column: auto; }
+      .brand-tile img, .brand-tile video,
+      .brand-tile--wide img, .brand-tile--wide video { height: 280px; }
+      .brand-system { padding: 22px 18px; }
       .menu-links { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-
 <body>
   <button class="menu-btn" aria-expanded="false" aria-controls="menuBar">MENU</button>
 
@@ -530,130 +639,255 @@
     </div>
   </nav>
 
-  <header class="portfolio-header">
-    <p class="eyebrow">Selected Work</p>
-    <h1 class="page-title">Portfolio</h1>
-    <p class="page-subtitle">Choose a discipline below to view its dedicated archive. Each section holds only work created for that service.</p>
+  <!-- ==================== 3 SEPARATE HUB CARDS ==================== -->
+  <section id="hub" class="hub-view" aria-label="Portfolio Sections">
+    <div class="hub-brand">
+      <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Screenshot%202025-10-27%20at%2011.45.04.png" alt="Write My Socials"/>
+      <p class="hub-eyebrow">Select a Discipline</p>
+    </div>
 
-    <div class="section-switcher" role="tablist" aria-label="Portfolio Sections">
-      <button class="section-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="email" data-section="email">
-        <span class="tab-num">01</span>
-        <span class="tab-title">Email Marketing</span>
-        <span class="tab-meta">Flows, Campaigns &amp; Retention</span>
+    <div class="hub-stack">
+      <button class="hub-card" type="button" data-open="email">
+        <span class="hub-card-label">Email</span>
+        <span class="hub-card-sub">Retention Flows, Campaigns &amp; Editorial Examples</span>
       </button>
 
-      <button class="section-tab" type="button" role="tab" aria-selected="false" aria-controls="branding" data-section="branding">
-        <span class="tab-num">02</span>
-        <span class="tab-title">Branding</span>
-        <span class="tab-meta">Identity, Moodboards &amp; Motion</span>
+      <button class="hub-card" type="button" data-open="socials">
+        <span class="hub-card-label">Social Media</span>
+        <span class="hub-card-sub">Content Direction, Feeds &amp; 2027 Lineup</span>
       </button>
 
-      <button class="section-tab" type="button" role="tab" aria-selected="false" aria-controls="socials" data-section="socials">
-        <span class="tab-num">03</span>
-        <span class="tab-title">Social Media Marketing</span>
-        <span class="tab-meta">Coming Soon</span>
+      <button class="hub-card" type="button" data-open="branding">
+        <span class="hub-card-label">Branding</span>
+        <span class="hub-card-sub">Identity Systems, Moodboards, Packaging &amp; Motion</span>
       </button>
     </div>
-  </header>
+  </section>
 
-  <main class="portfolio-main">
-    <!-- SECTION 01: EMAIL MARKETING (Isolated email archive) -->
-    <section id="email" class="portfolio-section is-active" role="tabpanel" aria-label="Email Marketing Portfolio">
-      <div class="section-banner">
-        <div>
-          <h2>Email Marketing</h2>
-          <p>Retention architecture, Klaviyo flows, editorial campaigns, and SMS drops. Replace the placeholder cards below with your existing email screenshots and case studies.</p>
+  <!-- ==================== FULL-SCREEN: EMAIL ==================== -->
+  <section id="email" class="section-view" aria-label="Email Portfolio">
+    <div class="section-topbar">
+      <button class="back-btn" type="button" data-back>&larr; All Sections</button>
+      <div class="section-switch-pills">
+        <button class="switch-pill is-current" type="button" data-open="email">Email</button>
+        <button class="switch-pill" type="button" data-open="socials">Social Media</button>
+        <button class="switch-pill" type="button" data-open="branding">Branding</button>
+      </div>
+    </div>
+
+    <header class="full-hero">
+      <img class="full-hero-logo" src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Screenshot%202025-10-27%20at%2011.45.04.png" alt="Write My Socials"/>
+      <p class="full-hero-kicker">Retention &amp; Lifecycle</p>
+      <h1 class="full-hero-title">Email Marketing</h1>
+
+      <div class="large-moodboard" aria-label="Email editorial moodboard">
+        <div class="large-moodboard-cell large-moodboard-cell--linen">
+          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/salium11.png" alt="Editorial email study"/>
         </div>
-        <a href="https://linktr.ee/siyanadeveaux" target="_blank" rel="noopener" class="section-cta-link">Book Retention Audit —</a>
-      </div>
-
-      <div class="email-grid">
-        <article class="email-card">
-          <div class="email-thumb">
-            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/salium11.png" alt="Editorial Welcome &amp; Lifecycle Flow"/>
-          </div>
-          <span class="email-tag">Klaviyo Flow</span>
-          <h3>Welcome &amp; Onboarding Sequence</h3>
-          <p>Multi-step subscriber nurture designed to introduce brand positioning and convert first-time signups.</p>
-        </article>
-
-        <article class="email-card">
-          <div class="email-thumb">
-            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Santrope.png" alt="Abandoned Cart &amp; Checkout Recovery"/>
-          </div>
-          <span class="email-tag">Revenue Recovery</span>
-          <h3>Cart &amp; Checkout Abandonment</h3>
-          <p>Objection-handling reminders, social proof blocks, and urgency pacing for high-intent shoppers.</p>
-        </article>
-
-        <article class="email-card">
-          <div class="email-thumb">
-            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/1.png" alt="Monthly Editorial Campaign &amp; SMS Drop"/>
-          </div>
-          <span class="email-tag">Campaigns &amp; SMS</span>
-          <h3>Editorial Drops &amp; Retention Reports</h3>
-          <p>Launch narratives, segmented promos, and attribution tracking built for repeat purchases.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- SECTION 02: BRANDING -->
-    <section id="branding" class="portfolio-section" role="tabpanel" aria-label="Branding Portfolio">
-      <div class="section-banner">
-        <div>
-          <h2>Branding</h2>
-          <p>Visual identity direction, moodboards, and motion studies for editorial and lifestyle houses.</p>
+        <div class="large-moodboard-cell large-moodboard-cell--crimson">
+          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/roseandwine.png" alt="Luxury campaign email study"/>
         </div>
-        <a href="https://linktr.ee/siyanadeveaux" target="_blank" rel="noopener" class="section-cta-link">Inquire About Branding —</a>
-      </div>
-
-      <div class="branding-grid">
-        <article class="branding-card branding-card--wide">
-          <div class="branding-media">
-            <video src="Images/undo12.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
-          </div>
-          <h3>Identity Motion Study</h3>
-          <p>Editorial motion exploration showcasing brand pacing, framing, and visual rhythm.</p>
-        </article>
-
-        <article class="branding-card">
-          <div class="branding-media">
-            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maisonsolenemoodboard.png" alt="Maison Solene Moodboard" loading="lazy"/>
-          </div>
-          <h3>Maison Solene — Moodboard</h3>
-          <p>Art direction, texture references, and atmospheric tone for the Maison Solene identity.</p>
-        </article>
-
-        <article class="branding-card">
-          <div class="branding-media">
-            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maison.png" alt="Maison Brand Direction" loading="lazy"/>
-          </div>
-          <h3>Maison — Visual Direction</h3>
-          <p>Foundational mark and editorial presentation anchoring the brand system.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- SECTION 03: SOCIAL MEDIA MARKETING -->
-    <section id="socials" class="portfolio-section" role="tabpanel" aria-label="Social Media Marketing Portfolio">
-      <div class="section-banner">
-        <div>
-          <h2>Social Media Marketing</h2>
-          <p>Dedicated archive for social campaigns, content pillars, and short-form storytelling.</p>
+        <div class="large-moodboard-cell large-moodboard-cell--sand">
+          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Santrope.png" alt="Seasonal drop email study"/>
         </div>
-        <a href="https://www.instagram.com/writemysocials" target="_blank" rel="noopener" class="section-cta-link">Follow On Instagram —</a>
       </div>
 
-      <div class="socials-empty">
-        <h3>Social Media Archive — Building Next</h3>
-        <p>This section is ready for your upcoming Social Media Marketing case studies, content calendars, and short-form reels.</p>
-        <a href="https://linktr.ee/siyanadeveaux" target="_blank" rel="noopener" class="section-cta-link">Book A Discovery Call —</a>
+      <div class="concept-box">
+        <h2>The Concept</h2>
+        <p>Email marketing is our core revenue engine: psychology-backed flows, editorial campaign calendars, SMS pairings, and segmentation built to turn first-time subscribers into repeat buyers—including reference studies inspired by luxury houses like Louis Vuitton and Dua-style editorial drops.</p>
       </div>
-    </section>
-  </main>
+    </header>
+
+    <div class="archive-wrap">
+      <h3 class="archive-heading">Email Campaign &amp; Flow Archive</h3>
+      <div class="email-marquee">
+        <div class="email-marquee-track">
+          <article class="email-card">
+            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/salium11.png" alt="Louis Vuitton inspired editorial email"/>
+            <div class="email-card-brand">Louis Vuitton Study</div>
+            <div class="email-card-detail">Editorial trunk &amp; heritage launch sequence</div>
+          </article>
+          <article class="email-card">
+            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/roseandwine.png" alt="Dua inspired campaign email"/>
+            <div class="email-card-brand">Dua / Fragrance Study</div>
+            <div class="email-card-detail">Scent-note storytelling &amp; VIP replenishment flow</div>
+          </article>
+          <article class="email-card">
+            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Santrope.png" alt="Welcome flow study"/>
+            <div class="email-card-brand">Welcome &amp; Onboarding</div>
+            <div class="email-card-detail">First-purchase framing &amp; segmented offers</div>
+          </article>
+          <article class="email-card">
+            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/1.png" alt="Cart and browse recovery"/>
+            <div class="email-card-brand">Cart &amp; Browse Recovery</div>
+            <div class="email-card-detail">Objection-handling copy &amp; high-contrast CTAs</div>
+          </article>
+
+          <!-- Seamless loop duplicate -->
+          <article class="email-card" aria-hidden="true">
+            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/salium11.png" alt=""/>
+            <div class="email-card-brand">Louis Vuitton Study</div>
+            <div class="email-card-detail">Editorial trunk &amp; heritage launch sequence</div>
+          </article>
+          <article class="email-card" aria-hidden="true">
+            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/roseandwine.png" alt=""/>
+            <div class="email-card-brand">Dua / Fragrance Study</div>
+            <div class="email-card-detail">Scent-note storytelling &amp; VIP replenishment flow</div>
+          </article>
+          <article class="email-card" aria-hidden="true">
+            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Santrope.png" alt=""/>
+            <div class="email-card-brand">Welcome &amp; Onboarding</div>
+            <div class="email-card-detail">First-purchase framing &amp; segmented offers</div>
+          </article>
+          <article class="email-card" aria-hidden="true">
+            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/1.png" alt=""/>
+            <div class="email-card-brand">Cart &amp; Browse Recovery</div>
+            <div class="email-card-detail">Objection-handling copy &amp; high-contrast CTAs</div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FULL-SCREEN: SOCIAL MEDIA ==================== -->
+  <section id="socials" class="section-view" aria-label="Social Media Portfolio">
+    <div class="section-topbar">
+      <button class="back-btn" type="button" data-back>&larr; All Sections</button>
+      <div class="section-switch-pills">
+        <button class="switch-pill" type="button" data-open="email">Email</button>
+        <button class="switch-pill is-current" type="button" data-open="socials">Social Media</button>
+        <button class="switch-pill" type="button" data-open="branding">Branding</button>
+      </div>
+    </div>
+
+    <header class="full-hero">
+      <img class="full-hero-logo" src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Screenshot%202025-10-27%20at%2011.45.04.png" alt="Write My Socials"/>
+      <p class="full-hero-kicker">Distribution &amp; Culture</p>
+      <h1 class="full-hero-title">Social Media Marketing</h1>
+
+      <div class="large-moodboard" aria-label="Social media moodboard">
+        <div class="large-moodboard-cell large-moodboard-cell--paper">
+          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Klogoembossed.png" alt="Social feed mark study"/>
+        </div>
+        <div class="large-moodboard-cell large-moodboard-cell--charcoal">
+          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/roseandwinesilver.png" alt="Short-form campaign visual"/>
+        </div>
+        <div class="large-moodboard-cell large-moodboard-cell--warm">
+          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/figure8rose.png" alt="Editorial reel frame"/>
+        </div>
+      </div>
+
+      <div class="concept-box">
+        <h2>The Concept</h2>
+        <p>Social media marketing bridges top-of-funnel discovery with email retention—combining content pillars, short-form concepts, caption voice, and feed pacing. Full case studies for this section are expanding in 2027.</p>
+      </div>
+    </header>
+
+    <div class="archive-wrap">
+      <div class="social-card">
+        <p class="eyebrow">Expanding in 2027</p>
+        <h3>Social Media Archive Coming Soon</h3>
+        <p>We are curating dedicated social feed breakdowns, creator scripts, and launch calendars for this section. Book a discovery call or DM us for custom social packs.</p>
+        <a href="https://linktr.ee/siyanadeveaux" target="_blank" rel="noopener" class="cta-link">Book a Discovery Call —</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FULL-SCREEN: BRANDING ==================== -->
+  <section id="branding" class="section-view" aria-label="Branding Portfolio">
+    <div class="section-topbar">
+      <button class="back-btn" type="button" data-back>&larr; All Sections</button>
+      <div class="section-switch-pills">
+        <button class="switch-pill" type="button" data-open="email">Email</button>
+        <button class="switch-pill" type="button" data-open="socials">Social Media</button>
+        <button class="switch-pill is-current" type="button" data-open="branding">Branding</button>
+      </div>
+    </div>
+
+    <header class="full-hero">
+      <img class="full-hero-logo" src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Screenshot%202025-10-27%20at%2011.45.04.png" alt="Write My Socials"/>
+      <p class="full-hero-kicker">Identity &amp; Worldbuilding</p>
+      <h1 class="full-hero-title">Branding</h1>
+
+      <div class="large-moodboard" aria-label="Branding moodboard">
+        <div class="large-moodboard-cell large-moodboard-cell--linen">
+          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maisonsolenemoodboard.png" alt="Maison Solène moodboard"/>
+        </div>
+        <div class="large-moodboard-cell large-moodboard-cell--warm">
+          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maison.png" alt="Maison Solène identity"/>
+        </div>
+        <div class="large-moodboard-cell large-moodboard-cell--sand">
+          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maisonsolenematches.png" alt="Maison Solène matches packaging"/>
+        </div>
+      </div>
+
+      <div class="concept-box">
+        <h2>The Concept</h2>
+        <p>Our branding systems establish positioning, typography, moodboards, tactile packaging, and motion language so every inbox drop and social touchpoint feels unmistakably authored.</p>
+      </div>
+    </header>
+
+    <div class="archive-wrap">
+      <!-- System 01: Maison Solène -->
+      <article class="brand-system">
+        <div class="brand-system-header">
+          <div>
+            <div class="brand-system-tag">System 01</div>
+            <h3 class="brand-system-title">Maison Solène</h3>
+          </div>
+          <p class="brand-system-desc">Editorial worldbuilding, identity framing, and tactile object packaging for an elevated home &amp; lifestyle house.</p>
+        </div>
+
+        <div class="brand-grid">
+          <figure class="brand-tile brand-tile--wide">
+            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maisonsolenemoodboard.png" alt="Maison Solène moodboard"/>
+            <figcaption class="brand-caption">Worldbuilding &amp; Moodboard System</figcaption>
+            <div class="brand-subcaption">Color hierarchy, textures, and editorial direction</div>
+          </figure>
+
+          <figure class="brand-tile">
+            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maison.png" alt="Maison Solène identity"/>
+            <figcaption class="brand-caption">House Identity Study</figcaption>
+            <div class="brand-subcaption">Primary positioning &amp; typographic presence</div>
+          </figure>
+
+          <figure class="brand-tile">
+            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maisonsolene1.png" alt="Maison Solène visual application"/>
+            <figcaption class="brand-caption">Visual Application 01</figcaption>
+            <div class="brand-subcaption">Campaign framing &amp; print-ready composition</div>
+          </figure>
+
+          <figure class="brand-tile brand-tile--wide">
+            <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maisonsolenematches.png" alt="Maison Solène matches packaging"/>
+            <figcaption class="brand-caption">Tactile Packaging System — Matches</figcaption>
+            <div class="brand-subcaption">Object-level branding, die-line restraint, and keepsake finish</div>
+          </figure>
+        </div>
+      </article>
+
+      <!-- System 02: Motion & Identity Study -->
+      <article class="brand-system">
+        <div class="brand-system-header">
+          <div>
+            <div class="brand-system-tag">System 02</div>
+            <h3 class="brand-system-title">Motion &amp; Identity Study</h3>
+          </div>
+          <p class="brand-system-desc">Kinetic explorations showing how visual systems hold up in motion.</p>
+        </div>
+
+        <div class="brand-grid">
+          <figure class="brand-tile brand-tile--wide">
+            <video src="Images/undo12.mp4" autoplay loop muted playsinline controls></video>
+            <figcaption class="brand-caption">Motion Study — undo12</figcaption>
+            <div class="brand-subcaption">Pacing, transitions, and editorial motion language</div>
+          </figure>
+        </div>
+      </article>
+    </div>
+  </section>
 
   <div class="bottom-tagline">
-    <span>WRITEMYSOCIALS • PORTFOLIO • 01 EMAIL MARKETING • 02 BRANDING • 03 SOCIAL MEDIA MARKETING •&nbsp;</span>
+    <span>WRITEMYSOCIALS • PORTFOLIO • EMAIL • SOCIAL MEDIA • BRANDING •&nbsp;</span>
   </div>
 
   <script>
@@ -673,50 +907,59 @@
     })();
 
     (function(){
-      var tabs = document.querySelectorAll('.section-tab');
-      var panels = document.querySelectorAll('.portfolio-section');
-      var validSections = ['email', 'branding', 'socials'];
+      var hub = document.getElementById('hub');
+      var views = {
+        email: document.getElementById('email'),
+        socials: document.getElementById('socials'),
+        branding: document.getElementById('branding')
+      };
 
-      function activateSection(sectionId, updateHash) {
-        if (validSections.indexOf(sectionId) === -1) {
-          sectionId = 'email';
-        }
-
-        tabs.forEach(function(tab) {
-          var isMatch = tab.getAttribute('data-section') === sectionId;
-          tab.classList.toggle('is-active', isMatch);
-          tab.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+      function showHub(updateHash) {
+        Object.keys(views).forEach(function(key) {
+          views[key].classList.remove('is-active');
         });
-
-        panels.forEach(function(panel) {
-          var isMatch = panel.id === sectionId;
-          panel.classList.toggle('is-active', isMatch);
-          var video = panel.querySelector('video');
-          if (video) {
-            if (isMatch) {
-              video.play().catch(function(){});
-            } else {
-              video.pause();
-            }
-          }
-        });
-
+        hub.style.display = 'flex';
+        window.scrollTo(0, 0);
         if (updateHash) {
-          history.replaceState(null, '', '#' + sectionId);
+          history.replaceState(null, '', window.location.pathname);
         }
       }
 
-      tabs.forEach(function(tab) {
-        tab.addEventListener('click', function() {
-          var target = tab.getAttribute('data-section');
-          activateSection(target, true);
-          document.getElementById(target).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      function openSection(id, updateHash) {
+        if (!views[id]) {
+          showHub(updateHash);
+          return;
+        }
+        hub.style.display = 'none';
+        Object.keys(views).forEach(function(key) {
+          views[key].classList.toggle('is-active', key === id);
+        });
+        window.scrollTo(0, 0);
+        if (updateHash) {
+          history.replaceState(null, '', '#' + id);
+        }
+      }
+
+      document.querySelectorAll('[data-open]').forEach(function(el) {
+        el.addEventListener('click', function() {
+          openSection(el.getAttribute('data-open'), true);
+        });
+      });
+
+      document.querySelectorAll('[data-back]').forEach(function(el) {
+        el.addEventListener('click', function() {
+          showHub(true);
         });
       });
 
       function syncFromHash() {
         var hash = (window.location.hash || '').replace('#', '').toLowerCase();
-        activateSection(hash || 'email', false);
+        if (hash === 'social') hash = 'socials';
+        if (views[hash]) {
+          openSection(hash, false);
+        } else {
+          showHub(false);
+        }
       }
 
       window.addEventListener('hashchange', syncFromHash);
@@ -725,4 +968,3 @@
   </script>
 </body>
 </html>
-
