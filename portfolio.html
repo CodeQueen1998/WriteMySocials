@@ -45,9 +45,7 @@
       --font-title: 'Alta Brand', serif;
       --font-body: 'Filena Brand', sans-serif;
       --bg-texture: url("https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/AdobeStock_668268730.jpeg");
-      --paper: #f6f3ee;
       --ink: #141210;
-      --muted: #5c554e;
       --line: rgba(20, 18, 16, 0.16);
     }
 
@@ -145,51 +143,55 @@
 
     /* ======= PAGE CONTAINER ======= */
     .page {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 86px 28px 96px;
+      padding: 84px 28px 96px;
     }
 
     .section-nav {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      justify-content: center;
+      gap: 10px;
       padding-bottom: 24px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-      margin-bottom: 48px;
+      margin-bottom: 40px;
     }
 
-    .section-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .section-tabs a {
-      text-decoration: none;
+    .tab-btn {
+      background: rgba(20, 18, 16, 0.65);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.45);
-      padding: 9px 18px;
-      font-size: 0.76rem;
-      letter-spacing: 0.16em;
+      padding: 10px 22px;
+      font-family: var(--font-title);
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      background: rgba(20, 18, 16, 0.55);
+      cursor: pointer;
     }
-    .section-tabs a:hover {
+    .tab-btn:hover,
+    .tab-btn[aria-selected="true"] {
       background: #fff;
       color: var(--ink);
+      border-color: #fff;
+    }
+
+    .portfolio-section {
+      display: none;
+    }
+    .portfolio-section.is-active {
+      display: block;
     }
 
     .masthead {
       text-align: center;
-      margin-bottom: 44px;
+      margin-bottom: 36px;
     }
     .masthead h1 {
       margin: 0;
       font-family: var(--font-title);
-      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-size: clamp(2.1rem, 4.6vw, 3.4rem);
       font-weight: 400;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -203,16 +205,17 @@
       color: rgba(255, 255, 255, 0.85);
     }
 
-    /* ======= EMAIL SLIDESHOW DECK (NO HEAVY BOXES) ======= */
+    /* ======= EMAIL SLIDESHOW DECK (DISTANT FULL VIEW) ======= */
     .deck-controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 22px;
+      max-width: 960px;
+      margin: 0 auto 20px;
     }
     .deck-btn {
-      background: rgba(20, 18, 16, 0.75);
+      background: rgba(20, 18, 16, 0.78);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.45);
       padding: 10px 20px;
@@ -256,22 +259,24 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
     }
 
     .email-slide img {
-      width: 100%;
-      max-width: 820px;
+      width: auto;
+      max-width: 100%;
+      max-height: 74dvh;
       height: auto;
+      object-fit: contain;
       display: block;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
     .email-notes {
       width: 100%;
-      max-width: 820px;
+      max-width: 780px;
       text-align: left;
-      padding-top: 6px;
+      padding-top: 12px;
       border-top: 1px solid rgba(255, 255, 255, 0.35);
     }
     .email-tag {
@@ -284,17 +289,17 @@
       margin-bottom: 6px;
     }
     .email-title {
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       font-family: var(--font-title);
-      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
       font-weight: 400;
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
     .email-notes p {
-      margin: 0 0 12px;
-      font-size: 1rem;
-      line-height: 1.72;
+      margin: 0 0 10px;
+      font-size: 0.98rem;
+      line-height: 1.7;
       color: rgba(255, 255, 255, 0.94);
     }
     .email-notes strong {
@@ -305,40 +310,47 @@
       margin-right: 8px;
     }
 
-    /* ======= BRANDING SCROLL SECTION (PLAIN LABELS, FULL SIZE) ======= */
-    .branding-section {
-      margin-top: 120px;
-      padding-top: 56px;
-      border-top: 1px solid rgba(255, 255, 255, 0.3);
-    }
-
-    .branding-stack {
+    /* ======= BRANDING & SOCIAL SCROLL STACK ======= */
+    .media-stack {
       display: flex;
       flex-direction: column;
-      gap: 88px;
+      gap: 72px;
+      max-width: 1040px;
+      margin: 0 auto;
     }
 
-    .branding-item {
+    .media-item {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
-    .branding-label {
+    .media-label {
       margin: 0;
       font-family: var(--font-title);
-      font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+      font-size: clamp(1.2rem, 2.2vw, 1.6rem);
       font-weight: 400;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: #fff;
     }
 
-    .branding-item img {
+    .media-item img {
       width: 100%;
-      height: auto;
+      max-height: 76dvh;
+      object-fit: contain;
       display: block;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .missing-asset {
+      border: 1px dashed rgba(255, 255, 255, 0.45);
+      background: rgba(20, 18, 16, 0.55);
+      padding: 44px 28px;
+      text-align: center;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.85);
     }
 
     @media (max-width: 820px) {
@@ -347,10 +359,6 @@
       }
       .page {
         padding: 76px 18px 72px;
-      }
-      .branding-section {
-        margin-top: 84px;
-        gap: 60px;
       }
     }
   </style>
@@ -376,15 +384,14 @@
   </nav>
 
   <main class="page">
-    <div class="section-nav">
-      <div class="section-tabs">
-        <a href="#email">Email</a>
-        <a href="#branding">Branding</a>
-      </div>
+    <div class="section-nav" role="tablist" aria-label="Portfolio sections">
+      <button type="button" class="tab-btn" role="tab" id="tab-email" aria-selected="true" data-section="email">Email</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-branding" aria-selected="false" data-section="branding">Branding</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-social" aria-selected="false" data-section="social">Social Media</button>
     </div>
 
-    <!-- ======= EMAIL SLIDESHOW SECTION ======= -->
-    <section id="email" aria-label="Email marketing slideshow">
+    <!-- ======= 1. EMAIL SECTION ======= -->
+    <section id="section-email" class="portfolio-section is-active" role="tabpanel" aria-labelledby="tab-email">
       <header class="masthead">
         <h1>Email Marketing</h1>
         <p>Concept Campaigns</p>
@@ -463,30 +470,46 @@
       </div>
     </section>
 
-    <!-- ======= BRANDING SCROLL SECTION ======= -->
-    <section id="branding" class="branding-section" aria-label="Branding">
+    <!-- ======= 2. BRANDING SECTION ======= -->
+    <section id="section-branding" class="portfolio-section" role="tabpanel" aria-labelledby="tab-branding">
       <header class="masthead">
         <h1>Branding</h1>
         <p>Identity &amp; Worldbuilding</p>
       </header>
 
-      <div class="branding-stack">
-        <div class="branding-item">
-          <h2 class="branding-label">The Logo</h2>
-          <!-- Replace with your exact logo filename in Images/ if different -->
-          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maisonsolene-logo.png" alt="The Logo" />
+      <div class="media-stack">
+        <div class="media-item">
+          <h2 class="media-label">The Logo</h2>
+          <!-- Paste your GitHub raw URL for the logo here -->
+          <div class="missing-asset">Add your logo image URL here</div>
         </div>
 
-        <div class="branding-item">
-          <h2 class="branding-label">The Moodboard</h2>
-          <!-- Replace with your exact moodboard filename in Images/ if different -->
-          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maisonsolene-moodboard.png" alt="The Moodboard" />
+        <div class="media-item">
+          <h2 class="media-label">The Moodboard</h2>
+          <!-- Paste your GitHub raw URL for the moodboard here -->
+          <div class="missing-asset">Add your moodboard image URL here</div>
         </div>
 
-        <div class="branding-item">
-          <h2 class="branding-label">The Website</h2>
-          <!-- Replace with your exact website mockup filename in Images/ if different -->
-          <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/maisonsolene-website.png" alt="The Website" />
+        <div class="media-item">
+          <h2 class="media-label">The Website</h2>
+          <!-- Paste your GitHub raw URL for the website mockup here -->
+          <div class="missing-asset">Add your website mockup image URL here</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= 3. SOCIAL MEDIA SECTION ======= -->
+    <section id="section-social" class="portfolio-section" role="tabpanel" aria-labelledby="tab-social">
+      <header class="masthead">
+        <h1>Social Media</h1>
+        <p>Campaigns &amp; Content</p>
+      </header>
+
+      <div class="media-stack">
+        <div class="media-item">
+          <h2 class="media-label">Social Media</h2>
+          <!-- Paste your GitHub raw URLs for social media assets here -->
+          <div class="missing-asset">Add your social media image URLs here</div>
         </div>
       </div>
     </section>
@@ -505,6 +528,40 @@
           btn.setAttribute('aria-expanded', 'false');
         }
       });
+    })();
+
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+      var sections = {
+        email: document.getElementById('section-email'),
+        branding: document.getElementById('section-branding'),
+        social: document.getElementById('section-social')
+      };
+
+      function showSection(key, updateHash) {
+        if (!sections[key]) key = 'email';
+        tabs.forEach(function (t) {
+          t.setAttribute('aria-selected', t.dataset.section === key ? 'true' : 'false');
+        });
+        Object.keys(sections).forEach(function (k) {
+          sections[k].classList.toggle('is-active', k === key);
+        });
+        if (updateHash) {
+          history.replaceState(null, '', '#' + key);
+        }
+        window.dispatchEvent(new Event('resize'));
+      }
+
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          showSection(t.dataset.section, true);
+        });
+      });
+
+      var initial = (window.location.hash || '').replace('#', '').toLowerCase();
+      if (initial === 'branding' || initial === 'social' || initial === 'email') {
+        showSection(initial, false);
+      }
     })();
 
     (function () {
@@ -573,3 +630,4 @@
   </script>
 </body>
 </html>
+
