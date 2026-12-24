@@ -75,7 +75,7 @@
       overflow: hidden;
     }
 
-    /* ---------- Full-Page Editorial Moodboard Intro (No Text) ---------- */
+    /* ---------- Full-Page Intro Splash ---------- */
     .reveal-overlay {
       position: fixed;
       inset: 0;
@@ -86,6 +86,9 @@
       opacity: 1;
       visibility: visible;
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       transition: opacity 0.28s ease, visibility 0s linear 0.28s;
       cursor: pointer;
     }
@@ -95,60 +98,11 @@
       pointer-events: none;
     }
 
-    .moodboard-grid {
+    .intro-splash-img {
       width: 100%;
       height: 100%;
-      padding: clamp(12px, 2.2vw, 28px);
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      grid-template-rows: repeat(3, minmax(0, 1fr));
-      gap: clamp(10px, 1.6vw, 20px);
-    }
-
-    .board-cell {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      min-width: 0;
-      min-height: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: clamp(8px, 1.4vw, 18px);
-      overflow: hidden;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.14s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform, opacity;
-    }
-
-    .board-cell--tone-warm    { background: #e6dfd3; }
-    .board-cell--tone-crimson { background: #3a0712; }
-    .board-cell--tone-paper   { background: #faf8f4; }
-    .board-cell--tone-sand    { background: #dfd5c5; }
-    .board-cell--tone-charcoal{ background: #1e1918; }
-    .board-cell--tone-linen   { background: #ebe5da; }
-
-    .board-cell img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
+      object-fit: cover;
       display: block;
-    }
-
-    .moodboard-grid.revealed-1 .board-cell:nth-child(1),
-    .moodboard-grid.revealed-2 .board-cell:nth-child(2),
-    .moodboard-grid.revealed-3 .board-cell:nth-child(3),
-    .moodboard-grid.revealed-4 .board-cell:nth-child(4),
-    .moodboard-grid.revealed-5 .board-cell:nth-child(5),
-    .moodboard-grid.revealed-6 .board-cell:nth-child(6),
-    .moodboard-grid.revealed-7 .board-cell:nth-child(7),
-    .moodboard-grid.revealed-8 .board-cell:nth-child(8),
-    .moodboard-grid.revealed-9 .board-cell:nth-child(9) {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     /* ---------- Top Navigation Bar, MENU & Controls ---------- */
@@ -636,14 +590,6 @@
 
     /* Responsive Tweaks */
     @media(max-width: 900px) {
-      .moodboard-grid {
-        grid-template-columns: 1fr;
-        grid-template-rows: repeat(9, minmax(0, 1fr));
-        gap: 8px;
-        padding: 10px;
-      }
-      .board-cell { padding: 6px; }
-
       .hero { margin-top: 100px; }
       .circle-wrap { position: static; margin: 24px auto 0; }
       .after-hero { margin-top: 140px; gap: 80px; padding-bottom: 90px; }
@@ -659,39 +605,9 @@
 </head>
 
 <body class="intro-active">
-  <!-- Full-Page Editorial Moodboard Intro (No Text) -->
+  <!-- Full-Page Intro Splash (2 seconds) -->
   <div class="reveal-overlay" id="introOverlay" role="presentation" title="Click anywhere to enter">
-    <div class="moodboard-grid" id="moodboardGrid">
-      <div class="board-cell board-cell--tone-linen">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/salium11.png" alt="" loading="eager" decoding="sync"/>
-      </div>
-      <div class="board-cell board-cell--tone-crimson">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/roseandwine.png" alt="" loading="eager" decoding="sync"/>
-      </div>
-      <div class="board-cell board-cell--tone-paper">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Klogoembossed.png" alt="" loading="eager" decoding="sync"/>
-      </div>
-
-      <div class="board-cell board-cell--tone-sand">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/Santrope.png" alt="" loading="eager" decoding="sync"/>
-      </div>
-      <div class="board-cell board-cell--tone-charcoal">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/roseandwinesilver.png" alt="" loading="eager" decoding="sync"/>
-      </div>
-      <div class="board-cell board-cell--tone-warm">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/figure8rose.png" alt="" loading="eager" decoding="sync"/>
-      </div>
-
-      <div class="board-cell board-cell--tone-paper">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/1.png" alt="" loading="eager" decoding="sync"/>
-      </div>
-      <div class="board-cell board-cell--tone-sand">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/roseandwinesmall.png" alt="" loading="eager" decoding="sync"/>
-      </div>
-      <div class="board-cell board-cell--tone-crimson">
-        <img src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/roseandwinedebossnobackground.png" alt="" loading="eager" decoding="sync"/>
-      </div>
-    </div>
+    <img class="intro-splash-img" src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/o.png" alt="Write My Socials" loading="eager" decoding="sync"/>
   </div>
 
   <button class="menu-btn" aria-expanded="false" aria-controls="menuBar">MENU</button>
@@ -841,32 +757,20 @@
   <script>
     document.addEventListener('DOMContentLoaded', function(){
       var overlay = document.getElementById('introOverlay');
-      var grid = document.getElementById('moodboardGrid');
       var launched = false;
-      var timers = [];
+      var timer;
 
       function launchWriteMySocials() {
         if (launched) return;
         launched = true;
-        timers.forEach(function(id) { clearTimeout(id); });
+        clearTimeout(timer);
         window.scrollTo(0, 0);
         document.body.classList.remove('intro-active');
         document.body.classList.add('loaded');
         overlay.classList.add('hide');
       }
 
-      var stepInterval = 60;
-      for (var i = 1; i <= 9; i++) {
-        (function(step){
-          timers.push(setTimeout(function(){
-            grid.classList.add('revealed-' + step);
-          }, step * stepInterval));
-        })(i);
-      }
-
-      var fullBoardShownAt = 9 * stepInterval + 140;
-      timers.push(setTimeout(launchWriteMySocials, fullBoardShownAt + 850));
-
+      timer = setTimeout(launchWriteMySocials, 2000);
       overlay.addEventListener('click', launchWriteMySocials);
     });
 
@@ -941,5 +845,7 @@
     document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
   </script>
 </body>
+</html>
+
 </html>
 
