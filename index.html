@@ -89,7 +89,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.28s ease, visibility 0s linear 0.28s;
+      transition: opacity 0.15s ease, visibility 0s linear 0.15s;
       cursor: pointer;
     }
     .reveal-overlay.hide {
@@ -605,7 +605,7 @@
 </head>
 
 <body class="intro-active">
-  <!-- Full-Page Intro Splash (2 seconds) -->
+  <!-- Full-Page Intro Splash (0.5 seconds) -->
   <div class="reveal-overlay" id="introOverlay" role="presentation" title="Click anywhere to enter">
     <img class="intro-splash-img" src="https://raw.githubusercontent.com/CodeQueen1998/WriteMySocials/refs/heads/main/Images/o.png" alt="Write My Socials" loading="eager" decoding="sync"/>
   </div>
@@ -770,7 +770,7 @@
         overlay.classList.add('hide');
       }
 
-      timer = setTimeout(launchWriteMySocials, 2000);
+      timer = setTimeout(launchWriteMySocials, 500);
       overlay.addEventListener('click', launchWriteMySocials);
     });
 
@@ -845,7 +845,5 @@
     document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
   </script>
 </body>
-</html>
-
 </html>
 
